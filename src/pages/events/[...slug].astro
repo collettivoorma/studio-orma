@@ -30,12 +30,12 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
 
       {hasTickets && <div class:list={["event-ticket", {"is-closed": isPast}]} data-close-after={closeAt.toISOString()}>
         {price && <div class="event-price">
-          <span class="event-ticket-label">Biglietto</span>
+          <span class="event-ticket-label">Prenotazione evento</span>
           <span class="event-price-value">{price}</span>
         </div>}
         <div class="event-ticket-action">
           {ticketUrl
-            ? <a class="ticket-button" href={ticketUrl} target="_blank" rel="noopener noreferrer">Acquista il biglietto <span aria-hidden="true">↗</span></a>
+            ? <a class="ticket-button" href={ticketUrl} target="_blank" rel="noopener noreferrer">Prenota ora <span aria-hidden="true">↗</span></a>
             : <a class="ticket-button ticket-button-outline" href={mailto}>Prenota via email <span aria-hidden="true">→</span></a>}
           {ticketUrl && <p class="ticket-note">Pagamento sicuro con carta, Apple Pay o PayPal</p>}
           <p class="ticket-closed">Evento concluso</p>
