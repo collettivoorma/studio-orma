@@ -16,6 +16,7 @@ const events = defineCollection({
     // optional image used only on the homepage (slider and cards) instead of cover
     homeCover: z.string().optional(),
     featured: z.boolean().default(false),
+    pinned: z.boolean().default(false),                          // first slide on the homepage
     excerpt: z.string().optional(),
     titleFont,
     gallery: z.array(z.string()).default([]),

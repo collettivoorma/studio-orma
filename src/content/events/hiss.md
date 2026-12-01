@@ -7,6 +7,7 @@ time: 18-22
 location: Studio Orma, Via Francesco Amici 10, Roma (RM)
 city: Roma
 featured: true
+pinned: true
 cover: /images/mariangela1.jpeg
 homeCover: /images/mariangela1.jpeg
 titleFont: default

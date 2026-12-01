@@ -28,6 +28,7 @@ collections:
       - {label: Luogo, name: location, widget: string}
       - {label: Città, name: city, widget: string, default: Roma}
       - {label: In evidenza in Home, name: featured, widget: boolean, default: false}
+      - {label: Primo nella slideshow Home, name: pinned, widget: boolean, default: false, required: false, hint: "Mette questo evento come prima immagine della slideshow in Home"}
       - {label: Immagine copertina, name: cover, widget: image, required: false}
       - {label: Immagine in Home (opzionale), name: homeCover, widget: image, required: false}
       - label: Font titolo

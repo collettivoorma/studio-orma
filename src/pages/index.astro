@@ -2,13 +2,15 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const events = (await getCollection('events')).sort((a,b)=>b.data.start.valueOf()-a.data.start.valueOf());
+// slideshow: events marked "Primo nella slideshow" (pinned) go first, the rest stay newest-first
+const slides = [...events].sort((a,b)=>Number(b.data.pinned)-Number(a.data.pinned));
 const fmt = (d:Date) => d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'});
 const fontClass = (f?:string) => `title-font-${f || 'default'}`;
 ---
 <Base>
   <section class="showcase" aria-label="Mostre recenti">
     <div class="slides">
-      {events.map((e,i) => <article class:list={["slide", {active:i===0}]} data-slide={i}>
+      {slides.map((e,i) => <article class:list={["slide", {active:i===0}]} data-slide={i}>
         {(e.data.homeCover || e.data.cover) ? <img src={e.data.homeCover || e.data.cover} alt={e.data.title} /> : <div class="slide-placeholder"></div>}
         <div class="slide-shade"></div>
         <a class="slide-link" href={`/events/${e.id}`} aria-label={`Vai all'evento ${e.data.title}`} tabindex="-1"></a>
