@@ -1,6 +1,6 @@
 ---
 title: HISS
-artist: Mariangela Ceccarelli
+artist: Mariangela Ciccarello
 start: 2026-12-04T00:00:00.000+01:00
 end: 2026-12-17T00:00:00.000+01:00
 time: 18-22
