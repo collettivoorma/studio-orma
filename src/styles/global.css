@@ -58,10 +58,10 @@ img{
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:clamp(16px,2.6vw,40px);
-  font-size:12px;
+  gap:clamp(18px,3vw,46px);
+  font-size:13px;
   letter-spacing:.03em;
-  margin-top:2px
+  margin-top:3px
 }
 
 /* OPTIONAL EXHIBITION TITLE FONTS */
@@ -601,7 +601,7 @@ img{
 }
 
 .contact-title{
-  font-size:clamp(32px,4.4vw,62px);
+  font-size:clamp(36px,5vw,72px);
   letter-spacing:-.065em;
   line-height:.9;
   margin-bottom:clamp(28px,3.5vw,45px)
@@ -611,22 +611,22 @@ img{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:clamp(28px,4vw,60px);
-  font-size:14px;
-  line-height:1.6
+  font-size:15px;
+  line-height:1.42
 }
 
 /* lighter weight for the body text; labels and links keep the regular weight */
-.contact-grid p{margin:10px 0 0;font-weight:300}
-.contact-grid strong{display:block;font-size:12px;letter-spacing:.06em}
+.contact-grid p{margin:8px 0 0;font-weight:300}
+.contact-grid strong{display:block;font-size:13px;letter-spacing:.06em}
 
 .mail-big{
   display:inline-block;
   margin-top:14px;
-  font-size:clamp(15px,1.3vw,19px);
+  font-size:clamp(17px,1.5vw,22px);
   border-bottom:1px solid
 }
 
-.footer-link{display:inline-block;margin-top:14px;border-bottom:1px solid #777;font-size:12px}
+.footer-link{display:inline-block;margin-top:14px;border-bottom:1px solid #777;font-size:13px}
 .footer-link-ig{display:inline-flex;align-items:center;gap:7px}
 .ig-icon{flex:none}
 .tel-link{border-bottom:1px solid #777}
@@ -642,7 +642,7 @@ img{
   border-top:1px solid #444;
   margin-top:clamp(35px,4vw,50px);
   padding-top:18px;
-  font-size:11px
+  font-size:12px
 }
 
 /* DETAIL / ARCHIVE PAGES */
@@ -765,7 +765,7 @@ img{
   .site-header nav{
     display:flex;
     justify-content:center;
-    gap:8px 14px;
+    gap:9px 16px;
     font-size:10px;
     margin-top:2px
   }
@@ -828,8 +828,6 @@ img{
   .detail-grid{
     grid-template-columns:1fr
   }
-
-  .contact-grid{font-size:13px}
 
   .event-row{
     grid-template-columns:70px 1fr
