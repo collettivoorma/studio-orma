@@ -35,7 +35,7 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
         </div>}
         <div class="event-ticket-action">
           {ticketUrl
-            ? <a class="ticket-button" href={ticketUrl} target="_blank" rel="noopener noreferrer">Prenota ora <span aria-hidden="true">↗</span></a>
+            ? <a class="ticket-button" href={ticketUrl} target="_blank" rel="noopener noreferrer">Prenota ora <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
             : <a class="ticket-button ticket-button-outline" href={mailto}>Prenota via email <span aria-hidden="true">→</span></a>}
           {ticketUrl && <p class="ticket-note">Pagamento sicuro con carta, Apple Pay o PayPal</p>}
           <p class="ticket-closed">Evento concluso</p>
