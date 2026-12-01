@@ -5,10 +5,10 @@ export async function getStaticPaths(){return (await getCollection('events')).ma
 const {e}=Astro.props;
 const {Content}=await render(e);
 const {start,end}=e.data;
-const full={day:'numeric',month:'long',year:'numeric'} as const;
+const full={timeZone:'Europe/Rome',day:'numeric',month:'long',year:'numeric'} as const;
 const sameYear=end && end.getFullYear()===start.getFullYear();
 const dates=end && end.getTime()!==start.getTime()
-  ? `${start.toLocaleDateString('it-IT',sameYear?{day:'numeric',month:'long'}:full)} — ${end.toLocaleDateString('it-IT',full)}`
+  ? `${start.toLocaleDateString('it-IT',sameYear?{timeZone:'Europe/Rome',day:'numeric',month:'long'}:full)} — ${end.toLocaleDateString('it-IT',full)}`
   : start.toLocaleDateString('it-IT',full);
 
 // tickets
@@ -26,7 +26,7 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
       <h1 class={`title-font-${e.data.titleFont || 'default'}`}>{e.data.title}</h1>
       {e.data.artist && <p class="event-artist">{e.data.artist}</p>}
       <p class="event-dates">{dates}{e.data.time && <span class="event-time"> · {e.data.time}</span>}</p>
-      <p class="event-place">{e.data.location}, {e.data.city}</p>
+      <p class="event-place">{e.data.location.toLowerCase().includes(e.data.city.toLowerCase()) ? e.data.location : `${e.data.location}, ${e.data.city}`}</p>
 
       {hasTickets && <div class:list={["event-ticket", {"is-closed": isPast}]} data-close-after={closeAt.toISOString()}>
         {price && <div class="event-price">

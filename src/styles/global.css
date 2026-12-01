@@ -775,8 +775,9 @@ img{
   }
 
   .showcase{
-    height:calc(82vh - 20px);
-    min-height:540px
+    height:calc(90vh - 20px);
+    height:calc(90svh - 20px);
+    min-height:580px
   }
 
   .slide h1{
