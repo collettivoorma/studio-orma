@@ -14,7 +14,8 @@ const dates=end && end.getTime()!==start.getTime()
 // tickets
 const price = typeof e.data.price === 'number' ? `${e.data.price} €` : e.data.price?.trim();
 const ticketUrl = e.data.ticketUrl?.trim();
-const hasTickets = Boolean(price || ticketUrl);
+const soldOut = e.data.soldOut;
+const hasTickets = Boolean(price || ticketUrl || soldOut);
 // sales close at the end of the (last) event day, Rome time (~23:00 UTC)
 const closeAt = new Date((end ?? start).getTime() + 23*3600*1000);
 const isPast = Date.now() > closeAt.getTime();
@@ -34,10 +35,12 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
           <span class="event-price-value">{price}</span>
         </div>}
         <div class="event-ticket-action">
-          {ticketUrl
+          {soldOut
+            ? <span class="ticket-button ticket-button-soldout" role="button" aria-disabled="true">Posti terminati</span>
+            : ticketUrl
             ? <a class="ticket-button" href={ticketUrl} target="_blank" rel="noopener noreferrer">Prenota ora <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
             : <a class="ticket-button ticket-button-outline" href={mailto}>Prenota via email <span aria-hidden="true">→</span></a>}
-          {ticketUrl && <p class="ticket-note">Pagamento sicuro con carta, Apple Pay o PayPal</p>}
+          {ticketUrl && !soldOut && <p class="ticket-note">Pagamento sicuro con carta, Apple Pay o PayPal</p>}
           <p class="ticket-closed">Evento concluso</p>
         </div>
       </div>}

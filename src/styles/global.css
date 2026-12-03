@@ -315,10 +315,56 @@ img{
   margin-bottom:55px
 }
 
-.event-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(24px,3vw,52px)
+.section-head-actions{
+  display:flex;
+  align-items:flex-end;
+  gap:clamp(20px,3vw,40px)
+}
+
+.section-head-actions .line-link{margin-top:0}
+
+/* horizontal row: three cards visible, the rest reached by scrolling right */
+.event-rail-ui{
+  display:flex;
+  align-items:center;
+  gap:14px
+}
+
+.event-rail-ui button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 4px;
+  border:0;
+  background:transparent;
+  color:var(--black);
+  cursor:pointer;
+  transition:opacity .2s ease,transform .2s ease
+}
+
+.event-rail-ui button:disabled{opacity:.2;cursor:default}
+.rail-prev:not(:disabled):hover{transform:translateX(-3px)}
+.rail-next:not(:disabled):hover{transform:translateX(3px)}
+.event-rail-ui[hidden]{display:none}
+
+.event-rail{
+  --rail-gap:clamp(24px,3vw,52px);
+  display:flex;
+  gap:var(--rail-gap);
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch
+}
+
+.event-rail::-webkit-scrollbar{display:none}
+
+.event-rail .event-card{
+  flex:0 0 calc((100% - 2 * var(--rail-gap)) / 3);
+  min-width:0;
+  scroll-snap-align:start
 }
 
 .event-card{
@@ -529,6 +575,18 @@ img{
 .ticket-button-outline:focus-visible{
   background:var(--black);
   color:var(--white)
+}
+
+/* sold out: same shape as the button, greyed out and not clickable */
+.ticket-button-soldout,
+.ticket-button-soldout:hover,
+.ticket-button-soldout:focus-visible{
+  background:transparent;
+  color:#8a8a8a;
+  border-color:var(--line);
+  cursor:not-allowed;
+  pointer-events:none;
+  user-select:none
 }
 
 .ticket-note{
@@ -816,9 +874,18 @@ img{
   .event-ticket-action{flex:1 1 100%}
   .ticket-button{width:100%}
 
-  .event-grid{
-    grid-template-columns:1fr
+  /* one card at a time, with the next one peeking in from the right */
+  .event-rail .event-card{
+    flex-basis:82%
   }
+
+  .section-head-actions{
+    width:100%;
+    justify-content:space-between;
+    align-items:center
+  }
+
+  .events-home .section-head{flex-direction:column}
 
   .section-head{
     align-items:flex-start;

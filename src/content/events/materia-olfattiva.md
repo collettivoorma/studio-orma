@@ -11,6 +11,7 @@ titleFont: default
 excerpt: "Introduzione alla profumeria: dalle materie prime alla composizione. Di Alessandro Baldacci."
 price: "5 €"
 ticketUrl: "https://www.paypal.com/ncp/payment/HGQ963F9XE2PC"
+soldOut: true
 gallery: []
 ---
 Introduzione alla profumeria: dalle materie prime alla composizione.
