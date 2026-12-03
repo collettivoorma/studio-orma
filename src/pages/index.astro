@@ -5,6 +5,11 @@ const events = (await getCollection('events')).sort((a,b)=>b.data.start.valueOf(
 // slideshow: events marked "Primo nella slideshow" (pinned) go first, the rest stay newest-first
 const slides = [...events].sort((a,b)=>Number(b.data.pinned)-Number(a.data.pinned));
 const fmt = (d:Date) => d.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',year:'numeric'});
+const fmtShort = (d:Date) => d.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit'});
+// date range for the slideshow, e.g. 04/12 — 17/12/2026
+const range = (e:any) => e.data.end && e.data.end.getTime()!==e.data.start.getTime()
+  ? `${e.data.end.getFullYear()===e.data.start.getFullYear() ? fmtShort(e.data.start) : fmt(e.data.start)} — ${fmt(e.data.end)}`
+  : fmt(e.data.start);
 // city is left out when the location already names it (e.g. "..., Roma (RM)")
 const place = (e:any) => e.data.location.toLowerCase().includes(e.data.city.toLowerCase()) ? e.data.location : `${e.data.location} · ${e.data.city}`;
 const fontClass = (f?:string) => `title-font-${f || 'default'}`;
@@ -19,7 +24,7 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
         <div class="slide-copy">
           <div class="slide-kicker">{e.data.artist || 'Studio Orma'}</div>
           <h1 class={fontClass(e.data.titleFont)}>{e.data.title}</h1>
-          <div class="slide-bottom"><span>{fmt(e.data.start)}</span><span>{place(e)}</span><a href={`/events/${e.id}`}>VAI ALL'EVENTO <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></div>
+          <div class="slide-bottom"><span class="slide-when">{e.data.opening && <span class="slide-opening">Opening {e.data.opening}</span>}<span>{range(e)}</span></span><span>{place(e)}</span><a href={`/events/${e.id}`}>VAI ALL'EVENTO <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></div>
         </div>
       </article>)}
     </div>
@@ -31,7 +36,7 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
   </section>
   <section class="wix-section about-home">
     <div class="section-label about-home-title">CHI SIAMO</div>
-    <div class="about-visual"><img src="/images/chi-siamo.jpeg" alt="Studio Orma" /></div>
+    <div class="about-visual"><img src="/images/studio-orma-ingresso-rapture.jpg" alt="L'ingresso di Studio Orma, Via Francesco Amici 10" /></div>
     <div class="about-copy"><p>Studio Orma nasce da un progetto di Marco Celentani ed Edoardo Innaro il cui obiettivo è promuovere una rete di collaborazioni tra giovani creativi attivi in diversi ambiti, con un programma espositivo incentrato sulla nuova generazione di artisti under 30.</p><p>Il nome richiama un’idea arcaica di traccia, mentre lo spazio invita a interrogarsi sui limiti fisici ed espressivi di una stanza, privilegiando progetti site specific capaci di trasformarne la percezione.</p><a class="line-link" href="/about">LA NOSTRA STORIA →</a></div>
   </section>
   <section class="wix-section events-home">

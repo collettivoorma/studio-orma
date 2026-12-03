@@ -3,7 +3,8 @@ title: HISS
 artist: Mariangela Ciccarello
 start: 2026-12-04T00:00:00.000+01:00
 end: 2026-12-17T00:00:00.000+01:00
-time: 18-22
+opening: "4/12 · dalle 18:00"
+hours: "Gio, Ven, Sab · 17:00 — 20:00"
 location: Studio Orma, Via Francesco Amici 10, Roma (RM)
 city: Roma
 featured: true

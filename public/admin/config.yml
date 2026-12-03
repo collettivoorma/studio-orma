@@ -23,6 +23,8 @@ collections:
       - {label: Data inizio, name: start, widget: datetime, time_format: false}
       - {label: Data fine, name: end, widget: datetime, time_format: false, required: false}
       - {label: Orario (opzionale), name: time, widget: string, required: false, hint: "Es. 15:00 — 18:00"}
+      - {label: Opening (opzionale), name: opening, widget: string, required: false, hint: "Es. 4/12 · dalle 18:00 — compare evidenziato nella slideshow in Home e nella pagina evento"}
+      - {label: Orari di apertura (opzionale), name: hours, widget: string, required: false, hint: "Es. Gio, Ven, Sab · 17:00 — 20:00"}
       - {label: Prezzo prenotazione (opzionale), name: price, widget: string, required: false, hint: "Es. 35 €. Lascia vuoto per eventi gratuiti"}
       - {label: Link pagamento prenotazione (opzionale), name: ticketUrl, widget: string, required: false, hint: "Incolla il link di pagamento PayPal (o Stripe). Se vuoto ma c'è un prezzo, compare 'Prenota via email'"}
       - {label: Posti terminati (sold out), name: soldOut, widget: boolean, default: false, required: false, hint: "Se attivo, il pulsante di prenotazione diventa 'Posti terminati' e non è più cliccabile"}

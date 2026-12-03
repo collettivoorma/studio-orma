@@ -210,7 +210,7 @@ img{
 
 .slide-bottom{
   display:grid;
-  grid-template-columns:160px 1fr auto;
+  grid-template-columns:minmax(160px,auto) 1fr auto;
   gap:20px;
   border-top:1px solid rgba(255,255,255,.7);
   padding-top:14px;
@@ -218,6 +218,24 @@ img{
   text-transform:uppercase;
   align-items:center;
   text-shadow:0 1px 6px rgba(0,0,0,.5)
+}
+
+.slide-when{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 14px
+}
+
+/* highlighted opening (vernissage) in the slideshow */
+.slide-opening{
+  display:inline-block;
+  padding:5px 10px;
+  background:#fff;
+  color:#080808;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-shadow:none
 }
 
 .slider-ui{
@@ -323,7 +341,7 @@ img{
 
 .section-head-actions .line-link{margin-top:0}
 
-/* horizontal row: three cards visible, the rest reached by scrolling right */
+/* horizontal row: four cards visible, the rest reached by scrolling right */
 .event-rail-ui{
   display:flex;
   align-items:center;
@@ -348,7 +366,7 @@ img{
 .event-rail-ui[hidden]{display:none}
 
 .event-rail{
-  --rail-gap:clamp(24px,3vw,52px);
+  --rail-gap:clamp(20px,2.4vw,40px);
   display:flex;
   gap:var(--rail-gap);
   overflow-x:auto;
@@ -362,7 +380,7 @@ img{
 .event-rail::-webkit-scrollbar{display:none}
 
 .event-rail .event-card{
-  flex:0 0 calc((100% - 2 * var(--rail-gap)) / 3);
+  flex:0 0 calc((100% - 3 * var(--rail-gap)) / 4);
   min-width:0;
   scroll-snap-align:start
 }
@@ -503,6 +521,25 @@ img{
 
 .event-dates{margin-top:clamp(22px,3vw,40px)}
 .event-place{margin-top:6px;opacity:.65}
+
+.event-opening,
+.event-hours{
+  font-size:13px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  margin:10px 0 0
+}
+
+.event-opening-badge{
+  display:inline-block;
+  padding:5px 10px;
+  background:var(--black);
+  color:var(--white);
+  font-weight:600;
+  letter-spacing:.06em
+}
+
+.event-hours-label{opacity:.65;margin-right:6px}
 
 /* EVENT TICKETS */
 
@@ -806,6 +843,7 @@ img{
 
 /* TABLET: four contact columns get too narrow, so wrap to two */
 @media(max-width:1100px) and (min-width:761px){
+  .event-rail .event-card{flex-basis:calc((100% - 2 * var(--rail-gap)) / 3)}
   .contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
