@@ -34,15 +34,16 @@ collections:
       - {label: Primo nella slideshow Home, name: pinned, widget: boolean, default: false, required: false, hint: "Mette questo evento come prima immagine della slideshow in Home"}
       - {label: Immagine copertina, name: cover, widget: image, required: false}
       - {label: Immagine in Home (opzionale), name: homeCover, widget: image, required: false}
-      - label: Inquadratura nella slideshow
-        name: homeFit
+      - label: Centratura nella slideshow
+        name: homeFocus
         widget: select
         required: false
-        default: cover
-        hint: "'Foto intera' mostra tutta l'immagine senza zoom: consigliata per le foto verticali"
+        default: center
+        hint: "Quale parte della foto resta visibile quando viene ritagliata"
         options:
-          - {label: Riempi lo schermo, value: cover}
-          - {label: Foto intera (verticali), value: full}
+          - {label: Centro, value: center}
+          - {label: Parte alta, value: top}
+          - {label: Parte bassa, value: bottom}
       - label: Font titolo
         name: titleFont
         widget: select
