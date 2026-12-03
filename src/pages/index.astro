@@ -18,7 +18,11 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
   <section class="showcase" aria-label="Mostre recenti">
     <div class="slides">
       {slides.map((e,i) => <article class:list={["slide", {active:i===0}]} data-slide={i}>
-        {(e.data.homeCover || e.data.cover) ? <img src={e.data.homeCover || e.data.cover} alt={e.data.title} /> : <div class="slide-placeholder"></div>}
+        {(e.data.homeCover || e.data.cover)
+          ? (e.data.homeFit === 'full'
+            ? <><img class="slide-bg" src={e.data.homeCover || e.data.cover} alt="" aria-hidden="true" /><img class="slide-full" src={e.data.homeCover || e.data.cover} alt={e.data.title} /></>
+            : <img src={e.data.homeCover || e.data.cover} alt={e.data.title} />)
+          : <div class="slide-placeholder"></div>}
         <div class="slide-shade"></div>
         <a class="slide-link" href={`/events/${e.id}`} aria-label={`Vai all'evento ${e.data.title}`} tabindex="-1"></a>
         <div class="slide-copy">

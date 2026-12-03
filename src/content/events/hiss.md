@@ -11,6 +11,7 @@ featured: true
 pinned: true
 cover: /images/mariangela1.jpeg
 homeCover: /images/mariangela1.jpeg
+homeFit: full
 titleFont: default
 excerpt: Un'installazione audiovisiva a cura di Studio Orma
 ---

@@ -15,6 +15,8 @@ const events = defineCollection({
     cover: z.string().optional(),
     // optional image used only on the homepage (slider and cards) instead of cover
     homeCover: z.string().optional(),
+    // slideshow framing: 'cover' fills the frame; 'full' shows the whole picture (best for vertical photos)
+    homeFit: z.enum(['cover','full']).optional().default('cover'),
     featured: z.boolean().default(false),
     pinned: z.boolean().default(false),                          // first slide on the homepage
     excerpt: z.string().optional(),
