@@ -11,6 +11,12 @@ pinned: true
 cover: /images/mariangela1.jpeg
 homeCover: /images/mariangela1-hd.jpg
 homeFocus: bottom
+gallery:
+  - /images/hiss-1.jpeg
+  - /images/hiss-2.jpeg
+  - /images/hiss-3.jpeg
+  - /images/hiss-4.jpeg
+  - /images/hiss-5.jpeg
 titleFont: default
 excerpt: Un'installazione audiovisiva a cura di Studio Orma
 gallery:
