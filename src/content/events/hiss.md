@@ -19,6 +19,7 @@ gallery:
   - /images/hiss3.jpeg
   - /images/hiss4.jpeg
   - /images/hiss5.jpeg
+---
 Mariangela Ciccarello è una filmmaker e artista visiva italiana. Dopo molti anni all’estero, oggi vive e lavora a Roma, dove insegna cinema all’American University of Rome. I suoi lavori sono stati presentati, tra gli altri, al Locarno Film Festival, al Torino Film Festival, all’Harvard Art Museum e al Film at Lincoln Center di New York.
 
 Nella pratica di Ciccarello, tra cinema sperimentale, videoinstallazione e documentario, il paesaggio geografico, geologico e storico dialoga con il corpo femminile. L’acqua e gli strati minerali appartengono a una natura sempre in fieri. L’immagine in movimento diventa il modo per restituire i movimenti del tempo e dei corpi, e con essi la possibilità di trasformarsi e di ridefinire i ruoli.
