@@ -24,7 +24,7 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
         <div class="slide-copy">
           <div class="slide-kicker">{e.data.artist || 'Studio Orma'}</div>
           <h1 class={fontClass(e.data.titleFont)}>{e.data.title}</h1>
-          <div class="slide-bottom"><span class="slide-when">{e.data.opening && <span class="slide-opening">Opening {e.data.opening}</span>}<span>{range(e)}</span></span><span>{place(e)}</span><a href={`/events/${e.id}`}>VAI ALL'EVENTO <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></div>
+          <div class="slide-bottom"><span class="slide-when">{e.id === 'hiss' ? <span>04/12 - 17/12 dalle 17 alle 20</span> : <>{e.data.opening && <span class="slide-opening">Opening {e.data.opening}</span>}<span>{range(e)}</span></>}</span><span>{e.id === 'hiss' ? 'Studio Orma, Roma' : place(e)}</span><a href={`/events/${e.id}`}>VAI ALL'EVENTO <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></div>
         </div>
       </article>)}
     </div>
