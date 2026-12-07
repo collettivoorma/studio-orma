@@ -52,11 +52,21 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
 
     <section class="event-description content"><Content/></section>
 
-    {e.data.gallery?.length > 0 && <section class="event-gallery">
-      <div class="event-section-label">GALLERIA MEDIA</div>
-      <div class="event-gallery-grid">
-        {e.data.gallery.map((img,i)=><img src={img} alt={`${e.data.title} — galleria ${i+1}`} />)}
+    {e.data.gallery?.length > 0 && <section class="event-gallery" aria-label="Galleria immagini">
+      <div class="event-gallery-heading">
+        <div class="event-section-label">GALLERIA MEDIA</div>
+        {e.data.gallery.length > 1 && <div class="event-gallery-controls">
+          <span class="event-gallery-count" aria-live="polite"><span class="gallery-current">01</span> / {String(e.data.gallery.length).padStart(2,'0')}</span>
+          <button class="gallery-prev" type="button" aria-label="Immagine precedente" disabled>←</button>
+          <button class="gallery-next" type="button" aria-label="Immagine successiva">→</button>
+        </div>}
       </div>
+      <div class="event-gallery-viewport" tabindex="0" aria-label="Slideshow immagini">
+        <div class="event-gallery-track">
+          {e.data.gallery.map((img,i)=><figure class="event-gallery-slide"><img src={img} alt={e.data.title + " — immagine " + (i+1)} loading={i===0 ? "eager" : "lazy"} decoding="async" /></figure>)}
+        </div>
+      </div>
+      {e.data.gallery.length > 1 && <div class="event-gallery-progress" aria-hidden="true"><span></span></div>}
     </section>}
   </article>
   {hasTickets && <script is:inline>
@@ -66,3 +76,20 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
     });
   </script>}
 </Base>
+
+<script>
+document.querySelectorAll('.event-gallery').forEach((gallery) => {
+  const track=gallery.querySelector('.event-gallery-track'), slides=Array.from(gallery.querySelectorAll('.event-gallery-slide'));
+  const prev=gallery.querySelector('.gallery-prev'), next=gallery.querySelector('.gallery-next'), current=gallery.querySelector('.gallery-current'), progress=gallery.querySelector('.event-gallery-progress span'), viewport=gallery.querySelector('.event-gallery-viewport');
+  if(!track || slides.length<2 || !prev || !next) return;
+  let index=0;
+  const render=()=>{track.style.transform='translateX(-'+(index*100)+'%)'; current.textContent=String(index+1).padStart(2,'0'); prev.disabled=index===0; next.disabled=index===slides.length-1; progress.style.width=((index+1)/slides.length*100)+'%';};
+  prev.addEventListener('click',()=>{if(index>0){index--;render();}});
+  next.addEventListener('click',()=>{if(index<slides.length-1){index++;render();}});
+  viewport.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'&&index>0){index--;render();} if(event.key==='ArrowRight'&&index<slides.length-1){index++;render();}});
+  let touchStart=0;
+  viewport.addEventListener('touchstart',event=>{touchStart=event.changedTouches[0].clientX;},{passive:true});
+  viewport.addEventListener('touchend',event=>{const delta=event.changedTouches[0].clientX-touchStart;if(Math.abs(delta)<45)return;if(delta<0&&index<slides.length-1)index++;if(delta>0&&index>0)index--;render();},{passive:true});
+  render();
+});
+</script>
