@@ -60,7 +60,7 @@ collections:
       - {label: Testo, name: body, widget: markdown}
       - {label: Galleria, name: gallery, widget: list, required: false, field: {label: Immagine, name: image, widget: image}}
   - name: articles
-    label: Contents / Articoli
+    label: Contenuti / Articoli
     label_singular: Articolo
     folder: src/content/articles
     create: true
@@ -82,6 +82,7 @@ collections:
     summary: "{{source}} — {{title}}"
     fields:
       - {label: Testata / sito, name: source, widget: string, hint: "Es. Artribune"}
+      - {label: Logo (opzionale), name: logo, widget: image, required: false, hint: "Se presente, compare al posto del nome. Meglio SVG o PNG con sfondo trasparente"}
       - {label: Titolo, name: title, widget: string}
       - {label: Link, name: url, widget: string, hint: "Indirizzo completo, https://..."}
       - {label: Tipo, name: kind, widget: string, required: false, hint: "Es. Articolo, Intervista, Scheda dello spazio"}

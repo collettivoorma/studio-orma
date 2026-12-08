@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'; import {getCollection,render} from 'astro:content'; export async function getStaticPaths(){return (await getCollection('articles')).map(a=>({params:{slug:a.id},props:{a}}))}; const {a}=Astro.props; const {Content}=await render(a);
 ---
-<Base title={`${a.data.title} — Studio Orma`}><article class="detail"><div class="eyebrow">Contents · {a.data.date.toLocaleDateString('it-IT',{timeZone:'Europe/Rome'})}</div><h1>{a.data.title}</h1>{a.data.cover&&<figure class="article-cover"><img src={a.data.cover} alt={a.data.coverCaption || a.data.title}/>{a.data.coverCaption&&<figcaption>{a.data.coverCaption}</figcaption>}</figure>}<div class="detail-grid"><div class="meta">{a.data.author}</div><div class="content"><Content/></div></div></article>
+<Base title={`${a.data.title} — Studio Orma`}><article class="detail"><div class="eyebrow">Contenuti · {a.data.date.toLocaleDateString('it-IT',{timeZone:'Europe/Rome'})}</div><h1>{a.data.title}</h1>{a.data.cover&&<figure class="article-cover"><img src={a.data.cover} alt={a.data.coverCaption || a.data.title}/>{a.data.coverCaption&&<figcaption>{a.data.coverCaption}</figcaption>}</figure>}<div class="detail-grid"><div class="meta">{a.data.author}</div><div class="content"><Content/></div></div></article>
 <script is:inline>
 /* an image in the text with a title — ![alt](src "caption") — gets that title as a caption */
 document.querySelectorAll('.detail .content p > img[title]').forEach(img=>{

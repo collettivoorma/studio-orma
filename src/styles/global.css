@@ -972,6 +972,7 @@ html.lightbox-open body{overflow:hidden}
 }
 .media-row:last-child{border-bottom:1px solid var(--line)}
 .media-source{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.media-logo{display:block;width:auto;height:30px;max-width:150px;object-fit:contain;object-position:left center}
 .media-title{font-size:clamp(18px,1.7vw,24px);line-height:1.25;letter-spacing:-.01em}
 .media-meta{font-size:12px;opacity:.6}
 .media-go{justify-self:end;font-size:16px}
@@ -1288,6 +1289,7 @@ html.lightbox-open body{overflow:hidden}
     padding:18px 0
   }
   .media-source{grid-column:1;grid-row:1}
+  .media-logo{height:24px;margin-bottom:6px}
   .media-title{grid-column:1;grid-row:2}
   .media-meta{grid-column:1;grid-row:3}
   .media-go{grid-column:2;grid-row:1 / span 3;align-self:center}

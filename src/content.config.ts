@@ -50,6 +50,7 @@ const media = defineCollection({
   schema: z.object({
     title: z.string(),
     source: z.string(),                                          // e.g. Artribune
+    logo: z.string().optional(),                                 // logo image shown instead of the name
     url: z.string().url(),
     kind: z.string().optional(),                                 // e.g. Articolo, Scheda dello spazio
     author: z.string().optional(),

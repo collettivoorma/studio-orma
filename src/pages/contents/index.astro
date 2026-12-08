@@ -1,9 +1,0 @@
----
-import Base from '../../layouts/Base.astro';
-import {getCollection} from 'astro:content';
-const articles=(await getCollection('articles')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
----
-<Base title="Contents — Studio Orma">
-  <header class="archive-head"><div class="eyebrow">Testi / Interviste / Note</div><h1>Contents</h1></header>
-  <section class="section contents-list">{articles.length?articles.map(a=><a class="event-row" href={`/contents/${a.id}`}><span class="meta">{a.data.date.toLocaleDateString('it-IT',{timeZone:'Europe/Rome'})}</span><span class="title">{a.data.title}</span><span class="where">{a.data.author}</span><span>→</span></a>):<p class="empty">La sezione Contents è pronta: il primo articolo può essere pubblicato dal CMS.</p>}</section>
-</Base>
