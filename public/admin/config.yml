@@ -70,5 +70,6 @@ collections:
       - {label: Autore, name: author, widget: string, required: false}
       - {label: Data, name: date, widget: datetime, time_format: false}
       - {label: Immagine copertina, name: cover, widget: image, required: false}
+      - {label: Didascalia copertina, name: coverCaption, widget: string, required: false, hint: "Es. El Greco - Fabula (1580)"}
       - {label: Breve descrizione, name: excerpt, widget: text, required: false}
-      - {label: Testo, name: body, widget: markdown}
+      - {label: Testo, name: body, widget: markdown, hint: "Per la didascalia di un'immagine nel testo, scrivila nel campo Titolo dell'immagine"}

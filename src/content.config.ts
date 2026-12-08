@@ -39,6 +39,7 @@ const articles = defineCollection({
     author: z.string().optional(),
     date: z.coerce.date(),
     cover: z.string().optional(),
+    coverCaption: z.string().optional(),                         // credit/caption under the cover image
     excerpt: z.string().optional(),
   }),
 });
