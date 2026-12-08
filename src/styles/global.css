@@ -947,8 +947,16 @@ html.lightbox-open body{overflow:hidden}
 }
 
 /* ARTICLES: cover and in-text images with captions */
-.article-cover{margin:55px 0 0}
-.article-cover img{max-height:85vh;object-fit:contain;object-position:left center}
+/* one reading column: cover, author, text and images share the same edges */
+.article-column{max-width:780px;margin-top:55px}
+.article-cover{margin:0}
+.article-cover img{width:100%;height:auto}
+.article-author{
+  margin:34px 0 26px;
+  font-size:12px;
+  letter-spacing:.06em;
+  text-transform:uppercase
+}
 .article-cover figcaption,
 .content-figure figcaption{
   margin-top:10px;
