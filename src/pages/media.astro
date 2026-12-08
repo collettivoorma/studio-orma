@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import MediaList from '../components/MediaList.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+---
+<Base title="Media — Studio Orma" description="Articoli e pubblicazioni su Studio Orma.">
+  <header class="archive-head"><div class="eyebrow">Rassegna stampa / Dicono di noi</div><h1>Media</h1></header>
+  <section class="section"><MediaList /></section>
+  <div class="section press-instagram"><InstagramFeed count={9} /></div>
+</Base>

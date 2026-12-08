@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import InstagramFeed from '../components/InstagramFeed.astro';
+import MediaList from '../components/MediaList.astro';
 const events = (await getCollection('events')).sort((a,b)=>b.data.start.valueOf()-a.data.start.valueOf());
 // slideshow: events marked "Primo nella slideshow" (pinned) go first, the rest stay newest-first
 const slides = [...events].sort((a,b)=>Number(b.data.pinned)-Number(a.data.pinned));
@@ -59,8 +60,12 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
     </div>
   </section>
   <section class="wix-section journal-home">
-    <div class="section-head"><div class="section-label">PRESS</div><a class="line-link" href="/journal">VEDI TUTTI →</a></div>
-    <p class="journal-intro">Articoli, rassegna stampa, approfondimenti e conversazioni intorno alle mostre e alla ricerca degli artisti.</p>
+    <div class="section-head"><div class="section-label">CONTENTS</div><a class="line-link" href="/contents">VEDI TUTTI →</a></div>
+    <p class="journal-intro">Testi, approfondimenti e conversazioni intorno alle mostre e alla ricerca degli artisti.</p>
+  </section>
+  <section class="wix-section media-home">
+    <div class="section-head"><div class="section-label">MEDIA</div><a class="line-link" href="/media">VEDI TUTTI →</a></div>
+    <MediaList limit={4} />
     <InstagramFeed count={6} />
   </section>
   <script is:inline>

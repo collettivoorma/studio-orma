@@ -44,4 +44,18 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { events, articles };
+// external coverage: articles and listings about Studio Orma on other sites
+const media = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/media' }),
+  schema: z.object({
+    title: z.string(),
+    source: z.string(),                                          // e.g. Artribune
+    url: z.string().url(),
+    kind: z.string().optional(),                                 // e.g. Articolo, Scheda dello spazio
+    author: z.string().optional(),
+    date: z.coerce.date().optional(),
+    order: z.number().optional(),                                // lower numbers first
+  }),
+});
+
+export const collections = { events, articles, media };

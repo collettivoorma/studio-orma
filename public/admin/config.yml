@@ -60,7 +60,7 @@ collections:
       - {label: Testo, name: body, widget: markdown}
       - {label: Galleria, name: gallery, widget: list, required: false, field: {label: Immagine, name: image, widget: image}}
   - name: articles
-    label: Journal / Articoli
+    label: Contents / Articoli
     label_singular: Articolo
     folder: src/content/articles
     create: true
@@ -73,3 +73,19 @@ collections:
       - {label: Didascalia copertina, name: coverCaption, widget: string, required: false, hint: "Es. El Greco - Fabula (1580)"}
       - {label: Breve descrizione, name: excerpt, widget: text, required: false}
       - {label: Testo, name: body, widget: markdown, hint: "Per la didascalia di un'immagine nel testo, scrivila nel campo Titolo dell'immagine"}
+  - name: media
+    label: Media (articoli esterni)
+    label_singular: Link media
+    folder: src/content/media
+    create: true
+    slug: "{{slug}}"
+    summary: "{{source}} — {{title}}"
+    fields:
+      - {label: Testata / sito, name: source, widget: string, hint: "Es. Artribune"}
+      - {label: Titolo, name: title, widget: string}
+      - {label: Link, name: url, widget: string, hint: "Indirizzo completo, https://..."}
+      - {label: Tipo, name: kind, widget: string, required: false, hint: "Es. Articolo, Intervista, Scheda dello spazio"}
+      - {label: Autore, name: author, widget: string, required: false}
+      - {label: Data, name: date, widget: datetime, time_format: false, required: false}
+      - {label: Ordine, name: order, widget: number, required: false, hint: "Numeri più bassi compaiono prima"}
+      - {label: Note, name: body, widget: markdown, required: false}

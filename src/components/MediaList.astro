@@ -1,0 +1,14 @@
+---
+import { getMedia, mediaMeta } from '../lib/media';
+interface Props { limit?: number; }
+const items = (await getMedia()).slice(0, Astro.props.limit ?? Infinity);
+const arrow = '<svg class="arrow-ne" viewBox="0 0 12 12" width="0.8em" height="0.8em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg>';
+---
+<div class="media-list">
+  {items.map((m) => <a class="media-row" href={m.data.url} target="_blank" rel="noopener noreferrer">
+    <span class="media-source">{m.data.source}</span>
+    <span class="media-title">{m.data.title}</span>
+    <span class="media-meta">{mediaMeta(m)}</span>
+    <span class="media-go" set:html={arrow}></span>
+  </a>)}
+</div>

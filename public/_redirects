@@ -1,0 +1,2 @@
+/journal /contents 301
+/journal/* /contents/:splat 301

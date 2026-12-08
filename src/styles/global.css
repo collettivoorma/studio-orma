@@ -960,6 +960,27 @@ html.lightbox-open body{overflow:hidden}
 .content-figure{margin:2.2em 0}
 .content-figure img{width:auto;max-width:100%;max-height:80vh}
 
+/* MEDIA: external articles and listings about Studio Orma */
+.media-row{
+  display:grid;
+  grid-template-columns:minmax(120px,1fr) 2.2fr minmax(160px,1.2fr) 24px;
+  gap:20px;
+  align-items:center;
+  padding:22px 0;
+  border-top:1px solid var(--line);
+  transition:opacity .2s ease
+}
+.media-row:last-child{border-bottom:1px solid var(--line)}
+.media-source{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.media-title{font-size:clamp(18px,1.7vw,24px);line-height:1.25;letter-spacing:-.01em}
+.media-meta{font-size:12px;opacity:.6}
+.media-go{justify-self:end;font-size:16px}
+@media(hover:hover){
+  .media-list:hover .media-row{opacity:.45}
+  .media-list .media-row:hover{opacity:1}
+}
+.media-home .ig-feed{margin-top:clamp(55px,7vw,90px)}
+
 /* INSTAGRAM FEED (Press page + homepage Press block) */
 
 .ig-feed{
@@ -1260,4 +1281,14 @@ html.lightbox-open body{overflow:hidden}
   .event-row .year{
     display:none
   }
+
+  .media-row{
+    grid-template-columns:1fr 20px;
+    gap:6px 12px;
+    padding:18px 0
+  }
+  .media-source{grid-column:1;grid-row:1}
+  .media-title{grid-column:1;grid-row:2}
+  .media-meta{grid-column:1;grid-row:3}
+  .media-go{grid-column:2;grid-row:1 / span 3;align-self:center}
 }
