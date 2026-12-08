@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import InstagramFeed from '../components/InstagramFeed.astro';
 const events = (await getCollection('events')).sort((a,b)=>b.data.start.valueOf()-a.data.start.valueOf());
 // slideshow: events marked "Primo nella slideshow" (pinned) go first, the rest stay newest-first
 const slides = [...events].sort((a,b)=>Number(b.data.pinned)-Number(a.data.pinned));
@@ -60,6 +61,7 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
   <section class="wix-section journal-home">
     <div class="section-head"><div class="section-label">PRESS</div><a class="line-link" href="/journal">VEDI TUTTI →</a></div>
     <p class="journal-intro">Articoli, rassegna stampa, approfondimenti e conversazioni intorno alle mostre e alla ricerca degli artisti.</p>
+    <InstagramFeed count={6} />
   </section>
   <script is:inline>
     (()=>{const slides=[...document.querySelectorAll('.slide')];if(!slides.length)return;let i=0,timer;const counter=document.getElementById('slideCurrent');const show=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));if(counter)counter.textContent=String(i+1).padStart(2,'0')};const start=()=>{clearInterval(timer);timer=setInterval(()=>show(i+1),10000)};const stop=()=>clearInterval(timer);document.querySelector('.slider-next')?.addEventListener('click',()=>{show(i+1);start()});document.querySelector('.slider-prev')?.addEventListener('click',()=>{show(i-1);start()});const showcase=document.querySelector('.showcase');showcase?.addEventListener('mouseenter',stop);showcase?.addEventListener('mouseleave',start);start();})();

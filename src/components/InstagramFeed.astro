@@ -1,0 +1,61 @@
+---
+/* Latest Instagram posts, loaded in the browser from /api/instagram (functions/api/instagram.js).
+   If the feed isn't available, a link to the profile is shown instead. */
+interface Props { count?: number; heading?: string; }
+const { count = 6, heading = 'Instagram' } = Astro.props;
+const profile = 'https://www.instagram.com/studioorma/';
+---
+<section class="ig-feed" data-count={count} aria-label="Ultimi post Instagram">
+  <div class="ig-head">
+    <div class="ig-title">
+      <div class="event-section-label">{heading}</div>
+      <p class="ig-sub">Gli ultimi post di <a href={profile} target="_blank" rel="noopener noreferrer">@studioorma</a></p>
+    </div>
+    <a class="line-link ig-follow" href={profile} target="_blank" rel="noopener noreferrer">Segui su Instagram <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
+  </div>
+  <div class="ig-grid" aria-busy="true">
+    {Array.from({ length: count }).map(() => <span class="ig-tile ig-skeleton" aria-hidden="true"></span>)}
+  </div>
+  <a class="ig-fallback" href={profile} target="_blank" rel="noopener noreferrer" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+    <span>Guarda gli ultimi post su Instagram · @studioorma</span>
+  </a>
+</section>
+
+<script>
+const ICONS: Record<string,string> = {
+  VIDEO: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+  CAROUSEL_ALBUM: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>',
+};
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+const fmtDate = (iso: string) => { try { return new Date(iso).toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'numeric',month:'short',year:'numeric'}); } catch { return ''; } };
+
+let request: Promise<any> | null = null;     // one fetch even if the feed appears twice on a page
+const load = () => (request ??= fetch('/api/instagram', { headers: { accept: 'application/json' } }).then((r) => r.ok ? r.json() : Promise.reject(r.status)));
+
+document.querySelectorAll<HTMLElement>('.ig-feed').forEach(async (feed) => {
+  const grid = feed.querySelector<HTMLElement>('.ig-grid')!;
+  const fallback = feed.querySelector<HTMLElement>('.ig-fallback')!;
+  const count = Number(feed.dataset.count) || 6;
+  try {
+    const { posts } = await load();
+    if (!posts?.length) throw new Error('empty');
+    grid.innerHTML = posts.slice(0, count).map((p: any) => {
+      const caption = esc((p.caption || '').trim());
+      const alt = caption ? caption.slice(0, 120) : 'Post Instagram di Studio Orma';
+      return `<a class="ig-tile" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">
+        <img src="${esc(p.image)}" alt="${alt}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        ${ICONS[p.type] ? `<span class="ig-type">${ICONS[p.type]}</span>` : ''}
+        <span class="ig-overlay"><span class="ig-caption">${caption}</span><span class="ig-date">${esc(fmtDate(p.date))}</span></span>
+      </a>`;
+    }).join('');
+    // an image whose link has expired just disappears instead of showing a broken icon
+    grid.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => img.closest('.ig-tile')?.remove(), { once: true }));
+  } catch {
+    grid.hidden = true;
+    fallback.hidden = false;
+  } finally {
+    grid.removeAttribute('aria-busy');
+  }
+});
+</script>
