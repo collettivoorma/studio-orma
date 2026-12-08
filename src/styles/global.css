@@ -716,7 +716,6 @@ img{
 .event-gallery-viewport{
   overflow:hidden;
   width:100%;
-  background:#f3f3f1;
   outline-offset:5px;
   touch-action:pan-y
 }
@@ -724,6 +723,7 @@ img{
 .event-gallery-track{
   display:flex;
   width:100%;
+  align-items:flex-start;
   transition:transform .55s cubic-bezier(.22,.7,.25,1);
   will-change:transform
 }
@@ -731,20 +731,19 @@ img{
 .event-gallery-slide{
   flex:0 0 100%;
   width:100%;
+  min-width:0;
   margin:0;
-  height:clamp(320px,65vw, min(76vh, 820px));
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden
+  padding:0;
+  display:block
 }
 
 .event-gallery-slide img{
+  display:block;
   width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center;
-  display:block
+  height:auto;
+  max-width:100%;
+  object-fit:initial;
+  object-position:center
 }
 
 .event-gallery-progress{
@@ -767,7 +766,6 @@ img{
   .event-gallery-heading{margin-bottom:16px}
   .event-gallery-controls{gap:12px}
   .event-gallery-controls button{width:34px;height:34px}
-  .event-gallery-slide{height:min(68vh,620px);min-height:260px}
 }
 
 /* JOURNAL */
