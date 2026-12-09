@@ -13,7 +13,10 @@ const {title='Studio Orma',description='Spazio indipendente per le arti contempo
 <body>
   <header class="site-header">
     <a class="orma" href="/">STUDIO ORMA</a>
-    <nav aria-label="Navigazione principale">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu">
+      <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <nav id="site-nav" aria-label="Navigazione principale">
       <a href="/">HOME</a>
       <a href="/about">ABOUT</a>
       <a href="/events">MOSTRE ED EVENTI</a>
@@ -22,6 +25,19 @@ const {title='Studio Orma',description='Spazio indipendente per le arti contempo
       <a href="/#contact">CONTATTI</a>
     </nav>
   </header>
+  <script is:inline>
+  (()=>{
+    const header=document.querySelector('.site-header'), btn=header.querySelector('.menu-toggle'), nav=header.querySelector('nav');
+    const here=location.pathname.replace(/\/$/,'')||'/';
+    nav.querySelectorAll('a').forEach(a=>{const p=new URL(a.href).pathname.replace(/\/$/,'')||'/'; if(!a.hash && (p===here || (p!=='/' && here.startsWith(p+'/')))) a.setAttribute('aria-current','page');});
+    const set=(open)=>{header.classList.toggle('menu-open',open); btn.setAttribute('aria-expanded',String(open)); btn.setAttribute('aria-label',open?'Chiudi il menu':'Apri il menu');};
+    btn.addEventListener('click',()=>set(!header.classList.contains('menu-open')));
+    nav.addEventListener('click',e=>{if(e.target.closest('a')) set(false);});
+    document.addEventListener('click',e=>{if(!header.contains(e.target)) set(false);});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && header.classList.contains('menu-open')){set(false);btn.focus();}});
+    matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches) set(false);});
+  })();
+  </script>
   <main><slot/></main>
   <footer id="contact" class="contact">
     <div class="contact-title">CONTATTI</div>

@@ -9,8 +9,8 @@ city: Roma
 featured: true
 pinned: true
 cover: /images/mariangela1.jpeg
-homeCover: /images/mariangela1-hd.jpg
-homeFocus: bottom
+homeCover: /images/mariangela1-hd-wide.jpg
+homeFocus: center
 titleFont: default
 excerpt: Un'installazione audiovisiva a cura di Studio Orma
 gallery:
