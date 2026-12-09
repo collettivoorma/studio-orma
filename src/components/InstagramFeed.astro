@@ -1,18 +1,18 @@
 ---
 /* Latest Instagram posts, loaded in the browser from /api/instagram (functions/api/instagram.js).
    If the feed isn't available, a link to the profile is shown instead. */
-interface Props { count?: number; heading?: string; }
-const { count = 6, heading = 'Instagram' } = Astro.props;
+interface Props { count?: number; heading?: string; bare?: boolean; }   // bare: no built-in heading (the page provides one)
+const { count = 6, heading = 'Instagram', bare = false } = Astro.props;
 const profile = 'https://www.instagram.com/studioorma/';
 ---
-<section class="ig-feed" data-count={count} aria-label="Ultimi post Instagram">
-  <div class="ig-head">
+<section class:list={["ig-feed", { "ig-feed-bare": bare }]} data-count={count} aria-label="Ultimi post Instagram">
+  {!bare && <div class="ig-head">
     <div class="ig-title">
       <div class="event-section-label">{heading}</div>
       <p class="ig-sub">Gli ultimi post di <a href={profile} target="_blank" rel="noopener noreferrer">@studioorma</a></p>
     </div>
     <a class="line-link ig-follow" href={profile} target="_blank" rel="noopener noreferrer">Segui su Instagram <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
-  </div>
+  </div>}
   <div class="ig-grid" aria-busy="true">
     {Array.from({ length: count }).map(() => <span class="ig-tile ig-skeleton" aria-hidden="true"></span>)}
   </div>

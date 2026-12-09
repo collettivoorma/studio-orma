@@ -1016,7 +1016,32 @@ html.lightbox-open body{overflow:hidden}
   .media-list:hover .media-row{opacity:.45}
   .media-list .media-row:hover{opacity:1}
 }
-.media-home .ig-feed{margin-top:clamp(55px,7vw,90px)}
+/* homepage "Media e contenuti": our own articles in the same rows */
+.media-thumb{display:block;width:96px;height:68px;object-fit:cover}
+.media-sub{display:block;margin-top:6px;font-size:12px;letter-spacing:0;opacity:.6}
+.media-meta.redazione{opacity:1;font-size:12px;letter-spacing:.02em;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.orma-mini{
+  font-family:Oswald,Arial,sans-serif;
+  font-weight:500;
+  font-size:19px;
+  line-height:1;
+  letter-spacing:-.05em;
+  text-transform:uppercase;
+  white-space:nowrap
+}
+.media-source .orma-mini{font-size:24px}
+
+/* homepage Instagram section: bold title, smaller than the big section labels */
+.section-head-small{margin-bottom:28px;align-items:baseline}
+.section-label-small{
+  margin:0;
+  font-size:clamp(22px,2.1vw,30px);
+  line-height:1.1;
+  font-weight:600;
+  letter-spacing:-.03em
+}
+.ig-feed.ig-feed-bare{margin-top:0;padding-top:0;border-top:0}
+.section-head-actions .line-link{white-space:nowrap}
 
 /* INSTAGRAM FEED (Press page + homepage Press block) */
 
@@ -1359,6 +1384,9 @@ html.lightbox-open body{overflow:hidden}
   }
   .media-source{grid-column:1;grid-row:1}
   .media-logo{height:24px;margin-bottom:6px}
+  .media-thumb{width:120px;height:80px;margin-bottom:6px}
+  .section-head-small{flex-direction:column;align-items:flex-start;gap:10px}
+  .media-home .section-head{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:36px}
   .media-title{grid-column:1;grid-row:2}
   .media-meta{grid-column:1;grid-row:3}
   .media-go{grid-column:2;grid-row:1 / span 3;align-self:center}

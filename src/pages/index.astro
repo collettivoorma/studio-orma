@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import InstagramFeed from '../components/InstagramFeed.astro';
-import MediaList from '../components/MediaList.astro';
+import LatestFeed from '../components/LatestFeed.astro';
 const events = (await getCollection('events')).sort((a,b)=>b.data.start.valueOf()-a.data.start.valueOf());
 // slideshow: events marked "Primo nella slideshow" (pinned) go first, the rest stay newest-first
 const slides = [...events].sort((a,b)=>Number(b.data.pinned)-Number(a.data.pinned));
@@ -59,14 +59,19 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
       </a>)}
     </div>
   </section>
-  <section class="wix-section journal-home">
-    <div class="section-head"><div class="section-label">CONTENUTI</div><a class="line-link" href="/contenuti">VEDI TUTTI →</a></div>
-    <p class="journal-intro">Testi, approfondimenti e conversazioni intorno alle mostre e alla ricerca degli artisti.</p>
-  </section>
   <section class="wix-section media-home">
-    <div class="section-head"><div class="section-label">MEDIA</div><a class="line-link" href="/media">VEDI TUTTI →</a></div>
-    <MediaList limit={4} />
-    <InstagramFeed count={6} />
+    <div class="section-head">
+      <div class="section-label">MEDIA E CONTENUTI</div>
+      <div class="section-head-actions"><a class="line-link" href="/contenuti">CONTENUTI →</a><a class="line-link" href="/media">MEDIA →</a></div>
+    </div>
+    <LatestFeed limit={4} />
+  </section>
+  <section class="wix-section ig-home">
+    <div class="section-head section-head-small">
+      <h2 class="section-label-small">Ultimi post Instagram</h2>
+      <a class="line-link" href="https://www.instagram.com/studioorma/" target="_blank" rel="noopener noreferrer">SEGUI @STUDIOORMA ↗</a>
+    </div>
+    <InstagramFeed count={6} bare />
   </section>
   <script is:inline>
     (()=>{const slides=[...document.querySelectorAll('.slide')];if(!slides.length)return;let i=0,timer;const counter=document.getElementById('slideCurrent');const show=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));if(counter)counter.textContent=String(i+1).padStart(2,'0')};const start=()=>{clearInterval(timer);timer=setInterval(()=>show(i+1),10000)};const stop=()=>clearInterval(timer);document.querySelector('.slider-next')?.addEventListener('click',()=>{show(i+1);start()});document.querySelector('.slider-prev')?.addEventListener('click',()=>{show(i-1);start()});const showcase=document.querySelector('.showcase');showcase?.addEventListener('mouseenter',stop);showcase?.addEventListener('mouseleave',start);start();})();
