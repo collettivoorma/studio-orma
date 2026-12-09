@@ -19,7 +19,7 @@
  * Instagram is asked at most once every CACHE_SECONDS; visitors get the cached copy.
  */
 
-const BEHOLD_FEED_URL = '';                 // e.g. https://feeds.behold.so/AbCdEf123
+const BEHOLD_FEED_URL = 'https://feeds.behold.so/UbFxK3tfWl92So2rQbiu';                 // e.g. https://feeds.behold.so/AbCdEf123
 const BEHOLD_CACHE_SECONDS = 6 * 3600;        // Behold refreshes once a day on the free plan
 const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
 const LIMIT = 12;
