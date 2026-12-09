@@ -3,6 +3,11 @@
  *
  * Runs as a Cloudflare Pages Function (the `functions/` folder is picked up automatically).
  *
+ * Source 1 (used when set): a Behold JSON feed (behold.so). Paste the feed URL in BEHOLD_FEED_URL
+ * below, or set a BEHOLD_FEED_URL variable in Cloudflare. Free plan: 6 posts, updated daily,
+ * 1,200 requests/month, so the result is cached for BEHOLD_CACHE_SECONDS.
+ *
+ * Source 2 (fallback): Instagram's own API with a token.
  * Setup (Cloudflare dashboard → this Pages project → Settings):
  *   1. Variables and Secrets → add a *Secret* named INSTAGRAM_TOKEN
  *      = a long-lived Instagram User access token (Instagram API with Instagram Login,
@@ -14,6 +19,8 @@
  * Instagram is asked at most once every CACHE_SECONDS; visitors get the cached copy.
  */
 
+const BEHOLD_FEED_URL = '';                 // e.g. https://feeds.behold.so/AbCdEf123
+const BEHOLD_CACHE_SECONDS = 6 * 3600;        // Behold refreshes once a day on the free plan
 const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
 const LIMIT = 12;
 const CACHE_SECONDS = 30 * 60;
@@ -51,11 +58,41 @@ async function getToken(env, waitUntil) {
   return rec.token;
 }
 
+/** Behold feed → the same post shape the page expects. */
+async function fromBehold(feedUrl) {
+  const r = await fetch(feedUrl, { headers: { accept: 'application/json' } });
+  const data = await r.json();
+  if (!r.ok || !Array.isArray(data.posts)) throw new Error(data?.message || `Behold HTTP ${r.status}`);
+  return data.posts
+    .map((p) => ({
+      id: p.id,
+      url: p.permalink,
+      type: p.mediaType,                                        // IMAGE | VIDEO | CAROUSEL_ALBUM
+      image: p.sizes?.large?.mediaUrl || p.sizes?.medium?.mediaUrl || p.thumbnailUrl || (p.mediaType !== 'VIDEO' ? p.mediaUrl : null),
+      caption: (p.prunedCaption || p.caption || '').slice(0, 300),
+      date: p.timestamp,
+    }))
+    .filter((p) => p.image && p.url);
+}
+
 export async function onRequestGet({ request, env, waitUntil }) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL('/api/instagram?v=1', request.url).toString());
+  const cacheKey = new Request(new URL('/api/instagram?v=2', request.url).toString());
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
+
+  const beholdUrl = env.BEHOLD_FEED_URL || BEHOLD_FEED_URL;
+  if (beholdUrl) {
+    try {
+      const posts = await fromBehold(beholdUrl);
+      const res = json({ configured: true, source: 'behold', posts }, 200, BEHOLD_CACHE_SECONDS);
+      waitUntil(cache.put(cacheKey, res.clone()));
+      return res;
+    } catch (err) {
+      console.log('behold feed error:', String(err));
+      return json({ configured: true, posts: [] }, 502);
+    }
+  }
 
   const token = await getToken(env, waitUntil);
   if (!token) return json({ configured: false, posts: [] }, 503);
