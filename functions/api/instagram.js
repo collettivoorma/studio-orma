@@ -1,7 +1,7 @@
 /**
  * GET /api/instagram — latest posts of @studioorma, as JSON for the Press page.
  *
- * Runs as a Cloudflare Pages Function (the `functions/` folder is picked up automatically).
+ * Called by worker/index.js (the site runs as a Cloudflare Worker, see wrangler.jsonc).
  *
  * Source 1 (used when set): a Behold JSON feed (behold.so). Paste the feed URL in BEHOLD_FEED_URL
  * below, or set a BEHOLD_FEED_URL variable in Cloudflare. Free plan: 6 posts, updated daily,

@@ -1,0 +1,12 @@
+// Cloudflare Workers configuration for the Studio Orma site.
+// Static files come from dist/ (built by `npm run build`); worker/index.js handles /api/instagram.
+{
+  "name": "studio-orma",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "observability": { "enabled": true }
+}
