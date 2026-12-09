@@ -936,13 +936,6 @@ html.lightbox-open body{overflow:hidden}
   padding:clamp(45px,5.5vw,80px) var(--pad) 26px
 }
 
-.contact-title{
-  font-size:clamp(36px,5vw,72px);
-  letter-spacing:-.065em;
-  line-height:.9;
-  margin-bottom:clamp(28px,3.5vw,45px)
-}
-
 .contact-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));

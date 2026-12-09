@@ -8,7 +8,7 @@ location: Studio Orma
 city: Roma
 featured: true
 pinned: true
-cover: /images/mariangela1.jpeg
+cover: /images/mariangela1-hd.jpg
 homeCover: /images/mariangela1-hd-wide.jpg
 homeFocus: center
 titleFont: default
