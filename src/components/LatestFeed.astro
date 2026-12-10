@@ -1,7 +1,7 @@
 ---
 /* Homepage "Media e contenuti": our articles and external coverage together, newest first.
-   Our articles show their cover photo on the left and "La redazione STUDIO ORMA" on the right;
-   external items show the outlet's logo. Undated media links come after dated items. */
+   Our articles show "Contenuto" + the STUDIO ORMA wordmark where external items show the outlet's logo,
+   and the author on the right. Undated media links come after dated items. */
 import { getCollection } from 'astro:content';
 import { getMedia, mediaMeta } from '../lib/media';
 interface Props { limit?: number; }
@@ -17,9 +17,9 @@ const fmt = (d: Date) => d.toLocaleDateString('it-IT', { timeZone: 'Europe/Rome'
 <div class="media-list latest-list">
   {items.map((it) => it.kind === 'ours' ? (
     <a class="media-row media-row-ours" href={`/contenuti/${it.entry.id}`}>
-      <span class="media-source">{it.entry.data.cover ? <img class="media-thumb" src={it.entry.data.cover} alt="" loading="lazy" decoding="async" /> : <span class="orma-mini">STUDIO ORMA</span>}</span>
-      <span class="media-title">{it.entry.data.title}<span class="media-sub">{[it.entry.data.author, fmt(it.entry.data.date)].filter(Boolean).join(' · ')}</span></span>
-      <span class="media-meta redazione">La redazione <span class="orma-mini">STUDIO ORMA</span></span>
+      <span class="media-source"><span class="ours-label">Contenuto</span><span class="orma-mini">STUDIO ORMA</span></span>
+      <span class="media-title">{it.entry.data.title}</span>
+      <span class="media-meta">{[it.entry.data.author, fmt(it.entry.data.date)].filter(Boolean).join(' · ')}</span>
       <span class="media-go" aria-hidden="true">→</span>
     </a>
   ) : (
