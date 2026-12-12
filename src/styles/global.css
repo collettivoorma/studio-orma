@@ -1074,6 +1074,8 @@ html.lightbox-open body{overflow:hidden}
   overflow:hidden;
   background:#eee
 }
+/* Square previews on the homepage only. */
+.ig-home .ig-tile{aspect-ratio:1/1}
 .ig-tile img{
   width:100%;
   height:100%;
