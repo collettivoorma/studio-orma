@@ -4,8 +4,14 @@ import { getCollection } from 'astro:content';
 import InstagramFeed from '../components/InstagramFeed.astro';
 import LatestFeed from '../components/LatestFeed.astro';
 const events = (await getCollection('events')).sort((a,b)=>b.data.start.valueOf()-a.data.start.valueOf());
-// slideshow: events marked "Primo nella slideshow" (pinned) go first, the rest stay newest-first
-const slides = [...events].sort((a,b)=>Number(b.data.pinned)-Number(a.data.pinned));
+// Use Rome calendar dates, not the build server's timezone.
+const dayKey = (d: Date) => new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
+const today = dayKey(new Date());
+const slides = [...events].sort((a,b)=>{
+  const ad=dayKey(a.data.start), bd=dayKey(b.data.start);
+  const af=ad>today, bf=bd>today;
+  return af!==bf ? (af?-1:1) : af ? ad.localeCompare(bd) : bd.localeCompare(ad);
+});
 const fmt = (d:Date) => d.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',year:'numeric'});
 const fmtShort = (d:Date) => d.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit'});
 // date range for the slideshow, e.g. 04/12 — 17/12/2026
@@ -19,7 +25,7 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
 <Base>
   <section class="showcase" aria-label="Mostre recenti">
     <div class="slides">
-      {slides.map((e,i) => <article class:list={["slide", {active:i===0}]} data-slide={i}>
+      {slides.map((e,i) => <article class:list={["slide", {active:i===0}]} data-slide={i} data-start-day={dayKey(e.data.start)}>
         {(e.data.homeCover || e.data.cover) ? <img class={`focus-${e.data.homeFocus}`} src={e.data.homeCover || e.data.cover} alt={e.data.title} /> : <div class="slide-placeholder"></div>}
         <div class="slide-shade"></div>
         <a class="slide-link" href={`/events/${e.id}`} aria-label={`Vai all'evento ${e.data.title}`} tabindex="-1"></a>
@@ -74,7 +80,7 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
     <InstagramFeed count={6} bare />
   </section>
   <script is:inline>
-    (()=>{const slides=[...document.querySelectorAll('.slide')];if(!slides.length)return;let i=0,timer;const counter=document.getElementById('slideCurrent');const show=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));if(counter)counter.textContent=String(i+1).padStart(2,'0')};const start=()=>{clearInterval(timer);timer=setInterval(()=>show(i+1),10000)};const stop=()=>clearInterval(timer);document.querySelector('.slider-next')?.addEventListener('click',()=>{show(i+1);start()});document.querySelector('.slider-prev')?.addEventListener('click',()=>{show(i-1);start()});const showcase=document.querySelector('.showcase');showcase?.addEventListener('mouseenter',stop);showcase?.addEventListener('mouseleave',start);start();})();
+    (()=>{const slides=[...document.querySelectorAll('.slide')];if(!slides.length)return;const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());slides.sort((a,b)=>{const ad=a.dataset.startDay,bd=b.dataset.startDay,af=ad>today,bf=bd>today;return af!==bf?(af?-1:1):af?ad.localeCompare(bd):bd.localeCompare(ad)});slides.forEach((s,j)=>{s.dataset.slide=j;s.classList.toggle('active',j===0)});let i=0,timer;const counter=document.getElementById('slideCurrent');const show=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('active',j===i));if(counter)counter.textContent=String(i+1).padStart(2,'0')};const start=()=>{clearInterval(timer);timer=setInterval(()=>show(i+1),10000)};const stop=()=>clearInterval(timer);document.querySelector('.slider-next')?.addEventListener('click',()=>{show(i+1);start()});document.querySelector('.slider-prev')?.addEventListener('click',()=>{show(i-1);start()});const showcase=document.querySelector('.showcase');showcase?.addEventListener('mouseenter',stop);showcase?.addEventListener('mouseleave',start);start();})();
   </script>
   <script is:inline>
     /* events row: arrows scroll one card at a time and fade out at either end */
