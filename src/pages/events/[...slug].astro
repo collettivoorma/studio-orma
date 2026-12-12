@@ -105,7 +105,11 @@ document.querySelectorAll<HTMLElement>('.event-gallery').forEach((gallery) => {
   if(!track || !viewport || !slides.length) return;
   const multi = slides.length>1 && prev && next;
   let index=0;
-  const render=()=>{track.style.transform='translateX(-'+(index*100)+'%)'; if(!multi) return; current!.textContent=pad(index+1); prev!.disabled=index===0; next!.disabled=index===slides.length-1; progress!.style.width=((index+1)/slides.length*100)+'%';};
+  // Match the gallery height to the visible photo, not the tallest hidden slide.
+  const syncHeight=()=>{const height=slides[index].getBoundingClientRect().height;if(height>0)track.style.height=height+'px';};
+  const observer=new ResizeObserver(syncHeight);
+  slides.forEach(slide=>observer.observe(slide));
+  const render=()=>{syncHeight();track.style.transform='translateX(-'+(index*100)+'%)'; if(!multi) return; current!.textContent=pad(index+1); prev!.disabled=index===0; next!.disabled=index===slides.length-1; progress!.style.width=((index+1)/slides.length*100)+'%';};
   const go=(n:number)=>{index=Math.max(0,Math.min(slides.length-1,n));render();};
   if(multi){
     prev!.addEventListener('click',()=>go(index-1));
