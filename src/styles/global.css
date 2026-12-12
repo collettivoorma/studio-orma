@@ -526,8 +526,41 @@ img{
 
 /* EVENT PAGE STRUCTURE */
 
-.event-main-media{margin-top:55px}
-.event-main-media img{max-height:78vh;object-fit:cover}
+/* Shared editorial column for every event page. */
+.event-detail{
+  --event-section-gap:clamp(32px,5vw,64px)
+}
+.event-detail > .event-header,
+.event-detail > .event-main-media,
+.event-detail > .event-description,
+.event-detail > .event-gallery{
+  width:100%;
+  max-width:960px;
+  margin-inline:auto;
+  min-width:0;
+  box-sizing:border-box
+}
+.event-detail > .event-main-media,
+.event-detail > .event-description,
+.event-detail > .event-gallery{
+  margin-top:var(--event-section-gap)
+}
+.event-main-media img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:initial
+}
+.event-detail .event-header h1{max-width:100%;overflow-wrap:anywhere}
+.event-detail .event-description > :last-child{margin-bottom:0}
+.event-detail .event-description img{max-width:100%;height:auto}
+.event-detail .event-description figure{margin-inline:0}
+.event-detail .event-ticket{max-width:100%}
+.event-detail .event-gallery-track{transition:transform .55s cubic-bezier(.22,.7,.25,1),height .25s ease}
+@media(prefers-reduced-motion:reduce){
+  .event-detail .event-gallery-track{transition:none}
+}
 
 .event-header h1{
   font-size:clamp(42px,7vw,108px);
