@@ -1,5 +1,7 @@
 ---
+import EventResources from '../../components/EventResources.astro';
 import Base from '../../layouts/Base.astro';
+import '../../styles/event-feature.css';
 import {getCollection,render} from 'astro:content';
 export async function getStaticPaths(){return (await getCollection('events')).map(e=>({params:{slug:e.id},props:{e}}))}
 const {e}=Astro.props;
@@ -10,6 +12,13 @@ const sameYear=end && end.getFullYear()===start.getFullYear();
 const dates=end && end.getTime()!==start.getTime()
   ? `${start.toLocaleDateString('it-IT',sameYear?{timeZone:'Europe/Rome',day:'numeric',month:'long'}:full)} — ${end.toLocaleDateString('it-IT',full)}`
   : start.toLocaleDateString('it-IT',full);
+
+// Captioned galleries use the archive layout. Older galleries keep their existing presentation.
+const feature = e.data.views.length > 0;
+const photos = feature ? e.data.views : e.data.gallery.map((image, i) => ({
+  image, alt: e.data.title + ' — immagine ' + (i + 1), caption: '', credit: '',
+}));
+const Info = feature ? 'div' : 'header';
 
 // tickets
 const price = typeof e.data.price === 'number' ? `${e.data.price} €` : e.data.price?.trim();
@@ -22,15 +31,26 @@ const isPast = Date.now() > closeAt.getTime();
 const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Prenotazione — ${e.data.title}`)}`;
 ---
 <Base title={`${e.data.title} — Studio Orma`} description={e.data.excerpt}>
-  <article class="detail event-detail">
-    <header class="event-header">
-      <h1 class={`title-font-${e.data.titleFont || 'default'}`}>{e.data.title}</h1>
-      {e.data.artist && <p class="event-artist">{e.data.artist}</p>}
+  <article class:list={["detail", "event-detail", {"event-feature": feature}]}>
+    {feature && <header class="feature-heading">
+      <div>
+        <h1 class={`title-font-${e.data.titleFont}`}>{e.data.title}</h1>
+        {e.data.artist && <p class="event-artist">{e.data.artist}</p>}
+      </div>
+      {e.data.excerpt && <p class="feature-intro">{e.data.excerpt}</p>}
+    </header>}
+
+    <Info class="event-header">
+      {!feature && <>
+        <h1 class={`title-font-${e.data.titleFont || 'default'}`}>{e.data.title}</h1>
+        {e.data.artist && <p class="event-artist">{e.data.artist}</p>}
+      </>}
       <p class="event-dates">{dates}{e.data.time && <span class="event-time"> · {e.data.time}</span>}</p>
       {e.data.opening && <p class="event-opening"><span class="event-opening-badge">Opening {e.data.opening}</span></p>}
       {e.data.hours && <p class="event-hours"><span class="event-hours-label">Orari di apertura</span> {e.data.hours}</p>}
       <p class="event-place">{e.data.location.toLowerCase().includes(e.data.city.toLowerCase()) ? e.data.location : `${e.data.location}, ${e.data.city}`}</p>
 
+      {e.data.curators && <p class="event-curators">A cura di {e.data.curators}</p>}
       {hasTickets && <div class:list={["event-ticket", {"is-closed": isPast}]} data-close-after={closeAt.toISOString()}>
         {price && <div class="event-price">
           <span class="event-ticket-label">Prenotazione evento</span>
@@ -46,17 +66,25 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
           <p class="ticket-closed">Evento concluso</p>
         </div>
       </div>}
-    </header>
+      {feature && <EventResources event={e}>{e.data.textTitle && <Content/>}</EventResources>}
+    </Info>
 
-    {e.data.cover && <section class="event-main-media"><img src={e.data.cover} alt={e.data.title} /></section>}
+    {!feature && e.data.cover && <section class="event-main-media"><img src={e.data.cover} alt={e.data.title} /></section>}
 
-    <section class="event-description content"><Content/></section>
+    {!e.data.textTitle && <section class="event-description content"><Content/></section>}
 
-    {e.data.gallery?.length > 0 && <section class="event-gallery" aria-label="Galleria immagini">
+    {photos.length > 0 && <section class="event-gallery" aria-label="Galleria immagini">
       <div class="event-gallery-heading">
-        <div class="event-section-label">GALLERIA MEDIA</div>
-        {e.data.gallery.length > 1 && <div class="event-gallery-controls">
-          <span class="event-gallery-count" aria-live="polite"><span class="gallery-current">01</span> / {String(e.data.gallery.length).padStart(2,'0')}</span>
+        {feature ? (
+          <div class="feature-captions" aria-live="polite" aria-atomic="true">
+            {photos.map((photo, i) => <div data-caption hidden={i !== 0}>
+              <em>{photo.caption}</em>
+              {photo.credit && <span>Foto di {photo.credit}</span>}
+            </div>)}
+          </div>
+        ) : <div class="event-section-label">GALLERIA MEDIA</div>}
+        {photos.length > 1 && <div class="event-gallery-controls">
+          <span class="event-gallery-count" aria-live="polite"><span class="gallery-current">01</span> / {String(photos.length).padStart(2,'0')}</span>
           <button class="gallery-prev" type="button" aria-label="Immagine precedente" disabled>←</button>
           <button class="gallery-next" type="button" aria-label="Immagine successiva">→</button>
         </div>}
@@ -64,26 +92,27 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
       <div class="event-gallery-viewport" tabindex="0" aria-label="Slideshow immagini">
         <button class="gallery-zoom" type="button" aria-label="Ingrandisci immagine"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
         <div class="event-gallery-track">
-          {e.data.gallery.map((img,i)=><figure class="event-gallery-slide"><img src={img} alt={e.data.title + " — immagine " + (i+1)} loading={i===0 ? "eager" : "lazy"} decoding="async" /></figure>)}
+          {photos.map((photo,i)=><figure class="event-gallery-slide" aria-hidden={i !== 0}><img src={photo.image} alt={photo.alt} loading={i===0 ? "eager" : "lazy"} decoding="async" /></figure>)}
         </div>
       </div>
-      {e.data.gallery.length > 1 && <div class="event-gallery-progress" aria-hidden="true"><span></span></div>}
+      {photos.length > 1 && <div class="event-gallery-progress" aria-hidden="true"><span></span></div>}
       <div class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Galleria a schermo intero" hidden>
         <div class="lightbox-bar">
-          <span class="lightbox-count" aria-live="polite"><span class="lightbox-current">01</span> / {String(e.data.gallery.length).padStart(2,'0')}</span>
+          <span class="lightbox-count" aria-live="polite"><span class="lightbox-current">01</span> / {String(photos.length).padStart(2,'0')}</span>
           <button class="lightbox-close" type="button" aria-label="Chiudi">×</button>
         </div>
         <div class="lightbox-viewport">
           <div class="lightbox-track">
-            {e.data.gallery.map((img,i)=><figure class="lightbox-slide"><img data-src={img} alt={e.data.title + " — immagine " + (i+1)} decoding="async" /></figure>)}
+            {photos.map((photo,i)=><figure class="lightbox-slide"><img data-src={photo.image} alt={photo.alt} decoding="async" /></figure>)}
           </div>
         </div>
-        {e.data.gallery.length > 1 && <div class="lightbox-nav">
+        {photos.length > 1 && <div class="lightbox-nav">
           <button class="lightbox-prev" type="button" aria-label="Immagine precedente">←</button>
           <button class="lightbox-next" type="button" aria-label="Immagine successiva">→</button>
         </div>}
       </div>
     </section>}
+    {!feature && <EventResources event={e}>{e.data.textTitle && <Content/>}</EventResources>}
   </article>
   {hasTickets && <script is:inline>
     /* the site is static: if it hasn't been rebuilt since the event, close sales in the browser */
@@ -94,7 +123,7 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
 </Base>
 
 <script>
-/* mobile / touch screens: tapping a gallery image opens it full screen */
+/* Captioned exhibitions also allow desktop zoom. */
 const LIGHTBOX_MQ = window.matchMedia('(max-width:760px), (hover:none) and (pointer:coarse)');
 const pad = (n:number) => String(n).padStart(2,'0');
 const isZoomed = () => (window.visualViewport?.scale ?? 1) > 1.02;
@@ -103,13 +132,24 @@ document.querySelectorAll<HTMLElement>('.event-gallery').forEach((gallery) => {
   const track=gallery.querySelector<HTMLElement>('.event-gallery-track'), slides=Array.from(gallery.querySelectorAll('.event-gallery-slide'));
   const prev=gallery.querySelector<HTMLButtonElement>('.gallery-prev'), next=gallery.querySelector<HTMLButtonElement>('.gallery-next'), current=gallery.querySelector('.gallery-current'), progress=gallery.querySelector<HTMLElement>('.event-gallery-progress span'), viewport=gallery.querySelector<HTMLElement>('.event-gallery-viewport');
   if(!track || !viewport || !slides.length) return;
+  const captions = gallery.querySelectorAll<HTMLElement>('[data-caption]');
   const multi = slides.length>1 && prev && next;
   let index=0;
   // Match the gallery height to the visible photo, not the tallest hidden slide.
   const syncHeight=()=>{const height=slides[index].getBoundingClientRect().height;if(height>0)track.style.height=height+'px';};
   const observer=new ResizeObserver(syncHeight);
   slides.forEach(slide=>observer.observe(slide));
-  const render=()=>{syncHeight();track.style.transform='translateX(-'+(index*100)+'%)'; if(!multi) return; current!.textContent=pad(index+1); prev!.disabled=index===0; next!.disabled=index===slides.length-1; progress!.style.width=((index+1)/slides.length*100)+'%';};
+  const render=()=>{
+    syncHeight();
+    track.style.transform='translateX(-'+(index*100)+'%)';
+    captions.forEach((caption,i)=>{caption.hidden=i!==index;});
+    slides.forEach((slide,i)=>slide.setAttribute('aria-hidden', String(i!==index)));
+    if(!multi) return;
+    current!.textContent=pad(index+1);
+    prev!.disabled=index===0;
+    next!.disabled=index===slides.length-1;
+    progress!.style.width=((index+1)/slides.length*100)+'%';
+  };
   const go=(n:number)=>{index=Math.max(0,Math.min(slides.length-1,n));render();};
   if(multi){
     prev!.addEventListener('click',()=>go(index-1));
@@ -133,6 +173,7 @@ document.querySelectorAll<HTMLElement>('.event-gallery').forEach((gallery) => {
     lbTrack.style.transition=animate?'':'none';
     lbTrack.style.transform='translateX(-'+(lbIndex*100)+'%)';
     if(lbCurrent) lbCurrent.textContent=pad(lbIndex+1);
+    lbImgs.forEach((img,i)=>img.setAttribute('aria-hidden', String(i!==lbIndex)));
     if(lbPrev) lbPrev.disabled=lbIndex===0;
     if(lbNext) lbNext.disabled=lbIndex===lbImgs.length-1;
     load(lbIndex); load(lbIndex+1); load(lbIndex-1);
@@ -141,6 +182,7 @@ document.querySelectorAll<HTMLElement>('.event-gallery').forEach((gallery) => {
   const openBox=(i:number)=>{
     if(open) return;
     open=true; lbIndex=i; lastFocus=document.activeElement;
+    if(captions.length) gallery.closest('main')?.setAttribute('inert','');
     box.hidden=false; document.documentElement.classList.add('lightbox-open');
     lbRender(false);
     requestAnimationFrame(()=>box.classList.add('is-open'));
@@ -149,6 +191,7 @@ document.querySelectorAll<HTMLElement>('.event-gallery').forEach((gallery) => {
   };
   const closeBox=(fromHistory=false)=>{
     if(!open) return;
+    if(captions.length) gallery.closest('main')?.removeAttribute('inert');
     open=false; box.classList.remove('is-open'); box.hidden=true;
     document.documentElement.classList.remove('lightbox-open');
     go(lbIndex);                              // the slideshow follows the last photo seen
@@ -158,7 +201,7 @@ document.querySelectorAll<HTMLElement>('.event-gallery').forEach((gallery) => {
   };
   window.addEventListener('popstate',()=>{if(open) closeBox(true);});
 
-  const tryOpen=()=>{ if(swiped){swiped=false;return;} if(LIGHTBOX_MQ.matches) openBox(index); };
+  const tryOpen=()=>{ if(swiped){swiped=false;return;} if(captions.length || LIGHTBOX_MQ.matches) openBox(index); };
   track.addEventListener('click',tryOpen);
   gallery.querySelector('.gallery-zoom')?.addEventListener('click',(ev)=>{ev.stopPropagation(); openBox(index);});
 
@@ -167,6 +210,12 @@ document.querySelectorAll<HTMLElement>('.event-gallery').forEach((gallery) => {
   lbNext?.addEventListener('click',()=>lbGo(lbIndex+1));
   document.addEventListener('keydown',ev=>{
     if(!open) return;
+    if(ev.key==='Tab' && captions.length){
+      const buttons=box.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+      const first=buttons[0], last=buttons[buttons.length-1];
+      if(ev.shiftKey && document.activeElement===first){ev.preventDefault();last.focus();}
+      if(!ev.shiftKey && document.activeElement===last){ev.preventDefault();first.focus();}
+    }
     if(ev.key==='Escape') closeBox();
     if(ev.key==='ArrowLeft') lbGo(lbIndex-1);
     if(ev.key==='ArrowRight') lbGo(lbIndex+1);

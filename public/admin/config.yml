@@ -57,7 +57,29 @@ collections:
           - {label: Space Grotesk, value: space}
           - {label: Archivo Black, value: archivo}
       - {label: Breve descrizione, name: excerpt, widget: text, required: false}
+      - {label: A cura di, name: curators, widget: string, required: false}
       - {label: Testo, name: body, widget: markdown}
+      - {label: Titolo del testo, name: textTitle, widget: string, required: false, hint: "Es. Foglio di sala o Comunicato stampa. Compila questo campo per aprire il testo in una finestra di lettura."}
+      - {label: Firma del testo, name: textAuthor, widget: string, required: false}
+      - label: Documenti da scaricare
+        name: documents
+        widget: list
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - {label: Titolo del documento, name: title, widget: string}
+          - {label: File, name: file, widget: file}
+      - label: Carosello con didascalie
+        name: views
+        widget: list
+        required: false
+        hint: "Ordina le foto trascinandole. La prima apre la scheda. Se usi questo carosello, la copertina rimane nell’archivio e in home e la galleria semplice viene ignorata."
+        summary: "{{fields.caption}}"
+        fields:
+          - {label: Fotografia, name: image, widget: image}
+          - {label: Didascalia, name: caption, widget: string}
+          - {label: Testo alternativo, name: alt, widget: string}
+          - {label: Fotografia di, name: credit, widget: string, required: false}
       - {label: Galleria, name: gallery, widget: list, required: false, field: {label: Immagine, name: image, widget: image}}
   - name: articles
     label: Contenuti / Articoli
@@ -88,5 +110,15 @@ collections:
       - {label: Tipo, name: kind, widget: string, required: false, hint: "Es. Articolo, Intervista, Scheda dello spazio"}
       - {label: Autore, name: author, widget: string, required: false}
       - {label: Data, name: date, widget: datetime, time_format: false, required: false}
+      - label: Mostre ed eventi collegati
+        name: events
+        widget: relation
+        collection: events
+        multiple: true
+        required: false
+        search_fields: ["title", "artist"]
+        value_field: "{{slug}}"
+        display_fields: ["title", "artist"]
+        hint: "Il link compare anche nella rassegna stampa di ogni evento selezionato."
       - {label: Ordine, name: order, widget: number, required: false, hint: "Numeri più bassi compaiono prima"}
       - {label: Note, name: body, widget: markdown, required: false}

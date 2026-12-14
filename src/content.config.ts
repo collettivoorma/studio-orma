@@ -22,6 +22,17 @@ const events = defineCollection({
     excerpt: z.string().optional(),
     titleFont,
     gallery: z.array(z.string()).default([]),
+    // A captioned gallery replaces the standalone cover and basic gallery on the event page.
+    views: z.array(z.object({
+      image: z.string(),
+      alt: z.string(),
+      caption: z.string(),
+      credit: z.string().optional(),
+    })).default([]),
+    curators: z.string().optional(),
+    textTitle: z.string().optional(),
+    textAuthor: z.string().optional(),
+    documents: z.array(z.object({title: z.string(), file: z.string()})).default([]),
     // optional practical info + tickets
     time: z.string().optional(),
     opening: z.string().optional(),                              // highlighted opening, e.g. "4/12 · dalle 18:00"
@@ -55,6 +66,7 @@ const media = defineCollection({
     kind: z.string().optional(),                                 // e.g. Articolo, Scheda dello spazio
     author: z.string().optional(),
     date: z.coerce.date().optional(),
+    events: z.array(z.string()).default([]),
     order: z.number().optional(),                                // lower numbers first
   }),
 });

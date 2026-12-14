@@ -1,0 +1,148 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getMedia } from '../lib/media';
+
+interface Props { event: CollectionEntry<'events'> }
+const { event } = Astro.props;
+const { title, artist, textTitle, textAuthor, documents } = event.data;
+const press = (await getMedia()).filter(item => item.data.events.includes(event.id));
+---
+{(textTitle || documents.length > 0) && (
+  <section class="resources" aria-labelledby="event-texts">
+    <h2 id="event-texts">Testi e documenti</h2>
+    {textTitle && (
+      <>
+        <button type="button" class="resource" aria-haspopup="dialog" aria-controls="event-reader" data-read>
+          <span>{textTitle}{textAuthor && <small>{textAuthor}</small>}</span>
+          <span class="action">Leggi <span aria-hidden="true">→</span></span>
+        </button>
+        <dialog id="event-reader" aria-labelledby="reader-title">
+          <div class="reader-bar">
+            <span>{textTitle}{textAuthor && <> · {textAuthor}</>}</span>
+            <form method="dialog"><button aria-label="Chiudi testo" autofocus>×</button></form>
+          </div>
+          <div class="essay">
+            <h2 id="reader-title">{title}</h2>
+            {artist && <div class="byline">{artist}</div>}
+            <slot />
+            {textAuthor && <p class="signature">{textAuthor}</p>}
+          </div>
+        </dialog>
+      </>
+    )}
+    {documents.map(doc => (
+      <a class="resource" href={doc.file} download>
+        <span>{doc.title}</span>
+        <span class="action">{/\.pdf($|[?#])/i.test(doc.file) ? 'PDF' : 'Scarica'} <span aria-hidden="true">↓</span></span>
+      </a>
+    ))}
+  </section>
+)}
+{press.length > 0 && (
+  <section class="resources" aria-labelledby="event-press">
+    <h2 id="event-press">Rassegna stampa</h2>
+    {press.map(({data}) => (
+      <a class="resource" href={data.url} target="_blank" rel="noopener noreferrer">
+        <span>
+          <small class="source">{data.source}{data.date && <> · {data.date.toLocaleDateString('it-IT', {timeZone:'Europe/Rome', day:'numeric', month:'long', year:'numeric'})}</>}</small>
+          {data.title}
+          {data.author && <small>{data.author}</small>}
+        </span>
+        <span class="external" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </section>
+)}
+<script>
+  const reader = document.querySelector<HTMLDialogElement>('#event-reader');
+  if (reader) {
+    document.querySelector('[data-read]')?.addEventListener('click', () => {
+      reader.showModal();
+      reader.scrollTop = 0;
+    });
+    reader.addEventListener('click', event => {
+      const rect = reader.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) reader.close();
+    });
+  }
+</script>
+<style>
+  .resources {
+    margin: 24px auto 0;
+    max-width: 960px;
+    border-top: 1px solid currentColor;
+  }
+  .resources > h2 {
+    margin: 14px 0 6px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .075em;
+  }
+  .resource {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 11px 0;
+    gap: 16px;
+    font: inherit;
+    font-size: clamp(17px, 1.4vw, 22px);
+    line-height: 1.24;
+    letter-spacing: -.025em;
+    text-align: left;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .resource + .resource, dialog + .resource { border-top: 1px solid var(--line); }
+  .resource small { display: block; font-size: 13px; letter-spacing: 0; color: #555; margin-top: 6px; }
+  .resource .source { color: inherit; margin: 0 0 9px; }
+  .action { font-size: 13px; letter-spacing: 0; white-space: nowrap; }
+  .action span, .external { font-size: 18px; display: inline-block; line-height: 1; }
+  .resource:hover > :first-child { text-decoration: underline; text-underline-offset: .15em; }
+  :global(html:has(#event-reader[open])) { overflow: hidden; }
+  dialog {
+    margin: 0 0 0 auto;
+    border: none;
+    width: min(100%, 850px);
+    height: 100%;
+    max-height: 100%;
+    max-width: 100%;
+    padding: 0;
+    color: var(--black);
+    overscroll-behavior: contain;
+    --gutter: clamp(20px, 5vw, 76px);
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 48%); }
+  .reader-bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px var(--gutter);
+    background: white;
+    font-size: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .reader-bar button {
+    background: none;
+    font: inherit;
+    color: inherit;
+    font-size: 30px;
+    border: none;
+    width: 44px;
+    height: 44px;
+    margin-right: -12px;
+    cursor: pointer;
+  }
+  .essay { padding: clamp(32px, 5vw, 72px) var(--gutter); font-size: clamp(17px, 1.55vw, 21px); line-height: 1.58; }
+  .essay h2 { font-size: clamp(38px, 4.5vw, 64px); letter-spacing: -.055em; font-weight: 400; line-height: 1.03; text-wrap: balance; margin: 0 0 12px; }
+  .essay .byline { font-size: 1.2em; margin-bottom: 2em; letter-spacing: -.03em; }
+  .essay :global(img) { height: auto; }
+  .essay :global(a) { text-decoration: underline; }
+  .signature { font-style: italic; margin-top: 2em; }
+</style>
