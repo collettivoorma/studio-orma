@@ -9,4 +9,5 @@ kind: Articolo
 order: 4
 events:
 - a-screen-has-no-edges
+- matiere-survivante-pop-up
 ---
