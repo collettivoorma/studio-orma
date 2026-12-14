@@ -222,3 +222,8 @@
   .event-feature .event-performance { gap: 18px; }
   .performance-notes { border-top: 0; padding: 0; }
 }
+
+/* Preserve the native 4:3 framing of the installation views. */
+@media (min-width: 841px) {
+  .event-feature[data-event="a-screen-has-no-edges"] .event-gallery-slide img { aspect-ratio: 4 / 3; }
+}

@@ -1,13 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getMedia } from '../lib/media';
 
-interface Props { event: CollectionEntry<'events'> }
-const { event } = Astro.props;
+interface Props {
+  event: CollectionEntry<'events'>;
+  press: CollectionEntry<'media'>[];
+  pressOnly?: boolean;
+}
+const { event, press, pressOnly = false } = Astro.props;
 const { title, artist, textTitle, textAuthor, documents } = event.data;
-const press = (await getMedia()).filter(item => item.data.events.includes(event.id));
 ---
-{(textTitle || documents.length > 0) && (
+{!pressOnly && (textTitle || documents.length > 0) && (
   <section class="resources" aria-labelledby="event-texts">
     <h2 id="event-texts">Testi e documenti</h2>
     {textTitle && (
@@ -39,13 +41,13 @@ const press = (await getMedia()).filter(item => item.data.events.includes(event.
   </section>
 )}
 {press.length > 0 && (
-  <section class="resources" aria-labelledby="event-press">
+  <section class:list={["resources", {"long-press": pressOnly}]} aria-labelledby="event-press">
     <h2 id="event-press">Rassegna stampa</h2>
-    {press.map(({data}) => (
+    {(pressOnly ? [...press].sort((a,b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0)) : press).map(({data}) => (
       <a class="resource" href={data.url} target="_blank" rel="noopener noreferrer">
         <span>
           <small class="source">{data.source}{data.date && <> · {data.date.toLocaleDateString('it-IT', {timeZone:'Europe/Rome', day:'numeric', month:'long', year:'numeric'})}</>}</small>
-          {data.title}
+          <span>{data.title}</span>
           {data.author && <small>{data.author}</small>}
         </span>
         <span class="external" aria-hidden="true">↗</span>
@@ -145,4 +147,21 @@ const press = (await getMedia()).filter(item => item.data.events.includes(event.
   .essay :global(img) { height: auto; }
   .essay :global(a) { text-decoration: underline; }
   .signature { font-style: italic; margin-top: 2em; }
+  .long-press {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    max-width: none;
+  }
+  .long-press a.resource { padding-block: 18px; }
+  @media (min-width: 841px) {
+    .long-press a.resource > span:first-child {
+      display: grid;
+      width: 100%;
+      grid-template-columns: minmax(170px, 1fr) 2.45fr minmax(125px, .7fr);
+      align-items: baseline;
+      column-gap: clamp(20px, 3vw, 56px);
+    }
+    .long-press .resource small { font-size: clamp(13px, 1.03vw, 16px); margin: 0; }
+  }
 </style>

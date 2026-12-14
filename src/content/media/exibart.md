@@ -7,4 +7,6 @@ author: Marianna D'Ovidio
 date: 2025-12-30
 kind: Articolo
 order: 4
+events:
+- a-screen-has-no-edges
 ---

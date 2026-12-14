@@ -1,6 +1,7 @@
 ---
 import EventGallery from '../../components/EventGallery.astro';
 import EventResources from '../../components/EventResources.astro';
+import { getMedia } from '../../lib/media';
 import Base from '../../layouts/Base.astro';
 import '../../styles/event-feature.css';
 import {getCollection,render} from 'astro:content';
@@ -16,6 +17,8 @@ const dates=end && end.getTime()!==start.getTime()
 
 // Captioned galleries use the archive layout. Older galleries keep their existing presentation.
 const feature = e.data.views.length > 0;
+const press = (await getMedia()).filter(item => item.data.events.includes(e.id));
+const separatePress = feature && press.length > 2;
 const performance = feature && e.data.performance?.views.length ? e.data.performance : null;
 const photos = feature ? e.data.views : e.data.gallery.map((image, i) => ({
   image, alt: e.data.title + ' — immagine ' + (i + 1), caption: '', credit: '',
@@ -33,7 +36,7 @@ const isPast = Date.now() > closeAt.getTime();
 const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Prenotazione — ${e.data.title}`)}`;
 ---
 <Base title={`${e.data.title} — Studio Orma`} description={e.data.excerpt}>
-  <article class:list={["detail", "event-detail", {"event-feature": feature, "with-performance": !!performance}]}>
+  <article data-event={e.id} class:list={["detail", "event-detail", {"event-feature": feature, "with-performance": !!performance}]}>
     {feature && <header class="feature-heading">
       <div>
         <h1 class={`title-font-${e.data.titleFont}`}>{e.data.title}</h1>
@@ -69,7 +72,7 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
           <p class="ticket-closed">Evento concluso</p>
         </div>
       </div>}
-      {feature && <EventResources event={e}>{e.data.textTitle && <Content/>}</EventResources>}
+      {feature && <EventResources event={e} press={separatePress ? [] : press}>{e.data.textTitle && <Content/>}</EventResources>}
     </Info>
 
     {!feature && e.data.cover && <section class="event-main-media"><img src={e.data.cover} alt={e.data.title} /></section>}
@@ -95,7 +98,8 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
         </div>
       </section>
     )}
-    {!feature && <EventResources event={e}>{e.data.textTitle && <Content/>}</EventResources>}
+    {separatePress && <EventResources event={e} press={press} pressOnly />}
+    {!feature && <EventResources event={e} press={press}>{e.data.textTitle && <Content/>}</EventResources>}
   </article>
   {hasTickets && <script is:inline>
     /* the site is static: if it hasn't been rebuilt since the event, close sales in the browser */
