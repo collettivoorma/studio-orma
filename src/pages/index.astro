@@ -14,10 +14,11 @@ const slides = [...events].sort((a,b)=>{
 });
 const fmt = (d:Date) => d.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',year:'numeric'});
 const fmtShort = (d:Date) => d.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit'});
+const dateAndTime = (e:any) => e.data.time?.trim() ? `${fmt(e.data.start)} · ${e.data.time.trim()}` : fmt(e.data.start);
 // date range for the slideshow, e.g. 04/12 — 17/12/2026
 const range = (e:any) => e.data.end && e.data.end.getTime()!==e.data.start.getTime()
   ? `${e.data.end.getFullYear()===e.data.start.getFullYear() ? fmtShort(e.data.start) : fmt(e.data.start)} — ${fmt(e.data.end)}`
-  : fmt(e.data.start);
+  : dateAndTime(e);
 // city is left out when the location already names it (e.g. "..., Roma (RM)")
 const place = (e:any) => e.data.location.toLowerCase().includes(e.data.city.toLowerCase()) ? e.data.location : `${e.data.location} · ${e.data.city}`;
 const fontClass = (f?:string) => `title-font-${f || 'default'}`;
@@ -61,7 +62,7 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
     <div class="event-rail" id="eventRail">
       {events.map(e => <a class="event-card" href={`/events/${e.id}`}>
         <div class="event-image">{(e.data.homeCover || e.data.cover) ? <img src={e.data.homeCover || e.data.cover} alt={e.data.title}/> : <div class="event-noimage">STUDIO ORMA</div>}</div>
-        <div class="event-info"><h2 class={fontClass(e.data.titleFont)}>{e.data.title}</h2><p>{fmt(e.data.start)}</p><p>{e.data.location}</p><span>Scopri di più →</span></div>
+        <div class="event-info"><h2 class={fontClass(e.data.titleFont)}>{e.data.title}</h2><p>{dateAndTime(e)}</p><p>{e.data.location}</p><span>Scopri di più →</span></div>
       </a>)}
     </div>
   </section>
