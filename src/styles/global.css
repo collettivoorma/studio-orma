@@ -134,6 +134,7 @@ img{
 /* HOMEPAGE SLIDESHOW */
 
 .showcase{
+  touch-action:pan-y pinch-zoom;
   height:calc(100vh - 132px);
   min-height:620px;
   position:relative;
@@ -152,6 +153,12 @@ img{
   opacity:0;
   visibility:hidden;
   transition:opacity .8s ease,visibility .8s
+}
+
+/* During the crossfade only the current event should receive taps. */
+.slide:not(.active),
+.slide:not(.active) .slide-bottom a{
+  pointer-events:none
 }
 
 .slide.active{
@@ -1330,6 +1337,10 @@ html.lightbox-open body{overflow:hidden}
     height:calc(90vh - 20px);
     height:calc(90svh - 20px);
     min-height:580px
+  }
+
+  .slide{
+    transition-duration:.3s
   }
 
   .slide h1{
