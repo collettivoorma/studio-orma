@@ -80,6 +80,35 @@ collections:
           - {label: Didascalia, name: caption, widget: string}
           - {label: Testo alternativo, name: alt, widget: string}
           - {label: Fotografia di, name: credit, widget: string, required: false}
+      - label: Performance in mostra
+        name: performance
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Se la mostra ospita una performance, inserisci qui i dati e i fotogrammi. La sezione appare sotto il carosello con didascalie della mostra."
+        fields:
+          - {label: Artista o collettivo, name: artist, widget: string}
+          - {label: Data della performance, name: date, widget: datetime, time_format: false}
+          - {label: Occasione, name: occasion, widget: string, required: false, hint: "Es. Finissage · Rome Art Week"}
+          - {label: Descrizione della performance, name: text, widget: text, required: false}
+          - label: Programma e approfondimenti
+            name: links
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - {label: Titolo, name: title, widget: string}
+              - {label: Link, name: url, widget: string}
+          - label: Carosello della performance
+            name: views
+            widget: list
+            min: 1
+            summary: "{{fields.caption}}"
+            fields:
+              - {label: Immagine, name: image, widget: image}
+              - {label: Didascalia, name: caption, widget: string}
+              - {label: Testo alternativo, name: alt, widget: string}
+              - {label: Fotografia di, name: credit, widget: string, required: false}
       - {label: Galleria, name: gallery, widget: list, required: false, field: {label: Immagine, name: image, widget: image}}
   - name: articles
     label: Contenuti / Articoli

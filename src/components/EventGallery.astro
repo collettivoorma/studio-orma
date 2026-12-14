@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  photos: CollectionEntry<'events'>['data']['views'];
+  feature: boolean;
+  label?: string;
+  eager?: boolean;
+}
+const { photos, feature, label = 'Galleria immagini', eager = true } = Astro.props;
+---
+<section class="event-gallery" aria-label={label}>
+  <div class="event-gallery-heading">
+    {feature ? (
+      <div class="feature-captions" aria-live="polite" aria-atomic="true">
+        {photos.map((photo, i) => <div data-caption hidden={i !== 0}>
+          <em>{photo.caption}</em>
+          {photo.credit && <span>Foto di {photo.credit}</span>}
+        </div>)}
+      </div>
+    ) : <div class="event-section-label">GALLERIA MEDIA</div>}
+    {photos.length > 1 && <div class="event-gallery-controls">
+      <span class="event-gallery-count" aria-live="polite"><span class="gallery-current">01</span> / {String(photos.length).padStart(2,'0')}</span>
+      <button class="gallery-prev" type="button" aria-label="Immagine precedente" disabled>←</button>
+      <button class="gallery-next" type="button" aria-label="Immagine successiva">→</button>
+    </div>}
+  </div>
+  <div class="event-gallery-viewport" tabindex="0" aria-label="Slideshow immagini">
+    <button class="gallery-zoom" type="button" aria-label="Ingrandisci immagine"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+    <div class="event-gallery-track">
+      {photos.map((photo,i)=><figure class="event-gallery-slide" aria-hidden={i !== 0}><img src={photo.image} alt={photo.alt} loading={eager && i===0 ? "eager" : "lazy"} decoding="async" /></figure>)}
+    </div>
+  </div>
+  {photos.length > 1 && <div class="event-gallery-progress" aria-hidden="true"><span></span></div>}
+  <div class:list={["gallery-lightbox", {"feature-lightbox": feature}]} role="dialog" aria-modal="true" aria-label="Galleria a schermo intero" hidden>
+    <div class="lightbox-bar">
+      <span class="lightbox-count" aria-live="polite"><span class="lightbox-current">01</span> / {String(photos.length).padStart(2,'0')}</span>
+      {feature && <span class="lightbox-caption"></span>}
+      <button class="lightbox-close" type="button" aria-label="Chiudi">×</button>
+    </div>
+    <div class="lightbox-viewport">
+      <div class="lightbox-track">
+        {photos.map((photo,i)=><figure class="lightbox-slide"><img data-src={photo.image} alt={photo.alt} decoding="async" /></figure>)}
+      </div>
+    </div>
+    {photos.length > 1 && <div class="lightbox-nav">
+      <button class="lightbox-prev" type="button" aria-label="Immagine precedente">←</button>
+      <button class="lightbox-next" type="button" aria-label="Immagine successiva">→</button>
+    </div>}
+  </div>
+</section>

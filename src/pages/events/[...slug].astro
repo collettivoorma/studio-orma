@@ -1,4 +1,5 @@
 ---
+import EventGallery from '../../components/EventGallery.astro';
 import EventResources from '../../components/EventResources.astro';
 import Base from '../../layouts/Base.astro';
 import '../../styles/event-feature.css';
@@ -15,6 +16,7 @@ const dates=end && end.getTime()!==start.getTime()
 
 // Captioned galleries use the archive layout. Older galleries keep their existing presentation.
 const feature = e.data.views.length > 0;
+const performance = feature && e.data.performance?.views.length ? e.data.performance : null;
 const photos = feature ? e.data.views : e.data.gallery.map((image, i) => ({
   image, alt: e.data.title + ' — immagine ' + (i + 1), caption: '', credit: '',
 }));
@@ -31,7 +33,7 @@ const isPast = Date.now() > closeAt.getTime();
 const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Prenotazione — ${e.data.title}`)}`;
 ---
 <Base title={`${e.data.title} — Studio Orma`} description={e.data.excerpt}>
-  <article class:list={["detail", "event-detail", {"event-feature": feature}]}>
+  <article class:list={["detail", "event-detail", {"event-feature": feature, "with-performance": !!performance}]}>
     {feature && <header class="feature-heading">
       <div>
         <h1 class={`title-font-${e.data.titleFont}`}>{e.data.title}</h1>
@@ -51,6 +53,7 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
       <p class="event-place">{e.data.location.toLowerCase().includes(e.data.city.toLowerCase()) ? e.data.location : `${e.data.location}, ${e.data.city}`}</p>
 
       {e.data.curators && <p class="event-curators">A cura di {e.data.curators}</p>}
+      {performance && <a class="performance-link" href="#performance">Performance di {performance.artist} <span aria-hidden="true">↓</span></a>}
       {hasTickets && <div class:list={["event-ticket", {"is-closed": isPast}]} data-close-after={closeAt.toISOString()}>
         {price && <div class="event-price">
           <span class="event-ticket-label">Prenotazione evento</span>
@@ -73,46 +76,25 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
 
     {!e.data.textTitle && <section class="event-description content"><Content/></section>}
 
-    {photos.length > 0 && <section class="event-gallery" aria-label="Galleria immagini">
-      <div class="event-gallery-heading">
-        {feature ? (
-          <div class="feature-captions" aria-live="polite" aria-atomic="true">
-            {photos.map((photo, i) => <div data-caption hidden={i !== 0}>
-              <em>{photo.caption}</em>
-              {photo.credit && <span>Foto di {photo.credit}</span>}
-            </div>)}
-          </div>
-        ) : <div class="event-section-label">GALLERIA MEDIA</div>}
-        {photos.length > 1 && <div class="event-gallery-controls">
-          <span class="event-gallery-count" aria-live="polite"><span class="gallery-current">01</span> / {String(photos.length).padStart(2,'0')}</span>
-          <button class="gallery-prev" type="button" aria-label="Immagine precedente" disabled>←</button>
-          <button class="gallery-next" type="button" aria-label="Immagine successiva">→</button>
-        </div>}
-      </div>
-      <div class="event-gallery-viewport" tabindex="0" aria-label="Slideshow immagini">
-        <button class="gallery-zoom" type="button" aria-label="Ingrandisci immagine"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
-        <div class="event-gallery-track">
-          {photos.map((photo,i)=><figure class="event-gallery-slide" aria-hidden={i !== 0}><img src={photo.image} alt={photo.alt} loading={i===0 ? "eager" : "lazy"} decoding="async" /></figure>)}
+    {photos.length > 0 && (
+      <EventGallery photos={photos} feature={feature} label={performance ? "Allestimento" : "Galleria immagini"} />
+    )}
+    {performance && (
+      <section id="performance" class="event-performance" aria-labelledby="performance-title">
+        <header>
+          <p>Performance · <time datetime={performance.date.toISOString().slice(0,10)}>{performance.date.toLocaleDateString('it-IT',full)}</time></p>
+          <h2 id="performance-title">{performance.artist}</h2>
+        </header>
+        <EventGallery photos={performance.views} label="Fotogrammi della performance" feature={true} eager={false} />
+        <div class="performance-notes">
+          {performance.occasion && <h3>{performance.occasion}</h3>}
+          {performance.text && <p>{performance.text}</p>}
+          {performance.links.map(link => (
+            <a href={link.url} target="_blank" rel="noopener noreferrer">{link.title} <span aria-hidden="true">↗</span></a>
+          ))}
         </div>
-      </div>
-      {photos.length > 1 && <div class="event-gallery-progress" aria-hidden="true"><span></span></div>}
-      <div class:list={["gallery-lightbox", {"feature-lightbox": feature}]} role="dialog" aria-modal="true" aria-label="Galleria a schermo intero" hidden>
-        <div class="lightbox-bar">
-          <span class="lightbox-count" aria-live="polite"><span class="lightbox-current">01</span> / {String(photos.length).padStart(2,'0')}</span>
-          {feature && <span class="lightbox-caption"></span>}
-          <button class="lightbox-close" type="button" aria-label="Chiudi">×</button>
-        </div>
-        <div class="lightbox-viewport">
-          <div class="lightbox-track">
-            {photos.map((photo,i)=><figure class="lightbox-slide"><img data-src={photo.image} alt={photo.alt} decoding="async" /></figure>)}
-          </div>
-        </div>
-        {photos.length > 1 && <div class="lightbox-nav">
-          <button class="lightbox-prev" type="button" aria-label="Immagine precedente">←</button>
-          <button class="lightbox-next" type="button" aria-label="Immagine successiva">→</button>
-        </div>}
-      </div>
-    </section>}
+      </section>
+    )}
     {!feature && <EventResources event={e}>{e.data.textTitle && <Content/>}</EventResources>}
   </article>
   {hasTickets && <script is:inline>

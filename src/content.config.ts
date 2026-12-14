@@ -3,6 +3,13 @@ import { glob } from 'astro/loaders';
 
 const titleFont = z.enum(['default','oswald','cormorant','ebgaramond','space','archivo']).optional().default('default');
 
+const view = z.object({
+  image: z.string(),
+  alt: z.string(),
+  caption: z.string(),
+  credit: z.string().optional(),
+});
+
 const events = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/events' }),
   schema: z.object({
@@ -23,12 +30,15 @@ const events = defineCollection({
     titleFont,
     gallery: z.array(z.string()).default([]),
     // A captioned gallery replaces the standalone cover and basic gallery on the event page.
-    views: z.array(z.object({
-      image: z.string(),
-      alt: z.string(),
-      caption: z.string(),
-      credit: z.string().optional(),
-    })).default([]),
+    views: z.array(view).default([]),
+    performance: z.object({
+      artist: z.string(),
+      date: z.coerce.date(),
+      occasion: z.string().optional(),
+      text: z.string().optional(),
+      links: z.array(z.object({title: z.string(), url: z.string().url()})).default([]),
+      views: z.array(view).default([]),
+    }).nullish(),
     curators: z.string().optional(),
     textTitle: z.string().optional(),
     textAuthor: z.string().optional(),
