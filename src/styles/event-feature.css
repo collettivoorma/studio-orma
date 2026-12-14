@@ -128,3 +128,18 @@
   .event-feature .event-gallery-controls button { width: 38px; height: 38px; }
   .event-feature .feature-captions { font-size: 13px; }
 }
+
+/* The lightbox is moved outside the article. Its grid must never grow
+   beyond the viewport to accommodate a portrait's intrinsic height. */
+.feature-lightbox .lightbox-slide { display: block; }
+.feature-lightbox .lightbox-bar { gap: 12px; }
+.feature-lightbox .lightbox-count { white-space: nowrap; }
+.feature-lightbox .lightbox-close { flex-shrink: 0; }
+.feature-lightbox .lightbox-caption {
+  font-size: clamp(12px, 1vw, 15px);
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}

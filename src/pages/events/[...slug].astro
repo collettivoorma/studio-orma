@@ -96,9 +96,10 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
         </div>
       </div>
       {photos.length > 1 && <div class="event-gallery-progress" aria-hidden="true"><span></span></div>}
-      <div class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Galleria a schermo intero" hidden>
+      <div class:list={["gallery-lightbox", {"feature-lightbox": feature}]} role="dialog" aria-modal="true" aria-label="Galleria a schermo intero" hidden>
         <div class="lightbox-bar">
           <span class="lightbox-count" aria-live="polite"><span class="lightbox-current">01</span> / {String(photos.length).padStart(2,'0')}</span>
+          {feature && <span class="lightbox-caption"></span>}
           <button class="lightbox-close" type="button" aria-label="Chiudi">×</button>
         </div>
         <div class="lightbox-viewport">
@@ -165,6 +166,7 @@ document.querySelectorAll<HTMLElement>('.event-gallery').forEach((gallery) => {
   const box=gallery.querySelector<HTMLElement>('.gallery-lightbox');
   if(!box) return;
   const lbTrack=box.querySelector<HTMLElement>('.lightbox-track')!, lbImgs=Array.from(box.querySelectorAll<HTMLImageElement>('.lightbox-slide img'));
+  const lbCaption=box.querySelector('.lightbox-caption');
   const lbCurrent=box.querySelector('.lightbox-current'), lbPrev=box.querySelector<HTMLButtonElement>('.lightbox-prev'), lbNext=box.querySelector<HTMLButtonElement>('.lightbox-next');
   document.body.appendChild(box);            // escape the page padding / stacking context
   let lbIndex=0, open=false, pushed=false, lastFocus:Element|null=null;
@@ -173,6 +175,7 @@ document.querySelectorAll<HTMLElement>('.event-gallery').forEach((gallery) => {
     lbTrack.style.transition=animate?'':'none';
     lbTrack.style.transform='translateX(-'+(lbIndex*100)+'%)';
     if(lbCurrent) lbCurrent.textContent=pad(lbIndex+1);
+    if(lbCaption) lbCaption.textContent=Array.from(captions[lbIndex].children, el=>el.textContent).join(' · ');
     lbImgs.forEach((img,i)=>img.setAttribute('aria-hidden', String(i!==lbIndex)));
     if(lbPrev) lbPrev.disabled=lbIndex===0;
     if(lbNext) lbNext.disabled=lbIndex===lbImgs.length-1;
