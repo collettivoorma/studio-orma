@@ -46,6 +46,8 @@ const events = defineCollection({
     // optional practical info + tickets
     time: z.string().optional(),
     opening: z.string().optional(),                              // highlighted opening, e.g. "4/12 · dalle 18:00"
+    finissage: z.coerce.date().optional(),                       // closing event; the homepage slideshow shows this date
+    finissageTime: z.string().optional(),                        // e.g. "17:00–20:00"
     hours: z.string().optional(),                                // opening hours, e.g. "Gio, Ven, Sab · 17:00 — 20:00"                                 // e.g. "15:00 — 18:00"
     price: z.union([z.string(), z.number()]).optional(),          // e.g. "35 €" or 35
     ticketUrl: z.string().optional(),                             // checkout link (PayPal / Stripe payment link)

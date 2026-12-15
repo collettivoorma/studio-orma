@@ -3,22 +3,16 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   photos: CollectionEntry<'events'>['data']['views'];
-  feature: boolean;
   label?: string;
   eager?: boolean;
 }
-const { photos, feature, label = 'Galleria immagini', eager = true } = Astro.props;
+/* Same slideshow for every event. Captions (when the photos have them) sit under the photo. */
+const { photos, label = 'Galleria immagini', eager = true } = Astro.props;
+const feature = photos.some(p => p.caption || p.credit);       // captions → also shown in the full-screen view
 ---
 <section class="event-gallery" aria-label={label}>
   <div class="event-gallery-heading">
-    {feature ? (
-      <div class="feature-captions" aria-live="polite" aria-atomic="true">
-        {photos.map((photo, i) => <div data-caption hidden={i !== 0}>
-          <em>{photo.caption}</em>
-          {photo.credit && <span>Foto di {photo.credit}</span>}
-        </div>)}
-      </div>
-    ) : <div class="event-section-label">GALLERIA MEDIA</div>}
+    <div class="event-section-label">GALLERIA MEDIA</div>
     {photos.length > 1 && <div class="event-gallery-controls">
       <span class="event-gallery-count" aria-live="polite"><span class="gallery-current">01</span> / {String(photos.length).padStart(2,'0')}</span>
       <button class="gallery-prev" type="button" aria-label="Immagine precedente" disabled>←</button>
@@ -32,6 +26,12 @@ const { photos, feature, label = 'Galleria immagini', eager = true } = Astro.pro
     </div>
   </div>
   {photos.length > 1 && <div class="event-gallery-progress" aria-hidden="true"><span></span></div>}
+  {feature && <div class="gallery-captions" aria-live="polite" aria-atomic="true">
+    {photos.map((photo, i) => <div data-caption hidden={i !== 0}>
+      {photo.caption && <em>{photo.caption}</em>}
+      {photo.credit && <span>Foto di {photo.credit}</span>}
+    </div>)}
+  </div>}
   <div class:list={["gallery-lightbox", {"feature-lightbox": feature}]} role="dialog" aria-modal="true" aria-label="Galleria a schermo intero" hidden>
     <div class="lightbox-bar">
       <span class="lightbox-count" aria-live="polite"><span class="lightbox-current">01</span> / {String(photos.length).padStart(2,'0')}</span>

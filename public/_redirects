@@ -2,3 +2,5 @@
 /journal/* /contenuti/:splat 301
 /contents /contenuti 301
 /contents/* /contenuti/:splat 301
+/events/finissage-hiss /events/hiss 301
+/events/finissage-hiss/ /events/hiss/ 301

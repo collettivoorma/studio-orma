@@ -1,6 +1,10 @@
 ---
+/* One layout for every event, in this order:
+   header (title, dates, opening/finissage, hours, place, curators, tickets)
+   -> photo gallery -> description -> performance (if any) -> texts and documents -> press (logos) */
 import EventGallery from '../../components/EventGallery.astro';
 import EventResources from '../../components/EventResources.astro';
+import EventPress from '../../components/EventPress.astro';
 import { getMedia } from '../../lib/media';
 import Base from '../../layouts/Base.astro';
 import '../../styles/event-feature.css';
@@ -14,16 +18,22 @@ const sameYear=end && end.getFullYear()===start.getFullYear();
 const dates=end && end.getTime()!==start.getTime()
   ? `${start.toLocaleDateString('it-IT',sameYear?{timeZone:'Europe/Rome',day:'numeric',month:'long'}:full)} — ${end.toLocaleDateString('it-IT',full)}`
   : start.toLocaleDateString('it-IT',full);
+const finissage = e.data.finissage
+  ? `${e.data.finissage.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',weekday:'long',day:'numeric',month:'long'})}${e.data.finissageTime ? ` · ${e.data.finissageTime}` : ''}`
+  : null;
 
-// Captioned galleries use the archive layout. Older galleries keep their existing presentation.
-const feature = e.data.views.length > 0;
-const press = (await getMedia()).filter(item => item.data.events.includes(e.id));
-const separatePress = feature && press.length > 2;
-const performance = feature && e.data.performance?.views.length ? e.data.performance : null;
-const photos = feature ? e.data.views : e.data.gallery.map((image, i) => ({
-  image, alt: e.data.title + ' — immagine ' + (i + 1), caption: '', credit: '',
-}));
-const Info = feature ? 'div' : 'header';
+const press = (await getMedia()).filter(item => item.data.events.includes(e.id))
+  .sort((a,b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0));
+const performance = e.data.performance?.views.length ? e.data.performance : null;
+
+// Photos: captioned views if the event has them; otherwise the cover followed by the gallery.
+const plain = (image: string, i: number) => ({ image, alt: `${e.data.title} — immagine ${i + 1}`, caption: '', credit: '' });
+const photos = e.data.views.length > 0
+  ? e.data.views
+  : [...new Set([e.data.cover, ...e.data.gallery].filter(Boolean) as string[])].map(plain);
+
+// With a long text (textTitle) the body opens in the reader, so the short description is the excerpt.
+const longText = Boolean(e.data.textTitle);
 
 // tickets
 const price = typeof e.data.price === 'number' ? `${e.data.price} €` : e.data.price?.trim();
@@ -36,25 +46,15 @@ const isPast = Date.now() > closeAt.getTime();
 const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Prenotazione — ${e.data.title}`)}`;
 ---
 <Base title={`${e.data.title} — Studio Orma`} description={e.data.excerpt}>
-  <article data-event={e.id} class:list={["detail", "event-detail", {"event-feature": feature, "with-performance": !!performance}]}>
-    {feature && <header class="feature-heading">
-      <div>
-        <h1 class={`title-font-${e.data.titleFont}`}>{e.data.title}</h1>
-        {e.data.artist && <p class="event-artist">{e.data.artist}</p>}
-      </div>
-      {e.data.excerpt && <p class="feature-intro">{e.data.excerpt}</p>}
-    </header>}
-
-    <Info class="event-header">
-      {!feature && <>
-        <h1 class={`title-font-${e.data.titleFont || 'default'}`}>{e.data.title}</h1>
-        {e.data.artist && <p class="event-artist">{e.data.artist}</p>}
-      </>}
+  <article data-event={e.id} class:list={["detail", "event-detail", {"with-performance": !!performance}]}>
+    <header class="event-header">
+      <h1 class={`title-font-${e.data.titleFont || 'default'}`}>{e.data.title}</h1>
+      {e.data.artist && <p class="event-artist">{e.data.artist}</p>}
       <p class="event-dates">{dates}{e.data.time && <span class="event-time"> · {e.data.time}</span>}</p>
       {e.data.opening && <p class="event-opening"><span class="event-opening-badge">Opening {e.data.opening}</span></p>}
+      {finissage && <p class="event-opening"><span class="event-opening-badge">Finissage {finissage}</span></p>}
       {e.data.hours && <p class="event-hours"><span class="event-hours-label">Orari di apertura</span> {e.data.hours}</p>}
       <p class="event-place">{e.data.location.toLowerCase().includes(e.data.city.toLowerCase()) ? e.data.location : `${e.data.location}, ${e.data.city}`}</p>
-
       {e.data.curators && <p class="event-curators">A cura di {e.data.curators}</p>}
       {performance && <a class="performance-link" href="#performance">Performance di {performance.artist} <span aria-hidden="true">↓</span></a>}
       {hasTickets && <div class:list={["event-ticket", {"is-closed": isPast}]} data-close-after={closeAt.toISOString()}>
@@ -72,23 +72,21 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
           <p class="ticket-closed">Evento concluso</p>
         </div>
       </div>}
-      {feature && <EventResources event={e} press={separatePress ? [] : press}>{e.data.textTitle && <Content/>}</EventResources>}
-    </Info>
+    </header>
 
-    {!feature && e.data.cover && <section class="event-main-media"><img src={e.data.cover} alt={e.data.title} /></section>}
+    {photos.length > 0 && <EventGallery photos={photos} label={performance ? "Allestimento" : "Galleria immagini"} />}
 
-    {!e.data.textTitle && <section class="event-description content"><Content/></section>}
+    {longText
+      ? e.data.excerpt && <section class="event-description content"><p>{e.data.excerpt}</p></section>
+      : <section class="event-description content"><Content/></section>}
 
-    {photos.length > 0 && (
-      <EventGallery photos={photos} feature={feature} label={performance ? "Allestimento" : "Galleria immagini"} />
-    )}
     {performance && (
       <section id="performance" class="event-performance" aria-labelledby="performance-title">
         <header>
           <p>Performance · <time datetime={performance.date.toISOString().slice(0,10)}>{performance.date.toLocaleDateString('it-IT',full)}</time></p>
           <h2 id="performance-title">{performance.artist}</h2>
         </header>
-        <EventGallery photos={performance.views} label="Fotogrammi della performance" feature={true} eager={false} />
+        <EventGallery photos={performance.views} label="Fotogrammi della performance" eager={false} />
         <div class="performance-notes">
           {performance.occasion && <h3>{performance.occasion}</h3>}
           {performance.text && <p>{performance.text}</p>}
@@ -98,8 +96,9 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
         </div>
       </section>
     )}
-    {separatePress && <EventResources event={e} press={press} pressOnly />}
-    {!feature && <EventResources event={e} press={press}>{e.data.textTitle && <Content/>}</EventResources>}
+
+    <EventResources event={e} press={[]}>{longText && <Content/>}</EventResources>
+    <EventPress items={press} />
   </article>
   {hasTickets && <script is:inline>
     /* the site is static: if it hasn't been rebuilt since the event, close sales in the browser */

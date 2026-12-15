@@ -7,11 +7,6 @@ const events = (await getCollection('events')).sort((a,b)=>b.data.start.valueOf(
 // Use Rome calendar dates, not the build server's timezone.
 const dayKey = (d: Date) => new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
 const today = dayKey(new Date());
-const slides = [...events].sort((a,b)=>{
-  const ad=dayKey(a.data.start), bd=dayKey(b.data.start);
-  const af=ad>today, bf=bd>today;
-  return af!==bf ? (af?-1:1) : af ? ad.localeCompare(bd) : bd.localeCompare(ad);
-});
 const fmt = (d:Date) => d.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit',year:'numeric'});
 const fmtShort = (d:Date) => d.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit'});
 const dateAndTime = (e:any) => e.data.time?.trim() ? `${fmt(e.data.start)} · ${e.data.time.trim()}` : fmt(e.data.start);
@@ -21,19 +16,30 @@ const range = (e:any) => e.data.end && e.data.end.getTime()!==e.data.start.getTi
   : dateAndTime(e);
 // city is left out when the location already names it (e.g. "..., Roma (RM)")
 const place = (e:any) => e.data.location.toLowerCase().includes(e.data.city.toLowerCase()) ? e.data.location : `${e.data.location} · ${e.data.city}`;
+// what the slideshow says under the title: the finissage while it is still ahead, otherwise the dates
+const when = (e:any) => e.data.finissage && dayKey(e.data.finissage) >= today
+  ? `Finissage ${fmtShort(e.data.finissage)}${e.data.finissageTime ? ` · ${e.data.finissageTime}` : ''}`
+  : range(e);
+// an event whose finissage is still ahead is ordered by that date, like an upcoming event
+const slideDay = (e:any) => e.data.finissage && dayKey(e.data.finissage) >= today ? dayKey(e.data.finissage) : dayKey(e.data.start);
+const slides = [...events].sort((a,b)=>{
+  const ad=slideDay(a), bd=slideDay(b);
+  const af=ad>today, bf=bd>today;
+  return af!==bf ? (af?-1:1) : af ? ad.localeCompare(bd) : bd.localeCompare(ad);
+});
 const fontClass = (f?:string) => `title-font-${f || 'default'}`;
 ---
 <Base>
   <section class="showcase" aria-label="Mostre recenti">
     <div class="slides">
-      {slides.map((e,i) => <article class:list={["slide", {active:i===0}]} data-slide={i} data-start-day={dayKey(e.data.start)}>
+      {slides.map((e,i) => <article class:list={["slide", {active:i===0}]} data-slide={i} data-start-day={slideDay(e)}>
         {(e.data.homeCover || e.data.cover) ? <img class={`focus-${e.data.homeFocus}`} src={e.data.homeCover || e.data.cover} alt={e.data.title} /> : <div class="slide-placeholder"></div>}
         <div class="slide-shade"></div>
         <a class="slide-link" href={`/events/${e.id}`} aria-label={`Vai all'evento ${e.data.title}`} tabindex="-1"></a>
         <div class="slide-copy">
           <div class="slide-kicker">{e.data.artist || 'Studio Orma'}</div>
           <h1>{e.data.title}</h1>
-          <div class="slide-bottom"><span class="slide-when">{e.id === 'hiss' ? <span>04/12 - 17/12 dalle 17 alle 20</span> : <><span>{range(e)}</span>{e.data.opening && <span class="slide-opening">· Opening {e.data.opening}</span>}</>}</span><span class="slide-place">{e.id === 'hiss' ? 'Studio Orma, Roma' : place(e)}</span><a href={`/events/${e.id}`}>VAI ALL'EVENTO <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></div>
+          <div class="slide-bottom"><span class="slide-when"><span>{when(e)}</span>{e.data.opening && !e.data.finissage && <span class="slide-opening">· Opening {e.data.opening}</span>}</span><span class="slide-place">{place(e)}</span><a href={`/events/${e.id}`}>VAI ALL'EVENTO <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></div>
         </div>
       </article>)}
     </div>

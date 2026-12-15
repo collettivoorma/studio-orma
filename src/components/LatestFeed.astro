@@ -3,7 +3,7 @@
    Our articles show "Contenuto" + the STUDIO ORMA wordmark where external items show the outlet's logo,
    and the author on the right. Undated media links come after dated items. */
 import { getCollection } from 'astro:content';
-import { getMedia, mediaMeta } from '../lib/media';
+import { getMedia, mediaMeta, logoFor } from '../lib/media';
 interface Props { limit?: number; }
 const limit = Astro.props.limit ?? 4;
 const articles = (await getCollection('articles')).map((a) => ({ kind: 'ours' as const, date: a.data.date, entry: a }));
@@ -24,7 +24,7 @@ const fmt = (d: Date) => d.toLocaleDateString('it-IT', { timeZone: 'Europe/Rome'
     </a>
   ) : (
     <a class="media-row" href={it.entry.data.url} target="_blank" rel="noopener noreferrer">
-      <span class="media-source">{it.entry.data.logo ? <img class="media-logo" src={it.entry.data.logo} alt={it.entry.data.source} loading="lazy" decoding="async" /> : it.entry.data.source}</span>
+      <span class="media-source">{logoFor(it.entry) ? <img class="media-logo" src={logoFor(it.entry)} alt={it.entry.data.source} loading="lazy" decoding="async" /> : it.entry.data.source}</span>
       <span class="media-title">{it.entry.data.title}</span>
       <span class="media-meta">{mediaMeta(it.entry)}</span>
       <span class="media-go" set:html={arrowNE}></span>
