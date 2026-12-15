@@ -31,6 +31,14 @@ const events = defineCollection({
     gallery: z.array(z.string()).default([]),
     // A captioned gallery replaces the standalone cover and basic gallery on the event page.
     views: z.array(view).default([]),
+    video: z.object({
+      file: z.string(),
+      title: z.string().optional(),
+      poster: z.string().optional(),
+      notice: z.string().optional(),
+      captions: z.string().optional(),
+      credit: z.string().optional(),
+    }).nullish(),
     performance: z.object({
       artist: z.string(),
       date: z.coerce.date(),

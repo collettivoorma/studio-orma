@@ -1,7 +1,7 @@
 ---
 /* One layout for every event, in this order:
    header (title, dates, opening/finissage, hours, place, curators, tickets)
-   -> photo gallery -> description -> performance (if any) -> texts and documents -> press (logos) */
+   -> photo gallery -> description -> video (if any) -> performance (if any) -> texts and documents -> press (logos) */
 import EventGallery from '../../components/EventGallery.astro';
 import EventResources from '../../components/EventResources.astro';
 import EventPress from '../../components/EventPress.astro';
@@ -12,7 +12,7 @@ import {getCollection,render} from 'astro:content';
 export async function getStaticPaths(){return (await getCollection('events')).map(e=>({params:{slug:e.id},props:{e}}))}
 const {e}=Astro.props;
 const {Content}=await render(e);
-const {start,end}=e.data;
+const {start,end,video}=e.data;
 const full={timeZone:'Europe/Rome',day:'numeric',month:'long',year:'numeric'} as const;
 const sameYear=end && end.getFullYear()===start.getFullYear();
 const dates=end && end.getTime()!==start.getTime()
@@ -80,6 +80,20 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
       ? e.data.excerpt && <section class="event-description content"><p>{e.data.excerpt}</p></section>
       : <section class="event-description content"><Content/></section>}
 
+    {video?.file && (
+      <section class="event-main-media event-video" aria-labelledby="video-title">
+        <h2 id="video-title" class="event-section-label">{video.title || 'Video'}</h2>
+        {video.notice && <p id="video-notice">{video.notice}</p>}
+        <video controls playsinline preload="none" poster={video.poster || e.data.cover}
+          aria-labelledby="video-title" aria-describedby={video.notice ? 'video-notice' : undefined}>
+          <source src={video.file} type="video/mp4" />
+          {video.captions && <track kind="captions" src={video.captions} srclang="it" label="Italiano" />}
+          <a href={video.file}>Apri il video</a>
+        </video>
+        {video.credit && <p class="video-credit">{video.credit}</p>}
+      </section>
+    )}
+
     {performance && (
       <section id="performance" class="event-performance" aria-labelledby="performance-title">
         <header>
@@ -107,6 +121,14 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
     });
   </script>}
 </Base>
+
+<style>
+  .event-video { border-top: 1px solid var(--line); padding-top: 20px; }
+  .event-video h2 { margin: 0 0 16px; font-weight: 400; }
+  .event-video p { font-size: 14px; line-height: 1.4; margin: 0 0 16px; }
+  .event-video video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }
+  .event-video .video-credit { margin: 10px 0 0; color: #555; font-size: 12px; }
+</style>
 
 <script>
 /* Captioned exhibitions also allow desktop zoom. */

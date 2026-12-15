@@ -82,6 +82,18 @@ collections:
           - {label: Didascalia, name: caption, widget: string}
           - {label: Testo alternativo, name: alt, widget: string}
           - {label: Fotografia di, name: credit, widget: string, required: false}
+      - label: Video della mostra
+        name: video
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - {label: Video MP4, name: file, widget: file}
+          - {label: Titolo, name: title, widget: string, required: false}
+          - {label: Anteprima, name: poster, widget: image, required: false}
+          - {label: Avviso prima della riproduzione, name: notice, widget: string, required: false}
+          - {label: Sottotitoli italiani (VTT), name: captions, widget: file, required: false}
+          - {label: Crediti video, name: credit, widget: string, required: false}
       - label: Performance in mostra
         name: performance
         widget: object
