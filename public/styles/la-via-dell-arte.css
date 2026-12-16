@@ -1,0 +1,121 @@
+/* Edizione web de La via dell'arte. Questo foglio viene caricato solo dal saggio. */
+.detail:has(.via-saggio) {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding-top: clamp(44px, 5vw, 80px);
+}
+.detail:has(.via-saggio) h1 {
+  font-size: clamp(35px, 8.7vw, 126px);
+  line-height: 1;
+  text-wrap: balance;
+  margin: .25em 0;
+}
+.detail:has(.via-saggio) .article-column {
+  margin: 0;
+  max-width: none;
+}
+.detail:has(.via-saggio) .article-author {
+  margin: 0 0 3.2em;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.via-saggio {
+  font-size: clamp(17px, 1.45vw, 20px);
+  line-height: 1.66;
+  letter-spacing: -.012em;
+  max-width: 800px;
+}
+.via-saggio [id] {scroll-margin-top: 40px}
+.via-saggio p {margin: 0 0 1.05em; text-wrap: pretty}
+.via-saggio h2, .via-saggio h3 {
+  letter-spacing: -.042em;
+  line-height: 1.12;
+  text-wrap: balance;
+  font-weight: 600;
+}
+.via-saggio h2 {
+  margin: 2.3em 0 .76em;
+  font-size: clamp(31px, 3.1vw, 48px);
+}
+.via-saggio h3 {margin: 2em 0 1em; font-size: 1.35em}
+.via-saggio h2 + h3 {margin-top: 1.35em}
+.via-saggio #introduzione {margin-top: 0; font-size: 1.45em}
+.via-apertura {
+  padding: clamp(20px, 2.15vw, 35px) 0;
+  margin-bottom: clamp(36px, 4vw, 68px);
+  border-block: 1px solid #ccc;
+}
+.via-apertura p {font-size: clamp(25px, 2.65vw, 42px); line-height: 1.14; letter-spacing: -.04em; margin: 0 0 .2em}
+.via-apertura small, .via-fig figcaption, .via-firma, .via-saggio cite {
+  display:block;
+  line-height: 1.5;
+  font-size: clamp(13px, 1vw, 15px);
+  letter-spacing: 0;
+  font-style: normal;
+  color: #555;
+}
+.via-indice {
+  display: grid;
+  font-size: 15px;
+  margin-bottom: 48px;
+}
+.via-indice a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 11px 0;
+  gap: 8px;
+  line-height: 1.4;
+  border-bottom: 1px solid #d6d6d6;
+}
+.via-indice a::after {content:"↓"; font-size: 1.1em}
+.via-saggio a:hover {color: #656565}
+.via-saggio a:focus-visible {outline:1px dashed currentColor;outline-offset:3px}
+.via-saggio p a, .via-saggio li a, .via-fine a {text-decoration: underline; text-underline-offset: .2em; text-decoration-color:#999}
+.via-saggio sup {line-height:0; font-size:.7em}
+.via-saggio sup a {font-weight:600; padding:.25em .17em}
+.via-fig {margin: 2.4em auto}
+.via-fig a {display: block; cursor: zoom-in}
+.via-fig img {width: 100%; height: auto}
+.via-fig figcaption {margin: .85em 0 0}
+.via-fig:not(.via-larga) {max-width: 538px}
+.via-fig.via-verticale {max-width: 380px}
+.via-saggio blockquote {
+  margin: 2em 0;
+  padding: 0 0 0 1.2em;
+  border-left: 1px solid currentColor;
+  font-size: 1.25em;
+  line-height: 1.37;
+  letter-spacing: -.028em;
+}
+.via-saggio blockquote p {margin-bottom: .48em}
+.via-saggio #la-via-dellarte + p {font-size:1.28em;line-height:1.45;letter-spacing:-.03em}
+.via-saggio .via-firma {font-size: .85em; margin-top: 2.2em; color:inherit}
+.via-saggio #note {font-size:1.5em; border-top: 1px solid #bbb; padding-top: 1.2em}
+.via-note {font-size: clamp(14px, 1.1vw, 16px); line-height: 1.56; padding-left: 1.55em; overflow-wrap: anywhere}
+.via-note li {padding-left: .4em; margin: 0 0 .85em}
+.via-note li:target, .via-saggio sup a:target {background: #ebebeb; outline: 3px solid #ebebeb}
+.via-note a[role] {padding: 0 .32em; font-size: 1.1em; text-decoration: none}
+.via-fine {display: flex; flex-wrap:wrap; gap: 20px; justify-content:space-between; margin-top: 60px; padding-top: 22px; border-top: 1px solid #bbb; font-size: 14px}
+@media(min-width: 1000px) and (min-height: 470px) {
+  .via-saggio {display: grid; max-width: none; grid-template-columns: minmax(0, 800px) minmax(220px, .42fr); justify-content:space-between; column-gap:clamp(54px, 8.5vw, 154px);align-items:start}
+  .via-saggio > * {grid-column:1; min-width: 0}
+  .via-saggio .via-indice {grid-column: 2; grid-row: 1 / 3; position: sticky; top: 34px; margin: 0; border-top: 1px solid #ccc}
+  .via-saggio .via-fig {width:100%}
+}
+@media (max-width: 999px), (max-height: 469px) {
+  .via-apertura {margin-bottom: 0; border-bottom: none}
+  .via-indice {border-top: 1px solid #ccc}
+}
+@media (max-width: 610px) {
+  .detail:has(.via-saggio) .article-author {font-size: 11px; margin-bottom:2em}
+  .via-saggio {line-height:1.58}
+  .via-saggio .via-verticale {width:85%}
+}
+@media print {
+ .via-indice,.via-fine {display:none}
+ .via-saggio {display:block}
+ .via-saggio h2, .via-saggio h3 {break-after:avoid}
+ .via-fig {break-inside:avoid}
+}
+@media (prefers-reduced-motion: reduce) {html {scroll-behavior:auto}}
