@@ -1,84 +1,61 @@
 ---
 import Base from '../layouts/Base.astro';
 import SpazioOrma from '../components/SpazioOrma.astro';
+import GalleriaStudio from '../components/GalleriaStudio.astro';
+import '../styles/studio-ricerca.css';
 ---
-<Base title="Studio — Studio Orma" description="Lo spazio espositivo di Monteverde, a Roma, la ricerca curatoriale di Studio Orma e la planimetria interattiva delle sale.">
-  <article class="section studio-page" aria-labelledby="studio-title">
-    <div class="studio-intro">
-      <h1 id="studio-title">Studio</h1>
-      <h2>Uno spazio in costante divenire</h2>
-      <p>Studio Orma è uno spazio di ricerca e sperimentazione dedicato all’arte contemporanea. La nostra indagine sui limiti fisici ed espressivi di una stanza si sviluppa attraverso progetti <em>site specific</em> che ne ridefiniscono di volta in volta l’identità e la percezione.</p>
-
-      <p>Dalla sua apertura nel 2024, lo spazio espositivo di Monteverde è stato oggetto di numerose trasformazioni, anche di carattere strutturale. La presenza di una parete mobile consente una continua riconfigurazione degli ambienti, le cui proporzioni, superfici e qualità cromatiche variano in funzione dei singoli progetti espositivi.</p>
-
-      <a class="os-tour" href="https://www.google.com/maps/place/Studio+Orma/@41.872716,12.4510525,3a,75y,252.73h,90t/data=!3m8!1e1!3m6!1sCIABIhAIN0uG5TlP7mfymNUABAVq!2e10!3e11!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvMkn5n7XprRNdQ0JY685v8SeOL28yKFOPCCuKMdoNI4SK12lXqAdcknUmuxQccH1Z_tB1VVSHDBr4FgHGr1Arq-cJn_IeTuaehSXvZK4ZGqX-Rx0cmnmtj5xbTW-kaCddpOtJ76Tu5Cyj0%3Dw900-h600-k-no-pi0-ya174.1552916743616-ro0-fo100!7i8192!8i4096!4m9!3m8!1s0x132f61001b74cf55:0xe073b60b7ef8a6f1!8m2!3d41.8726811!4d12.4510163!10e5!14m1!1BCgIgARICCAI!16s%2Fg%2F11whwslgc8?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Visita a 360° dello spazio nel 2025, su Google Maps">Visita a 360° <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+<Base title="Studio — Studio Orma" description="Lo Studio di via Francesco Amici a Monteverde, Roma. Collaborazioni con artisti emergenti, laboratori, mostre e planimetria interattiva dello spazio.">
+  <article class="editoriale" id="studio" aria-labelledby="titolo">
+    <div class="page-title">
+      <h1 id="titolo">Studio</h1>
+      <nav class="jump" aria-label="In questa pagina">
+        <a href="#spazio">Lo spazio e la planimetria ↓</a>
+      </nav>
     </div>
 
-    <SpazioOrma />
+    <section class="pair opening" aria-labelledby="perche">
+      <div class="copy">
+        <h2 id="perche">Perché Studio?</h2>
+        <p>Orma nasce nel 2019 dall’amicizia tra giovani artisti e curatori e da un interesse comune per l’arte e la filosofia. L’apertura dello Studio, nel 2024, risponde all’esigenza di dare una sede permanente a questa ricerca e alle collaborazioni che ne sono nate nel corso degli anni.</p>
+        <p>Dello studio d’artista ci interessa in particolare la possibilità di seguire lo sviluppo di un’opera nelle sue diverse fasi, di discuterne le intuizioni iniziali, di assistere ai tentativi e ai ripensamenti che precedono la sua realizzazione. Abbiamo voluto conservare questa dimensione laboratoriale anche all’interno di uno spazio aperto al pubblico.</p>
+        <p>Lo Studio è quindi anche un luogo di incontro e di produzione culturale. Attraverso simposi, <a class="subtle" href="/events/materia-olfattiva/">laboratori</a> e momenti di ricerca collettiva favoriamo il confronto fra persone di diversa formazione, nella convinzione che alcune delle possibilità più interessanti della sperimentazione artistica emergano proprio dal contatto fra discipline apparentemente distanti.</p>
+        <p>Il lavoro con gli artisti emergenti occupa una posizione centrale nella nostra attività. Ci interessa sostenere progetti che, per la loro ambizione o complessità realizzativa, richiedono competenze e risorse che difficilmente un giovane artista ha a disposizione nelle prime fasi del proprio percorso. La collaborazione con artisti di altre generazioni offre inoltre preziose occasioni di confronto e di trasmissione delle conoscenze.</p>
+        <p>Cerchiamo di costruire rapporti di lungo periodo fra artisti e curatori. La preparazione di una prima mostra costituisce spesso l’inizio di una conoscenza reciproca, dalla quale possono svilupparsi nuove opere, progetti collettivi ed esposizioni anche al di fuori dello Studio, in Italia e all’estero.</p>
+      </div>
+      <div class="album" role="region" aria-label="Da Roma a Napoli e Berlino" aria-roledescription="galleria" tabindex="0">
+        <div class="photo-frame">
+          <button type="button" class="enlarge" data-open="travel" data-i="0" aria-label="Ingrandisci la fotografia di Roma, 2025"><img src="/images/matiere-survivante/performance/azione-12.webp" alt="Laura, in piedi davanti agli spettatori, posa le mani sulla tavola apparecchiata con i calchi in silicone." width="2048" height="1065" decoding="async" fetchpriority="high" /></button>
+<button type="button" class="enlarge" data-open="travel" data-i="1" aria-label="Ingrandisci la fotografia di Napoli, 2026" hidden><img src="/images/matiere-survivante-pop-up/salone.webp" alt="Alcuni visitatori si dispongono intorno alla tavola a Palazzo dello Spagnolo." width="2400" height="1600" decoding="async" loading="lazy" /></button>
+<button type="button" class="enlarge" data-open="travel" data-i="2" aria-label="Ingrandisci la fotografia di Berlino, 2026" hidden><img src="/images/with-eyes-closed/01.webp" alt="Sul pavimento di BcmA sono distesi i calchi chiari del selciato. Sullo sfondo un dipinto e un libro su un leggio." width="3840" height="2560" decoding="async" loading="lazy" /></button>
+<button type="button" class="enlarge" data-open="travel" data-i="3" aria-label="Ingrandisci la fotografia di Berlino, 2026" hidden><img src="/images/with-eyes-closed/08.webp" alt="La performer è accovacciata davanti alla vetrina. Alle sue spalle alcune persone guardano dalla strada." width="3840" height="2560" decoding="async" loading="lazy" /></button>
 
-    <section class="studio-research" aria-labelledby="research-title">
-      <h2 id="research-title">La ricerca curatoriale</h2>
-      <p>La nostra pratica curatoriale si sviluppa a partire da una riflessione critica sulla neutralità dello spazio espositivo contemporaneo e sul distacco tra opera e spettatore proprio del modello del <em>white cube</em>.</p>
-
-      <p>Privilegiamo una concezione immersiva della mostra, in cui l’allestimento assume una propria autonomia espressiva e partecipa alla costruzione di senso dell’intero progetto. Insieme agli artisti lavoriamo alla definizione di ambienti capaci di amplificare le relazioni tra le opere e di coinvolgere lo spettatore fin dal suo ingresso nello Studio.</p>
-
-      <p>La sperimentazione si estende alle diverse dimensioni della percezione sensoriale. Alla ricerca sulla luce, sul colore e sull’illusione ottica si affiancano interventi sulla dimensione acustica e olfattiva dello spazio, con particolare attenzione alle possibilità espressive dei sensi tradizionalmente meno coinvolti nella fruizione dell’arte visiva.</p>
+        </div>
+        <div class="album-bar">
+          <div class="album-captions" aria-live="polite" aria-atomic="true"><div><a href="/events/matiere-survivante/" target="_blank" rel="noopener noreferrer"><em>Matière Survivante</em>, Roma, 2025 <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Performance di Laura Eftychia Papachristos nell’installazione di Margaux Compte‑Mergier.</div>
+            <div hidden><a href="/events/matiere-survivante-pop-up/" target="_blank" rel="noopener noreferrer"><em>Matière Survivante</em>, Napoli, 2026 <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Il banchetto di Margaux Compte-Mergier a Palazzo dello Spagnolo. Foto di @lolaftr e @andreasodano.cb.</div>
+            <div hidden><a href="/events/with-eyes-closed/" target="_blank" rel="noopener noreferrer"><em>With Eyes Closed</em>, Berlino, 2026 <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Il suolo ricorda di Margaux Compte-Mergier da BcmA. Foto di Cicine Siyuan Peng.</div>
+            <div hidden><a href="/events/with-eyes-closed/" target="_blank" rel="noopener noreferrer"><em>With Eyes Closed</em>, Berlino, 2026 <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a>Laura Eftychia Papachristos, stick, split, alla vetrina di BcmA. Foto di Cicine Siyuan Peng.</div></div>
+          <div class="controls">
+            <button type="button" class="prev" aria-label="Foto precedente"><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+            <span class="counter" aria-hidden="true">1 / 4</span>
+            <button type="button" class="next" aria-label="Foto successiva"><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <p class="thread">La collaborazione con Margaux Compte-Mergier, iniziata a Roma in occasione di <a class="subtle" href="/events/matiere-survivante/"><em>Matière Survivante</em></a>, è proseguita a <a class="subtle" href="/events/matiere-survivante-pop-up/">Napoli</a>, a Palazzo dello Spagnolo, e successivamente a Berlino, dove abbiamo ritrovato anche la performer Laura Eftychia Papachristos per la collettiva <a class="subtle" href="/events/with-eyes-closed/"><em>With Eyes Closed</em></a>.</p>
+      </div>
     </section>
+
+    <section class="pair place" id="spazio" aria-labelledby="title-place">
+      <div class="copy">
+        <h2 id="title-place">Uno spazio in costante divenire</h2>
+        <p>Studio Orma si trova a Monteverde, in via Francesco Amici 10, a Roma. Lo spazio, originariamente destinato ad attività commerciali, conserva un rapporto diretto con la strada attraverso l’ampia vetrina d’ingresso.</p>
+        <p>Dalla sua apertura nel 2024, lo Studio è stato oggetto di numerose trasformazioni, anche di carattere strutturale. La presenza di una parete mobile consente di riconfigurare gli ambienti, modificandone le proporzioni, le prospettive e le modalità di attraversamento.</p>
+        <p>Una parte della nostra ricerca si sviluppa proprio attraverso il confronto con i limiti fisici ed espressivi di questa stanza. I progetti <em>site specific</em> che vi ospitiamo ne ridefiniscono di volta in volta l’identità, intervenendo sulle superfici, sulla luce, sul colore e sulle qualità acustiche e percettive dell’ambiente.</p>
+        <a class="small-link" href="https://www.google.com/maps/place/Studio+Orma/@41.872716,12.4510525,3a,75y,252.73h,90t/data=!3m8!1e1!3m6!1sCIABIhAIN0uG5TlP7mfymNUABAVq!2e10!3e11!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAOkcUvMkn5n7XprRNdQ0JY685v8SeOL28yKFOPCCuKMdoNI4SK12lXqAdcknUmuxQccH1Z_tB1VVSHDBr4FgHGr1Arq-cJn_IeTuaehSXvZK4ZGqX-Rx0cmnmtj5xbTW-kaCddpOtJ76Tu5Cyj0%3Dw900-h600-k-no-pi0-ya174.1552916743616-ro0-fo100!7i8192!8i4096!4m9!3m8!1s0x132f61001b74cf55:0xe073b60b7ef8a6f1!8m2!3d41.8726811!4d12.4510163!10e5!14m1!1BCgIgARICCAI!16s%2Fg%2F11whwslgc8?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Visita a 360° · 2025 <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <SpazioOrma />
+    </section>
+    <div class="volta"><a href="/ricerca/">La ricerca di Orma →</a></div>
+    <GalleriaStudio />
   </article>
 </Base>
-
-<style>
-  .studio-page {
-    display: grid;
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    grid-template-areas: "intro plan" "research plan";
-    column-gap: clamp(32px, 4vw, 88px);
-    row-gap: clamp(42px, 4.5vw, 80px);
-    padding-block: clamp(55px, 6vw, 100px) clamp(70px, 9vw, 130px);
-    font-size: clamp(17px, 1.43vw, 24px);
-    line-height: 1.52;
-  }
-  .studio-intro { grid-area: intro }
-  .studio-research { grid-area: research }
-  h1 {
-    margin: 0 0 clamp(32px, 3.3vw, 62px);
-    font-size: clamp(40px, 4.4vw, 68px);
-    line-height: 1.02;
-    letter-spacing: -.04em;
-    font-weight: 700;
-  }
-  h2 {
-    margin: 0 0 .85em;
-    font-size: clamp(22px, 1.85vw, 31px);
-    font-weight: 600;
-    letter-spacing: -.03em;
-    line-height: 1.2;
-    text-wrap: balance;
-  }
-  p { margin: 0; max-width: 55ch; text-wrap: pretty }
-  p + p { margin-top: 1.05em }
-  .os-tour {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    text-transform: uppercase;
-    padding-bottom: 4px;
-    margin-top: 1.9em;
-    border-bottom: 1px solid currentColor;
-  }
-  .os-tour:hover { opacity: .6 }
-  @media (max-width: 760px) {
-    .studio-page {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "intro" "plan" "research";
-      row-gap: clamp(28px, 6vw, 48px);
-      padding-block: 42px 68px;
-      font-size: clamp(17px, 3.8vw, 20px);
-      line-height: 1.48;
-    }
-    h1 { margin-bottom: 26px }
-    h2 { margin-bottom: .72em }
-    p { max-width: none }
-  }
-</style>
