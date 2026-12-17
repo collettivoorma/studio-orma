@@ -1,23 +1,156 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/about.css';
 ---
-<Base title="About — Studio Orma">
-  <section class="section about-page">
-    <h1 class="about-page-title">Uno spazio polifunzionale<br />per accogliere il presente<br />e il futuro dell'arte</h1>
-    <div class="about-page-image">
-      <img src="/images/studio-orma-gruppo.jpg" alt="Il gruppo di Studio Orma" />
-    </div>
-    <div class="about-grid">
-      <div class="prose">
-        <h3>Da dove veniamo</h3>
-        <p>Studio Orma nasce nel 2019 come progetto interculturale da un'idea di Marco Celentani ed Edoardo Innaro. Nel 2024 apre al pubblico lo spazio espositivo di Monteverde, Roma: un luogo polifunzionale per mostre, corsi, laboratori ed eventi culturali.</p>
-        <h3>Chi siamo</h3>
-        <p>Studio Orma è uno spazio d'indagine e una comunità fondata sul dialogo e sullo scambio attivo d'idee. Sosteniamo l'innovazione culturale dando voce ad artisti emergenti e giovani creativi.</p>
-        <p>Non siamo solo promotori, critici, galleristi o curatori; siamo un'associazione indipendente e collettiva che valorizza l'arte mettendone in comunicazione le diverse forme.</p>
-      </div>
-    </div>
-    <div class="about-page-closing-image">
-      <img src="/images/studio-orma-ingresso-rapture.jpg" alt="L'ingresso di Studio Orma di notte" loading="lazy" />
+<Base title="About — Studio Orma" description="La storia di Orma, dalle prime mostre a Roma nel 2019 all’apertura di Studio Orma a Monteverde. Le persone, i ruoli e i progetti dell’associazione.">
+<div class="orma-about">
+  <div class="title-row"><h1>About</h1><nav aria-label="In questa pagina" class="jump"><a href="#storia">Da dove veniamo ↓</a><a href="#persone">Le persone ↓</a></nav></div>
+<section class="opening" aria-labelledby="storia"><div class="copy">
+<h2 id="storia">Da dove veniamo</h2>
+<p>Orma nasce a Roma nel maggio del 2019 come progetto interculturale di Marco Celentani ed Edoardo Innaro. Un mese dopo inauguriamo in via Margutta la nostra prima mostra, <i>RE:ANIMA</i>, con i dipinti di Marcello del Prato e la musica di Bruno di Tillo.</p>
+<p>Nel 2020 esponiamo alla libreria Zalib. Nel luglio del 2021 allestiamo <i>Al sangue e alla ruggine</i> in uno <i>smorzo</i> romano, un deposito di materiali edili. In autunno dieci artisti espongono al Conventino di Mentana per <i>Le forme del tempo</i>.</p>
+<p>Nel gennaio del 2024 Orma si costituisce in associazione culturale. A settembre apriamo Studio Orma in via Francesco Amici 10, a Monteverde. Il primo progetto si intitola <i>Da dove iniziare?</i> È un’installazione partecipativa che trasforma le pareti in una mappa di domande.</p>
+<p>Nel 2026 curiamo una serie di opere per gli spazi pubblici di Proceno, lungo la Via Francigena. A settembre presentiamo <a href="/events/with-eyes-closed/" target="_blank" rel="noopener noreferrer"><i>With Eyes Closed</i></a> a Berlino, in collaborazione con BcmA. Il mese successivo lo scambio prosegue a Roma con <a href="/events/clash/" target="_blank" rel="noopener noreferrer"><i>CLASH</i></a>.</p>
+</div>
+    <div class="album" role="region" aria-label="Fotografie dall’archivio di Orma" aria-roledescription="galleria" tabindex="0">
+<div class="stage">
+        <button class="frame" data-seq="0" type="button" aria-label="Ingrandisci la foto 1 di 7" aria-haspopup="dialog"><img class="" src="/images/studio-orma-gruppo.jpg" width="913" height="926" alt="Il gruppo di Orma davanti a una parete dipinta." style="object-position:50% 23%" loading="eager" decoding="async"></button>
+        <button class="frame" data-seq="1" type="button" aria-label="Ingrandisci la foto 2 di 7" aria-haspopup="dialog" hidden><img class="" src="/images/about/le-forme-del-tempo.webp" width="1038" height="585" alt="Una collettiva sotto la tettoia del Conventino di Mentana." style="object-position:50% 50%" loading="lazy" decoding="async"></button>
+        <button class="frame" data-seq="2" type="button" aria-label="Ingrandisci la foto 3 di 7" aria-haspopup="dialog" hidden><img class="" src="/images/about/in-questo-mondo-visibile.webp" width="824" height="474" alt="I quadri di Marco Celentani in una sala illuminata da candele." style="object-position:50% 50%" loading="lazy" decoding="async"></button>
+        <button class="frame" data-seq="3" type="button" aria-label="Ingrandisci la foto 4 di 7" aria-haspopup="dialog" hidden><img class="" src="/images/about/jiriti.webp" width="799" height="533" alt="Due partecipanti al lavoro durante il festival Jiriti." style="object-position:50% 50%" loading="lazy" decoding="async"></button>
+        <button class="frame" data-seq="4" type="button" aria-label="Ingrandisci la foto 5 di 7" aria-haspopup="dialog" hidden><img class="" src="/images/about/da-dove-iniziare.webp" width="828" height="560" alt="Una visitatrice davanti a una parete dello Studio durante la mostra inaugurale." style="object-position:50% 50%" loading="lazy" decoding="async"></button>
+        <button class="frame" data-seq="5" type="button" aria-label="Ingrandisci la foto 6 di 7" aria-haspopup="dialog" hidden><img class="" src="/images/about/la-prima-notte-di-quiete.webp" width="1068" height="712" alt="I dipinti in bianco e nero di Silvio Giannini esposti a Monteverde." style="object-position:50% 50%" loading="lazy" decoding="async"></button>
+        <button class="frame" data-seq="6" type="button" aria-label="Ingrandisci la foto 7 di 7" aria-haspopup="dialog" hidden><img class="" src="/images/arrocco/veduta.webp" width="2048" height="1365" alt="La muraglia di opere e strumenti di Paolo Martellotti e Marco Celentani." style="object-position:50% 48%" loading="lazy" decoding="async"></button></div>
+
+      <div class="bar"><div class="captions" aria-live="polite" aria-atomic="true">
+        <div class="caption"><span>Il gruppo di Orma</span><span>Archivio Orma, Roma</span></div>
+        <div class="caption" hidden><span><i>Le forme del tempo</i>, 2021</span><span>Conventino di Mentana (RM)</span></div>
+        <div class="caption" hidden><span><i>In questo mondo visibile</i>, 2022</span><span>Marco Celentani, Roma</span></div>
+        <div class="caption" hidden><span><i>Jiriti</i>, 2023</span><span>San Filippo, Reggio Calabria</span></div>
+        <div class="caption" hidden><span><i>Da dove iniziare?</i>, 2024</span><span>Studio Orma, Roma</span></div>
+        <div class="caption" hidden><span><i>La prima notte di quiete</i>, 2025</span><span>Silvio Giannini, Studio Orma, Roma</span></div>
+        <div class="caption" hidden><span><i>ARROCCO</i>, 2026</span><span>Studio Orma, Roma · Foto di Giordano Catena</span></div></div><div class="ctrl"><button type="button" class="prev" aria-label="Immagine precedente"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><span class="count" aria-hidden="true">1 / 7</span><button type="button" class="next" aria-label="Immagine successiva"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div></div>
+</div></section>
+
+  <section class="members" aria-labelledby="persone"><h2 id="persone">Le persone</h2>
+    <div class="grid">
+      <article class="person" aria-labelledby="nome-1"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Edoardo Innaro" aria-haspopup="dialog"><img class="" src="/images/about/edoardo-innaro.webp" width="941" height="2048" alt="Ritratto di Edoardo Innaro" style="object-position:50% 48%" loading="lazy" decoding="async"></button>
+        <h3 id="nome-1">Edoardo Innaro</h3>
+        <div class="role">Cofondatore, presidente e curatore</div>
+        <p>Coordina le attività di Orma e i rapporti con le istituzioni. Con Marco Celentani definisce le linee di ricerca e cura le mostre.</p>
+        </article>
+      <article class="person" aria-labelledby="nome-2"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Marco Celentani" aria-haspopup="dialog"><img class="" src="/images/about/marco-celentani.webp" width="1366" height="1059" alt="Ritratto di Marco Celentani" style="object-position:47% 42%" loading="lazy" decoding="async"></button>
+        <h3 id="nome-2">Marco Celentani</h3>
+        <div class="role">Cofondatore e direttore artistico</div>
+        <p>Cura la programmazione dello Studio. Affianca gli artisti nella produzione delle opere e progetta con loro gli allestimenti.</p>
+        </article>
+      <article class="person" aria-labelledby="nome-3"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Toma Muntean" aria-haspopup="dialog"><img class="" src="/images/about/toma-muntean.webp" width="640" height="641" alt="Ritratto di Toma Muntean" style="object-position:50% 44%" loading="lazy" decoding="async"></button>
+        <h3 id="nome-3">Toma Muntean</h3>
+        <div class="role">Relazioni con gli artisti e il pubblico</div>
+        <p>Laureato a Parigi in Scienze politiche e Storia, dal 2026 collabora con Orma alla preparazione di mostre e laboratori.</p>
+        </article>
+      <article class="person" aria-labelledby="nome-4"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Caterina White" aria-haspopup="dialog"><img class="" src="/images/about/caterina-white.webp" width="1206" height="1596" alt="Ritratto di Caterina White" style="object-position:50% 0%" loading="lazy" decoding="async"></button>
+        <h3 id="nome-4">Caterina White</h3>
+        <div class="role">Coordinamento e organizzazione</div>
+        <p>Ha studiato latino a Edimburgo ed editoria alla NYU. Da oltre quindici anni lavora con artisti e collezionisti.</p>
+        </article>
+      <article class="person" aria-labelledby="nome-5"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Helèna Bofisé" aria-haspopup="dialog"><img class="" src="/images/about/helena-bofise.webp" width="1108" height="1256" alt="Ritratto di Helèna Bofisé" style="object-position:50% 33%" loading="lazy" decoding="async"></button>
+        <h3 id="nome-5">Helèna Bofisé</h3>
+        <div class="role">Progettazione e bandi</div>
+        <p>Formatasi in sceneggiatura alla Boston University, ha lavorato nella produzione cinematografica. Segue i finanziamenti per Orma.</p>
+        </article>
+      <article class="person" aria-labelledby="nome-6"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Pietro Zanetti" aria-haspopup="dialog"><img class="" src="/images/about/pietro-zanetti.webp" width="764" height="955" alt="Ritratto di Pietro Zanetti" style="object-position:49% 35%" loading="lazy" decoding="async"></button>
+        <h3 id="nome-6">Pietro Zanetti</h3>
+        <div class="role">Sito web e allestimenti</div>
+        <p>Dottorando in Economia alla <a href="https://phd.luiss.it/economics/about/phd-candidates/a-y-2024-2025-cycle-40/pietro-zanetti/" target="_blank" rel="noopener noreferrer">Luiss</a>, ha curato il sito di Orma e collaborato alla preparazione delle mostre.</p>
+        <div class="credit" hidden>Ritratto tratto dal <a href="https://phd.luiss.it/economics/about/phd-candidates/a-y-2024-2025-cycle-40/pietro-zanetti/" target="_blank" rel="noopener noreferrer">sito della Luiss Guido Carli</a> · <a href="https://www.linkedin.com/in/pietro-zanetti-6577ab162/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+      </article>
+      <article class="person" aria-labelledby="nome-7"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Alessia De Santis" aria-haspopup="dialog"><img class="" src="/images/about/alessia-de-santis.webp" width="1920" height="2560" alt="Ritratto di Alessia De Santis" style="object-position:48% 30%" loading="lazy" decoding="async"></button>
+        <h3 id="nome-7">Alessia De Santis</h3>
+        <div class="role">Comunicazione e social media</div>
+        <p>Scrive di arte e giustizia sociale per <a href="https://generazionemagazine.it/author/alessia-de-santis/" target="_blank" rel="noopener noreferrer"><i>Generazione Magazine</i></a>. Cura i contenuti e le campagne social di Orma.</p>
+        <div class="credit" hidden>Ritratto tratto da <a href="https://generazionemagazine.it/author/alessia-de-santis/" target="_blank" rel="noopener noreferrer"><i>Generazione Magazine</i></a></div>
+      </article>
+      <article class="person" aria-labelledby="nome-8"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Vera D’Alessio" aria-haspopup="dialog"><img class="" src="/images/about/vera-dalessio.webp" width="640" height="640" alt="Ritratto di Vera D’Alessio" style="object-position:50% 50%" loading="lazy" decoding="async"></button>
+        <h3 id="nome-8">Vera D’Alessio</h3>
+        <div class="role">Supporto alle attività dello Studio</div>
+        <p>Ha studiato <a href="https://www.linkedin.com/in/vera-d%E2%80%99alessio-917440267/" target="_blank" rel="noopener noreferrer">diritto ed economia</a>. Con Young&amp;Co ha seguito progetti di orientamento al lavoro alla Sapienza di Roma.</p>
+        </article>
     </div>
   </section>
+
+  <nav class="more" aria-label="Altre sezioni"><a href="/studio/" target="_blank" rel="noopener">Studio <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="/ricerca/" target="_blank" rel="noopener">Ricerca <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="/events/" target="_blank" rel="noopener">Mostre ed eventi <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a class="top" href="#top" aria-label="Torna in alto"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></nav>
+
+  <dialog id="viewer" aria-label="Fotografia ingrandita">
+<div class="box"><div class="topbar"><span class="series"></span><button class="close" type="button" aria-label="Chiudi" autofocus>Chiudi <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg></button></div>
+<div class="full"><img alt=""></div>
+<div class="bar"><div aria-live="polite" aria-atomic="true" class="caption fullcaption"></div><div class="ctrl"><button type="button" class="prev" aria-label="Immagine precedente"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><span class="count" aria-hidden="true">1 / 7</span><button type="button" class="next" aria-label="Immagine successiva"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div></div></div>
+</dialog>
+</div>
+<script is:inline>
+(()=>{
+ const get=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>Array.from(p.querySelectorAll(s));
+ const album=get('.album'), stage=get('.stage'), frames=all('.frame',stage), captions=all('.captions .caption');
+ const viewer=get('#viewer'), photo=get('.full img',viewer), label=get('.fullcaption',viewer);
+ const portraitButtons=all('.portrait'), portraits=portraitButtons.map(b=>b.closest('article'));
+ let current=0, pos=0, people=false;
+ const mod=(a,n)=>(a+n)%n;
+ function move(delta){
+  const n=frames.length;
+  current=mod(current+delta,n);
+  frames.forEach((f,i)=>{f.hidden=i!==current;captions[i].hidden=i!==current});
+  get('.count',album).textContent=(current+1)+' / '+n;
+ }
+ function view(index){
+  const set=people?portraitButtons:frames;
+  pos=mod(index,set.length);
+  const target=get('img',set[pos]);
+  photo.src=target.src;photo.alt=target.alt;
+  get('.series',viewer).textContent=people?'Le persone':'Archivio Orma';
+  if(people){
+   const p=portraits[pos];
+   const name=get('h3',p).textContent, role=get('.role',p).textContent;
+   const source=get('.credit',p)?.innerHTML;
+   label.replaceChildren();
+   [name,role].forEach(t=>{const span=document.createElement('span');span.textContent=t;label.append(span)});
+   if(source){const credit=document.createElement('span');credit.innerHTML=source;label.append(credit)}
+  }else{
+   label.innerHTML=captions[pos].innerHTML;
+   move(pos-current);
+  }
+  get('.count',viewer).textContent=(pos+1)+' / '+set.length;
+ }
+ let trigger;
+ function openAt(index,isPortrait,button){
+  trigger=button;people=isPortrait;view(index);viewer.showModal();
+ }
+ frames.forEach((b,i)=>b.addEventListener('click',()=>openAt(i,false,b)));
+ portraitButtons.forEach((b,i)=>b.addEventListener('click',()=>openAt(i,true,b)));
+ get('.close',viewer).addEventListener('click',()=>viewer.close());
+ viewer.addEventListener('close',()=>{photo.removeAttribute('src');if(trigger)(people?trigger:frames[current]).focus({preventScroll:true})});
+ const next=delta=>view(pos+delta);
+ function controls(node,area,act){
+  get('.prev',node).addEventListener('click',()=>act(-1));
+  get('.next',node).addEventListener('click',()=>act(1));
+  node.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();const focus=e.target.closest('.frame');act(e.key==='ArrowLeft'?-1:1);
+   if(focus)frames[current].focus({preventScroll:true});
+  });
+  let start,block=0;
+  area.addEventListener('touchstart',e=>{
+   const t=e.touches[0];start=e.touches.length===1?[t.clientX,t.clientY]:null;
+  },{passive:true});
+  area.addEventListener('touchcancel',()=>start=null,{passive:true});
+  area.addEventListener('touchend',e=>{
+   if(!start||e.touches.length)return;
+   const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1];
+   start=null;
+   if(Math.abs(dx)>44&&Math.abs(dx)>1.55*Math.abs(dy)){block=performance.now()+360;act(dx<0?1:-1)}
+  },{passive:true});
+  area.addEventListener('click',e=>{if(performance.now()<block){e.preventDefault();e.stopPropagation()}},true);
+ }
+ controls(album,stage,move);controls(viewer,get('.full',viewer),next);
+})();
+</script>
 </Base>
