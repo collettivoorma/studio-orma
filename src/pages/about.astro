@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import '../styles/about.css';
 ---
-<Base title="About — Studio Orma" description="La storia di Orma, dalle prime mostre a Roma nel 2019 all’apertura di Studio Orma a Monteverde. Le persone, i ruoli e i progetti dell’associazione.">
+<Base title="Su di noi — Studio Orma" description="La storia di Orma, dalle prime mostre a Roma nel 2019 all’apertura di Studio Orma a Monteverde. Le persone, i ruoli e i progetti dell’associazione.">
 <div class="orma-about">
-  <div class="title-row"><h1>About</h1><nav aria-label="In questa pagina" class="jump"><a href="#storia">Da dove veniamo ↓</a><a href="#persone">Le persone ↓</a></nav></div>
+  <div class="title-row"><h1>Su di noi</h1><nav aria-label="In questa pagina" class="jump"><a href="#storia">Da dove veniamo ↓</a><a href="#persone">Il team di Orma ↓</a></nav></div>
 <section class="opening" aria-labelledby="storia"><div class="copy">
 <h2 id="storia">Da dove veniamo</h2>
 <p>Orma nasce a Roma nel maggio del 2019 come progetto interculturale di Marco Celentani ed Edoardo Innaro. Un mese dopo inauguriamo in via Margutta la nostra prima mostra, <i>RE:ANIMA</i>, con i dipinti di Marcello del Prato e la musica di Bruno di Tillo.</p>
@@ -32,7 +32,7 @@ import '../styles/about.css';
         <div class="caption" hidden><span><i>ARROCCO</i>, 2026</span><span>Studio Orma, Roma · Foto di Giordano Catena</span></div></div><div class="ctrl"><button type="button" class="prev" aria-label="Immagine precedente"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><span class="count" aria-hidden="true">1 / 7</span><button type="button" class="next" aria-label="Immagine successiva"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div></div>
 </div></section>
 
-  <section class="members" aria-labelledby="persone"><h2 id="persone">Le persone</h2>
+  <section class="members" aria-labelledby="persone"><h2 id="persone">Il team di Orma</h2>
     <div class="grid">
       <article class="person" aria-labelledby="nome-1"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Edoardo Innaro" aria-haspopup="dialog"><img class="" src="/images/about/edoardo-innaro.webp" width="941" height="2048" alt="Ritratto di Edoardo Innaro" style="object-position:50% 48%" loading="lazy" decoding="async"></button>
         <h3 id="nome-1">Edoardo Innaro</h3>
@@ -59,7 +59,7 @@ import '../styles/about.css';
         <div class="role">Progettazione e bandi</div>
         <p>Formatasi in sceneggiatura alla Boston University, ha lavorato nella produzione cinematografica. Segue i finanziamenti per Orma.</p>
         </article>
-      <article class="person" aria-labelledby="nome-6"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Pietro Zanetti" aria-haspopup="dialog"><img class="" src="/images/about/pietro-zanetti.webp" width="800" height="1000" alt="Ritratto di Pietro Zanetti" style="object-position:45% 30%" loading="lazy" decoding="async"></button>
+      <article class="person" aria-labelledby="nome-6"><button class="portrait" type="button" aria-label="Ingrandisci il ritratto di Pietro Zanetti" aria-haspopup="dialog"><img class="" src="/images/about/pietro-zanetti.webp" width="938" height="1173" alt="Ritratto di Pietro Zanetti" style="object-position:37% 30%" loading="lazy" decoding="async"></button>
         <h3 id="nome-6">Pietro Zanetti</h3>
         <div class="role">Sito web e allestimenti</div>
         <p>Ricercatore in macroeconomia e statistica, quando non lavoro coi numeri scrivo di società, cinema e filosofia e, ovviamente, collaboro con Studio Orma.</p>
@@ -105,7 +105,7 @@ import '../styles/about.css';
   pos=mod(index,set.length);
   const target=get('img',set[pos]);
   photo.src=target.src;photo.alt=target.alt;
-  get('.series',viewer).textContent=people?'Le persone':'Archivio Orma';
+  get('.series',viewer).textContent=people?'Il team di Orma':'Archivio Orma';
   if(people){
    const p=portraits[pos];
    const name=get('h3',p).textContent, role=get('.role',p).textContent;
