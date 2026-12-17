@@ -4,3 +4,5 @@
 /contents/* /contenuti/:splat 301
 /events/finissage-hiss /events/hiss 301
 /events/finissage-hiss/ /events/hiss/ 301
+/ricerca /contenuti 301
+/ricerca/ /contenuti/ 301

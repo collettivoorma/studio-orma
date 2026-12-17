@@ -1,9 +1,168 @@
 ---
 import Base from '../../layouts/Base.astro';
-import {getCollection} from 'astro:content';
-const articles=(await getCollection('articles')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+import GalleriaStudio from '../../components/GalleriaStudio.astro';
+import '../../styles/studio-ricerca.css';
 ---
-<Base title="Contenuti — Studio Orma">
-  <header class="archive-head"><div class="eyebrow">Testi / Interviste / Note</div><h1>Contenuti</h1></header>
-  <section class="section contents-list">{articles.length?articles.map(a=><a class="event-row" href={`/contenuti/${a.id}`}><span class="meta">{a.data.date.toLocaleDateString('it-IT',{timeZone:'Europe/Rome'})}</span><span class="title">{a.data.title}</span><span class="where">{a.data.author}</span><span>→</span></a>):<p class="empty">La sezione Contenuti è pronta: il primo articolo può essere pubblicato dal CMS.</p>}</section>
+<Base title="Contenuti — Studio Orma" description="La ricerca di Studio Orma tra arte e sacro, la crisi dell’immaginario e la costruzione di nuovi mondi estetici. Progetti, scritti e conversazioni.">
+  <article class="editoriale" id="ricerca" aria-labelledby="titolo">
+    <div class="page-title">
+      <h1 id="titolo">Contenuti</h1>
+      <nav class="jump" aria-label="In questa pagina">
+        <a href="#via">La via dell’arte ↓</a>
+        <a href="#curatela">La ricerca curatoriale ↓</a>
+        <a href="#arte-e-sacro">Arte e sacro ↓</a>
+        <a href="#leggi">Scritti ↓</a>
+      </nav>
+    </div>
+
+    <section class="pair tracce" aria-labelledby="orme">
+      <div class="copy">
+        <h2 id="orme">Perché Orma?</h2>
+        <p>L’orma di un animale conserva l’impronta della sola parte del corpo che ha toccato il terreno. Eppure, dalla profondità dei segni, dalla distanza che li separa e dalla loro direzione, è possibile ricostruire il movimento di un corpo nella sua interezza.</p>
+        <p>Il nome Orma nasce da questa osservazione. Consideriamo l’arte una delle forme attraverso cui l’essere umano entra in relazione con il mondo circostante e vi lascia una traccia, più o meno duratura, del proprio passaggio. Come nel caso di un’impronta, alla sua formazione concorrono tanto la natura di chi la lascia quanto quella della materia che la riceve.</p>
+        <p>L’orma rimanda inoltre a qualcosa che trascende la sua presenza materiale. Testimonia il passaggio di una forma assente, della quale possiamo intuire i contorni attraverso ciò che ha lasciato dietro di sé.</p>
+        <p>Per chi ne segue le tracce, la stessa impronta che testimonia un passaggio già avvenuto può anticipare un incontro.</p>
+        <p>Riconosciamo nell’arte una facoltà analoga. Alcune opere sembrano riuscire a delineare i contorni di una realtà che deve ancora manifestarsi pienamente, cogliendo nella sensibilità del proprio tempo i primi indizi di trasformazioni future.</p>
+        <p>In <a class="subtle" href="https://www.moma.org/documents/moma_catalogue_1967_300298679.pdf#page=75" target="_blank" rel="noopener noreferrer"><em>Mistero e malinconia di una strada</em></a> (1914), Giorgio de Chirico dipinge una bambina che corre lungo un porticato, spingendo un cerchio. Sulla strada che sta per percorrere si allunga l’ombra di una figura che rimane fuori dal campo visivo. La sua presenza ci è già nota, benché l’incontro debba ancora avvenire.</p>
+        <p>Nel 1909, nel racconto <a class="subtle" href="https://www.wired.com/2011/06/augmented-reality-e-m-forster-the-machine-stops-1909/" target="_blank" rel="noopener noreferrer"><em>La macchina si ferma</em></a>, E. M. Forster immagina una civiltà in cui gli esseri umani trascorrono la propria esistenza in ambienti individuali, comunicando attraverso degli schermi. Un figlio chiede alla madre di andarlo a trovare. La madre, che può già vederlo e ascoltarlo, fatica a comprendere il significato della sua richiesta.</p>
+        <p>A più di un secolo di distanza, riconosciamo in questa incomprensione qualcosa della nostra esperienza quotidiana.</p>
+      </div>
+      <figure class="incontro">
+      <button type="button" class="enlarge" data-open="traccia" data-i="0" aria-label="Ingrandisci il dettaglio di Il suolo ricorda"><img src="/images/with-eyes-closed/03.webp" alt="Impronte di suole, scritte e piccole irregolarità del selciato affiorano sul silicone di colore chiaro." width="3840" height="2560" decoding="async" fetchpriority="high" /></button>
+      <figcaption class="graph-label"><span>Margaux Compte-Mergier, <em>Il suolo ricorda</em>, 2026. Dettaglio.<br /><a class="subtle" href="/events/with-eyes-closed/" target="_blank" rel="noopener noreferrer"><em>With Eyes Closed</em></a>, BcmA, Berlino. Foto di Cicine Siyuan Peng.</span><button type="button" class="expand" data-open="traccia" data-i="1" aria-label="Vedi l’opera nello spazio">↗</button></figcaption>
+    </figure>
+    </section>
+
+    <section class="pair essay ruled" id="via" aria-labelledby="title-essay">
+      <div class="intro copy">
+        <h2 id="title-essay">La via dell’arte</h2>
+        <p>Nel 2022, due anni prima dell’apertura dello Studio, abbiamo scritto <a class="subtle" href="/contenuti/la-via-dell-arte/"><em>La via dell’arte. Tra flusso e rappresentazione</em></a>, un saggio dedicato al rapporto fra arte, esperienza e sacro.</p>
+        <p>Uno degli interrogativi da cui prende avvio il testo riguarda la possibilità di comunicare, attraverso una forma sensibile, l’esperienza di qualcosa che trascende la nostra individualità. La difficoltà di restituire una simile esperienza attraverso i mezzi della rappresentazione ha accompagnato una parte considerevole della ricerca artistica e spirituale dell’essere umano.</p>
+        <p>Abbiamo chiamato <em>flusso</em> il movimento attraverso cui ci immergiamo nell’esperienza e <em>rappresentazione</em> quello attraverso cui tentiamo di darle una forma. Nella pratica di un artista questi due momenti possono alternarsi nel tempo di una pennellata. Nel saggio abbiamo provato a seguirne l’avvicendarsi anche su una scala temporale più ampia, osservando la nascita, lo sviluppo e la crisi dei sistemi simbolici intorno ai quali si organizzano le culture.</p>
+      </div>
+      <figure class="scheme">
+        <button type="button" class="enlarge plot" data-open="wave" aria-label="Apri gli schemi originali del ciclo di un sistema simbolico"><svg class="wave" viewBox="0 0 760 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-name graph-desc">
+  <title id="graph-name">Il ciclo di un sistema simbolico nel tempo</title>
+  <desc id="graph-desc">Rielaborazione dello schema pubblicato nel saggio La via dell’arte. I primi simboli si articolano, si diffondono e si stabilizzano in una religione. Alla saturazione segue la crisi. Dal senso di vuoto rinasce una ricerca e si formano nuovi simboli. La curva si ripete.</desc>
+  <defs><marker id="arrow-tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6L1.45 3Z" fill="#121212"/></marker></defs>
+  <g fill="none" stroke="#111" stroke-width="2.85">
+    <path d="M119 182C132 93 152 39 186 39C227 39 258 289 314 289C352 289 367 39 409 39C449 39 456 289 492 289C530 289 538 39 572 39C607 39 615 289 651 289C694 289 699 39 731 39" stroke-linecap="round" marker-end="url(#arrow-tip)"/>
+  </g>
+  <g fill="#111">
+    <circle cx="119" cy="182" r="5.6"/><circle cx="130" cy="124" r="5.6"/><circle cx="146" cy="77" r="5.6"/>
+    <circle cx="186" cy="39" r="5.6"/><circle cx="314" cy="289" r="5.6"/><circle cx="342" cy="240" r="5.6"/><circle cx="360" cy="161" r="5.6"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="16.5" letter-spacing="-.26" fill="#161616">
+    <g text-anchor="end">
+      <text x="100" y="176">Simboli<tspan x="100" dy="19">primi</tspan></text>
+      <text x="111" y="117">Articolazioni<tspan x="111" dy="19">diffuse</tspan></text>
+      <text x="130" y="65">Religione<tspan x="130" dy="19">stabile</tspan></text>
+    </g>
+    <text x="201" y="35">Saturazione</text>
+    <text x="253" y="145">Crisi</text><path d="M253 151L266 191" fill="none" stroke="#111" stroke-width="1.25" marker-end="url(#arrow-tip)"/>
+    <text x="314" y="319" text-anchor="middle">Vuoto</text>
+    <text x="360" y="246">Ricerca</text>
+    <text x="375" y="155">Simboli<tspan x="375" dy="19">primi</tspan></text>
+  </g>
+</svg>
+</button>
+        <figcaption class="graph-label">
+          <span>Il ciclo di un sistema simbolico nel tempo.<br />Marco Celentani ed Edoardo Innaro, <em>La via dell’arte</em>, 2022.<br />Rielaborazione dello schema a p. 22.</span>
+          <button type="button" class="expand" data-open="wave" aria-label="Apri gli schemi originali"><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg></button>
+        </figcaption>
+        <details class="manifest">
+          <summary><span class="manifest-title">Dal manifesto, <em>La via dell’arte</em>, 2022</span><span aria-hidden="true"></span></summary>
+          <blockquote>«Coltivare un rapporto consapevole con le immagini e superare l’opposizione rappresentazione-flusso lavorando verso uno scambio attivo e fertile tra questi due processi è ciò che noi abbiamo deciso di chiamare “la Via dell’Arte”.»</blockquote>
+          <p>Marco Celentani ed Edoardo Innaro<br /><cite>La via dell’arte. Tra flusso e rappresentazione</cite>, p. 22</p>
+        </details>
+      <a href="/contenuti/la-via-dell-arte/" class="link-ricerca">Leggi il saggio del 2022 →</a></figure>
+      <div class="vuoto copy">
+        <h3 id="vuoto">Il vuoto e la frammentazione dell’immaginario</h3>
+        <p>Nella nostra lettura della crisi del sacro in Occidente, ci interessa particolarmente la distanza che si è venuta a creare fra la capacità di riconoscere le immagini che abbiamo ereditato e quella di riconoscerci in esse.</p>
+        <p>Possiamo conoscere con precisione il significato iconografico di un’Annunciazione e avere perduto gran parte del rapporto con l’esperienza spirituale e con il sistema di valori che hanno reso possibile la sua rappresentazione.</p>
+        <p>Con il termine <em>vuoto</em>, che nello schema proposto nel saggio corrisponde al punto più basso della curva, abbiamo cercato di descrivere la condizione che si determina quando un sistema di valori esaurisce progressivamente la propria capacità di orientare la vita individuale e collettiva, senza che siano ancora emersi nuovi riferimenti in grado di assolvere una funzione analoga.</p>
+        <p>È in questo vuoto che, a nostro avviso, si sviluppa una parte significativa della frammentazione dell’immaginario contemporaneo.</p>
+        <p>Il pensiero postmoderno e le diverse correnti critiche che hanno contribuito alla decostruzione delle grandi narrazioni della modernità hanno messo in discussione la pretesa universalità di numerosi valori, gerarchie e canoni estetici. A questo processo dobbiamo una parte importante della democratizzazione dell’espressione artistica e della straordinaria libertà di sperimentazione di cui disponiamo oggi.</p>
+        <p>L’arte contemporanea ha potuto accogliere esperienze a lungo marginalizzate, estendere la propria indagine a pressoché ogni ambito dell’esistenza e sviluppare linguaggi che difficilmente avrebbero trovato spazio all’interno dei precedenti ordinamenti estetici.</p>
+        <p>Al tempo stesso, la progressiva dissoluzione di riferimenti comuni ha reso più complessa la possibilità di formulare e condividere un giudizio sull’opera d’arte.</p>
+        <p>Per secoli, la committenza e la definizione dei canoni artistici sono rimaste in larga misura prerogativa di ristrette élite. La familiarità con i soggetti rappresentati, l’apprezzamento della bellezza formale e il riconoscimento dell’abilità tecnica dell’artista consentivano tuttavia a una parte considerevole della popolazione di partecipare alla valutazione estetica delle opere.</p>
+        <p>Un’intera comunità poteva avere gli strumenti per giudicare la riuscita di un’Annunciazione, pur avendo avuto pochissima voce nella scelta di commissionarla.</p>
+        <p>In molte espressioni dell’arte contemporanea, la complessità dell’opera risiede invece nel processo intellettuale che ne precede la realizzazione, nel rapporto con la storia dell’arte o nella particolare posizione che essa assume all’interno di un dibattito culturale. Sul piano della sua esecuzione materiale, questa complessità può risultare difficilmente percepibile.</p>
+        <p>In assenza dei riferimenti necessari a comprenderne la specificità, anche ricerche profondamente diverse rischiano di apparire sostanzialmente equivalenti. A una crescente varietà delle possibilità espressive può così accompagnarsi un certo appiattimento dell’esperienza estetica.</p>
+        <p>Ci troviamo di fronte a una delle contraddizioni che più ci interessano dell’arte contemporanea. Alla democratizzazione delle possibilità di espressione artistica non è corrisposta un’analoga democratizzazione degli strumenti di interpretazione e di giudizio.</p>
+      </div>
+    </section>
+
+    <section class="prose ruled" id="mondi-estetici" aria-labelledby="mondi">
+      <h3 id="mondi">La costruzione di nuovi mondi estetici</h3>
+      <div class="copy">
+        <p>Consideriamo la libertà conquistata dall’arte contemporanea un presupposto irrinunciabile della nostra ricerca. Nella stessa frammentazione che caratterizza il presente riconosciamo anche condizioni particolarmente favorevoli alla costruzione di nuovi mondi estetici.</p>
+        <p>Abbiamo oggi la possibilità di attingere a un patrimonio di forme, conoscenze e tradizioni di un’ampiezza senza precedenti. Possiamo mettere in relazione linguaggi appartenenti a epoche e culture diverse, servirci delle possibilità offerte dallo sviluppo tecnologico e immaginare strutture narrative di grande complessità.</p>
+        <p>Una delle questioni che ci poniamo riguarda la possibilità di dare continuità a queste invenzioni, affinché possano svilupparsi nel tempo e diventare materia di una ricerca condivisa.</p>
+        <p>Un’immagine nata nel lavoro di un pittore può acquisire una dimensione narrativa nell’opera di uno scrittore, assumere un corpo attraverso la performance, trovare una propria architettura e tornare, profondamente trasformata, nella pittura di un’altra generazione.</p>
+        <p>È anche attraverso simili processi di elaborazione collettiva che si costituiscono le tradizioni artistiche. Intorno a un nucleo relativamente ristretto di immagini e intuizioni fondamentali possono svilupparsi, nel corso del tempo, interi universi figurativi, mitologie complesse e concezioni della bellezza capaci di orientare la ricerca di generazioni di artisti.</p>
+        <p>Ci interessa esplorare la possibilità che dalla libertà espressiva contemporanea emergano nuovi canoni estetici, nuovi archetipi e nuove strutture simboliche. La loro elaborazione richiede, a nostro avviso, una maggiore continuità nella collaborazione fra artisti, curatori e studiosi di discipline diverse, oltre alla partecipazione delle comunità nelle quali queste immagini prendono forma e circolano.</p>
+        <p>È in questa prospettiva che collochiamo la ricerca di Orma nel tratto della curva che dal <em>vuoto</em> risale verso la formazione di quelli che nel saggio abbiamo definito <em>simboli primi</em>.</p>
+        <p>Rimane aperta la questione di dove ci troviamo oggi rispetto alla crisi che abbiamo cercato di descrivere. È possibile che alcune delle sue conseguenze debbano ancora manifestarsi pienamente. Crediamo tuttavia che la ricerca di forme intorno alle quali tornare a costruire un immaginario condiviso possa avere inizio già nelle condizioni attuali.</p>
+      </div>
+    </section>
+
+    <section class="pair mostra ruled" id="curatela" aria-labelledby="cura">
+      <div class="copy">
+        <h2 id="cura">La ricerca curatoriale</h2>
+        <p>La riflessione sul rapporto fra opera e spettatore costituisce uno dei principali punti di contatto fra la nostra ricerca teorica e la pratica curatoriale dello Studio.</p>
+        <p>Se una parte crescente dei riferimenti attraverso cui interpretiamo un’opera ha cessato di appartenere a un patrimonio culturale comune, diventa particolarmente rilevante il modo in cui si costruiscono le condizioni del suo incontro con il pubblico.</p>
+        <p>Da qui nasce il nostro interesse per una riflessione critica sulla neutralità dello spazio espositivo contemporaneo e, in particolare, sul modello del <em>white cube</em>.</p>
+        <p>L’isolamento dell’opera all’interno di un ambiente uniforme favorisce alcune modalità di osservazione e ne esclude altre. La possibilità di apprezzarne le qualità e comprenderne le implicazioni dipende spesso dal patrimonio di conoscenze che ciascun visitatore porta con sé al momento del suo ingresso.</p>
+        <p>Nella preparazione di una mostra, il rapporto con un’opera si costruisce per noi attraverso mesi di conversazioni con l’artista, visite in studio, letture e tentativi di allestimento. Una delle responsabilità della curatela consiste nel comprendere quali aspetti di questa conoscenza possano essere restituiti attraverso l’esperienza stessa della mostra.</p>
+        <p>Privilegiamo per questo una concezione immersiva dell’esposizione, nella quale l’allestimento acquisisce una propria autonomia espressiva e partecipa alla costruzione di significato dell’intero progetto.</p>
+        <p>Insieme agli artisti lavoriamo alla definizione di ambienti capaci di amplificare le relazioni fra le opere, sperimentando con le proporzioni dello spazio, la luce, il colore, il movimento e l’illusione ottica. Una parte della nostra indagine è dedicata anche alle possibilità espressive del suono e dell’olfatto, il cui contributo alla percezione di un ambiente rimane relativamente poco esplorato nelle arti visive.</p>
+        <p>Ci interessa che una mostra possa offrire diversi livelli di lettura e che anche uno spettatore privo di una formazione specialistica trovi nell’esperienza diretta delle opere gli elementi necessari a sviluppare una propria interpretazione.</p>
+        <p>In occasione di <a class="subtle" href="/events/with-eyes-closed/"><em>With Eyes Closed</em></a>, collettiva presentata a Berlino nel 2026, abbiamo affrontato il tema della preghiera e delle forme che questo gesto può assumere al di fuori di un’appartenenza religiosa definita.</p>
+        <p>Tra i lavori esposti, <em>Il suolo ricorda</em> di Margaux Compte-Mergier raccoglieva in una serie di calchi in silicone le tracce lasciate dai passanti sulla superficie stradale. La disposizione dell’opera sul pavimento permetteva di osservarne i dettagli avvicinandosi al suolo. Nella relazione fra la posizione del corpo, l’atto di osservare e il carattere quotidiano delle impronte abbiamo riconosciuto una possibile affinità con il gesto di raccoglimento da cui prendeva avvio la mostra.</p>
+      </div>
+      <figure class="incontro">
+      <button type="button" class="enlarge" data-open="traccia" data-i="1" aria-label="Ingrandisci la veduta della mostra a Berlino"><img src="/images/with-eyes-closed/01.webp" alt="I calchi di silicone sono disposti a terra sul pavimento di legno dello spazio espositivo a Berlino. Una sfera rossa su fondo scuro è appesa alla parete." width="3840" height="2560" decoding="async" loading="lazy" /></button>
+      <figcaption class="graph-label"><span><em>With Eyes Closed</em>, BcmA, Berlino, 2026. Veduta della mostra.<br />In primo piano <em>Il suolo ricorda</em>. Foto di Cicine Siyuan Peng.</span><button type="button" class="expand" data-open="traccia" data-i="0" aria-label="Torna al dettaglio dell’opera">↗</button></figcaption>
+    </figure>
+    </section>
+
+    <section class="three" aria-label="Tre allestimenti a Monteverde">
+      <figure class="work"><button type="button" class="enlarge" data-open="works" data-i="0" aria-label="Ingrandisci la veduta di ARROCCO"><img src="/images/arrocco/veduta.webp" alt="Sculture, casse e strumenti di lavoro dividono in due la sala in penombra." width="2048" height="1365" decoding="async" loading="lazy" /></button><figcaption><h3><a href="/events/arrocco/" target="_blank" rel="noopener noreferrer">ARROCCO <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3><p class="byline">Paolo Martellotti e Marco Celentani</p><p class="work-note">Dopo aver lavorato come suo assistente, Marco sogna Paolo barricato dietro le proprie sculture. Insieme decidono di ricostruire la muraglia. Per far vibrare la luce sulle pareti usiamo acqua e specchi.</p><p class="work-credit">Foto di Giordano Catena</p></figcaption></figure>
+      <figure class="work"><button type="button" class="enlarge" data-open="works" data-i="1" aria-label="Ingrandisci la veduta di Rapture"><img src="/images/rapture/veduta.webp" alt="Il volto di una ragazza rivolto verso l’alto occupa la parete da terra fino al soffitto." width="2878" height="1918" decoding="async" loading="lazy" /></button><figcaption><h3><a href="/events/rapture/" target="_blank" rel="noopener noreferrer">Rapture <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3><p class="byline">Irene Mathilda Alaimo</p><p class="work-note">A Garabandal quattro bambine raccontano di vedere la Vergine. Le cineprese inquadrano i loro volti. In mostra uno di quei volti occupa l’intera parete e siamo noi a dover alzare lo sguardo.</p><p class="work-credit">Foto di Eleonora Mattozzi / Circa Studio</p></figcaption></figure>
+      <figure class="work"><button type="button" class="enlarge" data-open="works" data-i="2" aria-label="Ingrandisci la veduta di temporalino"><img src="/images/temporalino/cicero-03.webp" alt="La nuvola disegnata sulla parete si accende dietro i fari teatrali." width="2048" height="1365" decoding="async" loading="lazy" /></button><figcaption><h3><a href="/events/temporalino/" target="_blank" rel="noopener noreferrer">temporalino <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3><p class="byline">Fabrizio Cicero</p><p class="work-note">Dieci fari teatrali illuminano una nuvola di grafite e carboncino. Per la durata di un lampo il disegno prosegue sul muro. Si può assistere al temporale e, contemporaneamente, vedere come lo si produce.</p><p class="work-credit">Foto di Circa Studio</p></figcaption></figure>
+    </section>
+
+    <section class="prose ruled" id="arte-e-sacro" aria-labelledby="sacro">
+      <h2 id="sacro">Arte e sacro</h2>
+      <div class="copy">
+        <p>Nella scelta degli artisti e nello sviluppo dei progetti espositivi rivolgiamo particolare attenzione alle dimensioni psicologica, antropologica e spirituale dell’esperienza umana.</p>
+        <p>Ci interessano i processi attraverso cui le immagini emergono dall’inconscio individuale, le forme che assumono nella vita collettiva, la persistenza di alcuni gesti rituali e la capacità dell’arte di dare espressione a esperienze che precedono, o eccedono, la loro formulazione razionale.</p>
+        <p>In questa prospettiva si colloca anche il nostro interesse per il sacro.</p>
+        <p>I simboli politici e ideologici continuano a svolgere una funzione importante nella costituzione delle identità collettive. Ci chiediamo tuttavia se sia possibile individuare forme di riconoscimento reciproco che operino a un livello più profondo delle nostre appartenenze politiche e delle circostanze storiche che le determinano.</p>
+        <p>L’esperienza della nascita e della morte, il rapporto con il tempo, il desiderio di trascendere i limiti della propria esistenza, il sogno e il senso di appartenenza a una realtà più ampia della propria individualità costituiscono alcuni dei territori nei quali orientiamo questa ricerca.</p>
+        <p>La scelta di utilizzare il termine <em>sacro</em> esprime anzitutto la natura degli interrogativi che intendiamo porci. Rimane aperta la questione delle forme che questa dimensione potrà assumere nella cultura contemporanea e del ruolo che l’arte potrà avere nella loro elaborazione.</p>
+        <p>Siamo convinti che una delle possibilità di superamento della crisi attuale risieda nella capacità di tornare a produrre simboli intorno ai quali costruire un senso di appartenenza comune.</p>
+        <p>Rispetto ai processi storici che hanno affidato prevalentemente a ristrette élite religiose, politiche e culturali la definizione dell’immaginario collettivo, auspichiamo che questa ricerca possa svilupparsi attraverso modalità più aperte, partecipative e democratiche.</p>
+        <p>È anche in questa direzione che intendiamo il ruolo dello Studio come laboratorio di ricerca e di incontro. La possibilità di coinvolgere persone di diversa formazione nella discussione di un progetto ancora in corso, quando il loro contributo può incidere sulla forma che assumerà, costituisce per noi una delle prime condizioni di questo lavoro.</p>
+      </div>
+    </section>
+
+    <section class="prose readings ruled" id="leggi" aria-labelledby="scritti">
+      <div>
+        <h2 id="scritti">Scritti e conversazioni</h2>
+        <p class="thread">Una selezione di saggi, testi curatoriali, corrispondenze e contributi critici attraverso i quali si è sviluppata la ricerca di Orma.</p>
+      </div>
+      <div class="lines"><a href="/contenuti/la-via-dell-arte/"><span>La via dell’arte. Tra flusso e rappresentazione</span><small>Marco Celentani ed Edoardo Innaro, 2022</small><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        <a href="/contenuti/war-for-the-mind/" target="_blank" rel="noopener noreferrer"><span>War for the Mind</span><small>Edoardo Innaro, 2026</small><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="/events/arrocco/" target="_blank" rel="noopener noreferrer"><span>Lettera del 9 febbraio</span><small>Paolo Martellotti, 2026</small><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://art-frame.org/index.php/it/2026/04/10/arrocco-mostra-arte-vita-creazione-marco-celentani-paolo-martellotti-studio-orma-roma-2026/" target="_blank" rel="noopener noreferrer"><span>Arrocco, la muraglia onirica di Martellotti e Celentani</span><small>Alessandro Mancini, Art Frame, 2026</small><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <a href="https://artsharingroma.it/studio-orma-una-boccata-daria-fresca/" target="_blank" rel="noopener noreferrer"><span>Studio Orma, una boccata d’aria fresca</span><small>Costanza Pozza, Art Sharing, 2025</small><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </section>
+    <div class="volta"><a href="/studio/">Lo Studio e la planimetria →</a></div>
+    <div class="originals" hidden><figure><img loading="lazy" src="/images/la-via-dell-arte/tempo.jpg" alt="Una curva descrive il passaggio dai primi simboli alla saturazione, alla crisi e a una nuova ricerca."><figcaption>Il ciclo vitale di un sistema simbolico visto attraverso il tempo<small>Marco Celentani ed Edoardo Innaro, <em>La via dell’arte. Tra flusso e rappresentazione</em>, 2022, p. 22. Schema originale.</small></figcaption></figure>
+      <figure><img loading="lazy" src="/images/la-via-dell-arte/ciclo.png" alt="Schema circolare che mette in relazione la religione stabile, la crisi, il vuoto e il ritorno ai simboli primi."><figcaption>Il ciclo vitale di un sistema simbolico<small>Marco Celentani ed Edoardo Innaro, <em>La via dell’arte. Tra flusso e rappresentazione</em>, 2022, p. 21. Schema originale.</small></figcaption></figure></div>
+    <GalleriaStudio />
+  </article>
 </Base>

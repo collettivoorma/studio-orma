@@ -1,6 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
 
-// Add Studio and Ricerca to the shared navigation when Astro renders the static HTML.
+// Add Studio and Contenuti to the shared navigation when Astro renders the static HTML.
 // Keep the layout's existing links and active-page logic intact.
 export const onRequest = defineMiddleware(async (_context, next) => {
   const page = await next();
@@ -14,7 +14,7 @@ export const onRequest = defineMiddleware(async (_context, next) => {
       return html.replace(link, '$&<a href="' + href + '">' + label + '</a>');
     };
     const studio = after(nav, '/about', '/studio', 'STUDIO');
-    return after(studio, '/studio', '/ricerca', 'RICERCA');
+    return after(studio, '/studio', '/contenuti', 'CONTENUTI');
   });
   const headers = new Headers(page.headers);
   headers.delete('content-length');
