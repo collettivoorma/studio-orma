@@ -22,6 +22,7 @@ const events = defineCollection({
     cover: z.string().optional(),
     // optional image used only on the homepage (slider and cards) instead of cover
     homeCover: z.string().optional(),
+    homePoster: z.string().optional(), // paired with the photo in the slideshow
     // which part of the picture stays in frame in the homepage slideshow
     homeFocus: z.enum(['center','top','bottom']).optional().default('center'),
     featured: z.boolean().default(false),
@@ -54,6 +55,7 @@ const events = defineCollection({
     // optional practical info + tickets
     time: z.string().optional(),
     opening: z.string().optional(),                              // highlighted opening, e.g. "4/12 · dalle 18:00"
+    vernissage: z.coerce.date().optional(), // optional calendar date for the opening
     finissage: z.coerce.date().optional(),                       // closing event; the homepage slideshow shows this date
     finissageTime: z.string().optional(),                        // e.g. "17:00–20:00"
     hours: z.string().optional(),                                // opening hours, e.g. "Gio, Ven, Sab · 17:00 — 20:00"                                 // e.g. "15:00 — 18:00"

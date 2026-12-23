@@ -1,4 +1,5 @@
 ---
+import '../styles/slide-pair.css';
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import InstagramFeed from '../components/InstagramFeed.astro';
@@ -30,10 +31,11 @@ const slides = [...events].sort((a,b)=>{
 const fontClass = (f?:string) => `title-font-${f || 'default'}`;
 ---
 <Base>
-  <section class="showcase" aria-label="Mostre recenti">
+  <section class="showcase" aria-label="Mostre ed eventi">
     <div class="slides">
-      {slides.map((e,i) => <article class:list={["slide", {active:i===0}]} data-slide={i} data-start-day={slideDay(e)}>
+      {slides.map((e,i) => <article class:list={["slide", {active:i===0, "slide-pair":e.data.homePoster}]} data-slide={i} data-start-day={slideDay(e)}>
         {(e.data.homeCover || e.data.cover) ? <img class={`focus-${e.data.homeFocus}`} src={e.data.homeCover || e.data.cover} alt={e.data.title} /> : <div class="slide-placeholder"></div>}
+        {e.data.homePoster && <img class="slide-poster" src={e.data.homePoster} alt={`Locandina di ${e.data.title}`} />}
         <div class="slide-shade"></div>
         <a class="slide-link" href={`/events/${e.id}`} aria-label={`Vai all'evento ${e.data.title}`} tabindex="-1"></a>
         <div class="slide-copy">

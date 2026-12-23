@@ -1,0 +1,45 @@
+/* Keep the typography of the original poster clear of the slideshow copy. */
+.showcase .slide-pair {
+  --poster-width: 46%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--poster-width);
+  grid-template-rows: 100%;
+}
+.showcase .slide-pair > img {
+  min-height: 0;
+  min-width: 0;
+}
+.showcase .slide-pair .slide-poster {
+  object-fit: contain;
+  background: #00b5e5;
+}
+.showcase .slide-pair :is(.slide-copy, .slide-shade) {
+  right: var(--poster-width);
+}
+.showcase .slide-pair h1 {
+  font-size: clamp(42px, 5.9vw, 100px);
+  text-wrap: balance;
+}
+.showcase:has(.slide-pair.active) .slider-ui {
+  left: var(--pad);
+  right: auto;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .showcase .slide-pair {
+    --poster-height: 47%;
+    grid-template-columns: 100%;
+    grid-template-rows: var(--poster-height) minmax(0, 1fr);
+  }
+  .showcase .slide-pair .slide-poster { grid-row: 1; }
+  .showcase .slide-pair :is(.slide-copy, .slide-shade) {
+    right: 0;
+    top: var(--poster-height);
+  }
+  .showcase .slide-pair h1 {
+    font-size: clamp(32px, 9.5vw, 64px);
+    margin-bottom: 14px;
+  }
+  .showcase:has(.slide-pair.active) .slider-ui {
+    inset: calc(47% + 10px) var(--pad) auto auto;
+  }
+}

@@ -1,0 +1,102 @@
+---
+import '../styles/calendar.css';
+const { events } = Astro.props;
+---
+<aside class="calendar" aria-label="Calendario degli eventi" data-events={JSON.stringify(events)} hidden>
+  <div class="cal-toolbar">
+    <h2>Calendario</h2>
+    <button type="button" class="cal-today">Oggi</button>
+    <button type="button" aria-label="Mese precedente" data-offset="-1">←</button>
+    <button type="button" aria-label="Mese successivo" data-offset="1">→</button>
+  </div>
+  <div class="cal-key">
+    <span>Periodo</span><span class="single">Evento</span><span class="opening">Vernissage</span><span class="closing">Finissage</span>
+  </div>
+  <div class="cal-months" id="cal-months" aria-live="polite"></div>
+  <button class="cal-expand" type="button" aria-controls="cal-months" aria-expanded="false">Mostra tutti e tre i mesi ↓</button>
+</aside>
+<script is:inline>
+  (() => {
+    const calendar = document.querySelector('.calendar');
+    const events = JSON.parse(calendar.dataset.events);
+    const months = calendar.querySelector('.cal-months');
+    const rome = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+    const label = new Intl.DateTimeFormat('it-IT', {month:'long', year:'numeric', timeZone:'UTC'});
+    let offset = 0;
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+    const kind = (e, day) => day === e.vernissage ? 'opening' : day === e.finissage ? 'closing' : '';
+    const names = {opening: 'Vernissage', closing: 'Finissage'};
+    const short = day => day.slice(8) + '/' + day.slice(5,7);
+    function monthView(year, month, today) {
+      // UTC arithmetic only after converting the source dates to civil days in Rome.
+      const first = new Date(Date.UTC(year, month, 1));
+      const count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      const prefix = first.toISOString().slice(0, 7);
+      const monthName = label.format(first);
+      const section = element('section');
+      const grid = element('div', '', 'cal-grid');
+      section.append(element('h3', monthName), grid);
+      for (const name of ['Lu','Ma','Me','Gi','Ve','Sa','Do']) grid.append(element('small', name));
+      const entries = events.filter(e =>
+        (e.start.slice(0,7) <= prefix && e.end.slice(0,7) >= prefix)
+        || e.vernissage?.startsWith(prefix) || e.finissage?.startsWith(prefix)
+      ).sort((a,b) => a.start.localeCompare(b.start));
+      for (let d = 1; d <= count; d++) {
+        const day = prefix + '-' + String(d).padStart(2, '0');
+        const matches = entries.filter(e => (e.start <= day && day <= e.end) || kind(e,day));
+        const active = matches.find(e => kind(e, day)) || matches[0];
+        const cell = element(active ? 'a' : 'span', String(d), 'cal-day');
+        if (d === 1) cell.style.gridColumnStart = String((first.getUTCDay()+6)%7 + 1);
+        if (day === today) cell.setAttribute('aria-current','date');
+        if (active) {
+          const type = kind(active, day);
+          cell.href = active.href;
+          if (type) cell.classList.add(type);
+          else if (active.start === active.end) cell.classList.add('single');
+          const titles = matches.map(e => [names[kind(e,day)], e.title].filter(Boolean).join(' · '));
+          cell.title = titles.join(' / ');
+          cell.setAttribute('aria-label', d + ' ' + monthName + ', ' + cell.title);
+        }
+        grid.append(cell);
+      }
+      // Keep every overlapping event accessible, including on touch screens.
+      for (const e of entries) {
+        const link = element('a', '', 'cal-entry');
+        link.href = e.href;
+        const range = short(e.start) + (e.end === e.start ? '' : ' – ' + short(e.end));
+        link.append(element('span', range), element('strong', e.title));
+        for (const [type, date] of [['opening', e.vernissage], ['closing', e.finissage]]) {
+          if (date?.startsWith(prefix) && !e.title.toLowerCase().startsWith(names[type].toLowerCase())) {
+            link.append(element('small', names[type] + ' ' + short(date), type));
+          }
+        }
+        section.append(link);
+      }
+      return section;
+    }
+    function render() {
+      const today = rome.format(new Date());
+      const [year, month] = today.split('-').map(Number);
+      months.replaceChildren(...[0,1,2].map(i => monthView(year, month-1+offset+i, today)));
+    }
+    calendar.querySelectorAll('button[data-offset]').forEach(button => {
+      button.addEventListener('click', () => { offset += Number(button.dataset.offset); render(); });
+    });
+    calendar.querySelector('.cal-today').addEventListener('click', () => { offset = 0; render(); });
+    const expand = calendar.querySelector('.cal-expand');
+    expand.addEventListener('click', () => {
+      const open = months.classList.toggle('expanded');
+      expand.setAttribute('aria-expanded', String(open));
+      expand.textContent = open ? 'Mostra un solo mese ↑' : 'Mostra tutti e tre i mesi ↓';
+    });
+    render();
+    calendar.hidden = false;
+  })();
+</script>

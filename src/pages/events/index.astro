@@ -1,4 +1,86 @@
 ---
-import Base from '../../layouts/Base.astro'; import {getCollection} from 'astro:content'; const events=(await getCollection('events')).sort((a,b)=>b.data.start.valueOf()-a.data.start.valueOf());
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import EventCalendar from '../../components/EventCalendar.astro';
+
+const events = (await getCollection('events')).sort((a,b) => +b.data.start - +a.data.start);
+const rome = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit'
+});
+const calendar = events.map(({id, data}) => {
+  const start = rome.format(data.start);
+  const end = data.end ? rome.format(data.end) : start;
+  // Some past receptions were published as events of their own.
+  const vernissage = data.vernissage ? rome.format(data.vernissage)
+    : data.opening?.trim() || /^vernissage\b/i.test(data.title) ? start : null;
+  const finissage = data.finissage ? rome.format(data.finissage)
+    : /^finissage\b/i.test(data.title) ? start : null;
+  return { href: `/events/${id}`, title: data.title, start, end, vernissage, finissage };
+});
+const short = (day: string) => day.slice(8) + '/' + day.slice(5,7);
 ---
-<Base title="Mostre — Studio Orma"><header class="archive-head"><div class="eyebrow">Programma / Archivio</div><h1 class="archive-title-long">Le nostre mostre ed altri eventi</h1></header><section class="section">{events.map(e=><a class="event-row" href={`/events/${e.id}`}><span class="meta">{e.data.start.toLocaleDateString('it-IT',{timeZone:'Europe/Rome',day:'2-digit',month:'2-digit'})}</span><span class="title"><span class="event-row-thumb">{e.data.cover ? <img src={e.data.cover} alt="" loading="lazy" /> : null}</span>{e.data.title}</span><span class="where">{e.data.artist||e.data.location}</span><span class="year">{e.data.start.getFullYear()} →</span></a>)}</section></Base>
+<Base title="Mostre ed eventi — Studio Orma">
+  <div class="programme section">
+    <header class="archive-head">
+      <div class="eyebrow">Programma / Archivio</div>
+      <h1 class="archive-title-long">Le nostre mostre ed altri eventi</h1>
+    </header>
+    <EventCalendar events={calendar} />
+    <section class="list" aria-label="Elenco delle mostre e degli eventi">
+      {calendar.map(({href, title, start, end}, i) => (
+        <a class="event-row" href={href}>
+          <span class="dates">
+            <time datetime={start}>{short(start)}</time>
+            {end !== start && <time datetime={end}>– {short(end)}</time>}
+            <span>{start.slice(0,4)}{start.slice(0,4) !== end.slice(0,4) && '–' + end.slice(2,4)}</span>
+          </span>
+          <span class="event-row-thumb">
+            {events[i].data.cover && <img src={events[i].data.cover} alt="" loading="lazy" />}
+          </span>
+          <span class="event-name">
+            <strong>{title}</strong>
+            <span>{events[i].data.artist || events[i].data.location}</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .programme {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(304px, 26vw, 380px);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(36px, 6vw, 108px);
+    padding-block: clamp(36px, 5vw, 80px) 72px;
+  }
+  .programme .archive-head { padding: 0 0 clamp(30px, 4vw, 64px); }
+  .programme .archive-title-long { font-size: clamp(40px, 4.7vw, 80px); }
+  .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 20px; }
+  .list { min-width: 0; }
+  .programme .event-row {
+    grid-template-columns: 90px auto minmax(0,1fr) auto;
+    gap: clamp(12px, 1.8vw, 32px);
+    padding: 18px 0;
+  }
+  .dates { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .dates span { display: block; color: #606060; margin-top: 5px; }
+  .event-name { display: grid; gap: 5px; overflow-wrap: anywhere; }
+  .event-name strong { font-size: clamp(19px, 1.7vw, 28px); font-weight: 500; letter-spacing: -.035em; }
+  .event-name span { font-size: 14px; color: #555; }
+  .event-row:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 950px) {
+    .programme { display: block; }
+    .programme .archive-title-long { font-size: clamp(32px, 7vw, 54px); }
+    .list { margin-top: 38px; }
+  }
+  @media (max-width: 600px) {
+    .programme .event-row { grid-template-columns: 53px auto minmax(0,1fr) auto; gap: 10px; }
+    .dates { font-size: 12px; }
+    .dates time { display: block; }
+    .event-name span { font-size: 13px; }
+    .event-name strong { font-size: 18px; }
+  }
+</style>
