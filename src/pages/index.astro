@@ -35,7 +35,13 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
   <section class="showcase" aria-label="Mostre ed eventi">
     <div class="slides">
       {slides.map((e,i) => <article class:list={["slide", {active:i===0, "slide-pair":e.data.homePoster}]} data-slide={i} data-start-day={slideDay(e)}>
-        {(e.data.homeCover || e.data.cover) ? <img class={`focus-${e.data.homeFocus}`} src={e.data.homeCover || e.data.cover} alt={e.data.title} /> : <div class="slide-placeholder"></div>}
+        {e.id === 'hiss' ? (
+          <div class="hiss-frame">
+            <img src="/images/mariangela1.jpeg" width="1080" height="1482" alt="HISS — una mano sul muschio" />
+          </div>
+        ) : (e.data.homeCover || e.data.cover) ? (
+          <img class={`focus-${e.data.homeFocus}`} src={e.data.homeCover || e.data.cover} alt={e.data.title} />
+        ) : <div class="slide-placeholder"></div>}
         {e.data.homePoster && <img class="slide-poster" src={e.data.homePoster} alt={`Locandina di ${e.data.title}`} />}
         <div class="slide-shade"></div>
         <a class="slide-link" href={`/events/${e.id}`} aria-label={`Vai all'evento ${e.data.title}`} tabindex="-1"></a>
@@ -47,23 +53,22 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
                 Concerti, spettacoli, proiezioni, incontri, mostre,{' '}<br />
                 visite guidate, attività per bambine e bambini
               </p>
-              <div class="capodarte-when">
-                <time datetime={dayKey(e.data.start)}><span>1° gennaio 2027</span></time>
-                <span>{e.data.time}</span>
-              </div>
-              <p class="capodarte-place">{place(e)}</p>
-              <div class="slide-bottom">
-                <strong>Ingresso gratuito</strong>
-                <a href={`/events/${e.id}`}>Vai all'evento <span aria-hidden="true">↗</span></a>
-              </div>
             </div>
           ) : (
-          <Fragment>
-          <div class="slide-kicker">{e.data.artist || 'Studio Orma'}</div>
-          <h1>{e.data.title}</h1>
-          <div class="slide-bottom"><span class="slide-when"><span>{when(e)}</span>{e.data.opening && !e.data.finissage && <span class="slide-opening">· Opening {e.data.opening}</span>}</span><span class="slide-place">{place(e)}</span><a href={`/events/${e.id}`}>VAI ALL'EVENTO <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></div>
-          </Fragment>
+            <Fragment>
+              <div class="slide-kicker">{e.data.artist || 'Studio Orma'}</div>
+              <h1>{e.data.title}</h1>
+            </Fragment>
           )}
+          <div class="slide-bottom">
+            <span class="slide-when">
+              <span>{when(e)}</span>
+              {e.data.opening && !e.data.finissage && <span class="slide-opening">· Opening {e.data.opening}</span>}
+            </span>
+            <span class="slide-place">{place(e)}</span>
+            {e.id === 'roma-capodarte-2027' && <span>Ingresso gratuito</span>}
+            <a href={`/events/${e.id}`}>VAI ALL'EVENTO <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a>
+          </div>
         </div>
       </article>)}
     </div>
