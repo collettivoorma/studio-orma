@@ -1,4 +1,4 @@
-/* Keep the typography of the original poster clear of the slideshow copy. */
+/* Keep the artwork separate from the slideshow copy. */
 .showcase .slide-pair {
   --poster-width: 46%;
   display: grid;
@@ -11,7 +11,13 @@
 }
 .showcase .slide-pair .slide-poster {
   object-fit: contain;
-  background: #00b5e5;
+}
+.showcase .slide-pair:has(.slide-poster[src="/images/capodarte-2027-orma.jpg"]) {
+  background: #2b2616;
+}
+/* Fade only the outer paper edge on unusually tall or wide screens. */
+.showcase .slide-poster[src="/images/capodarte-2027-orma.jpg"] {
+  mask-image: radial-gradient(circle closest-side, black 88%, transparent 100%);
 }
 .showcase .slide-pair :is(.slide-copy, .slide-shade) {
   right: var(--poster-width);

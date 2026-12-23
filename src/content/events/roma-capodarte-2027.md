@@ -7,7 +7,7 @@ city: Roma
 featured: true
 cover: /images/roma-capodarte-2027.webp
 homeCover: /images/studio-orma-ingresso-rapture.jpg
-homePoster: /images/roma-capodarte-2027.webp
+homePoster: /images/capodarte-2027-orma.jpg
 excerpt: "La piazza di tutti. Una giornata di pittura collettiva e teatro a Monteverde per i cinquant’anni dell’Estate Romana."
 ---
 **La piazza di tutti**
