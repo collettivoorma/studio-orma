@@ -648,6 +648,9 @@ img{
 
 .event-hours-label{opacity:.65;margin-right:6px}
 
+/* saves the event in the visitor's own calendar (.ics) */
+.event-calendar{margin:clamp(20px,2.4vw,30px) 0 0}
+
 /* EVENT TICKETS */
 
 .event-ticket{

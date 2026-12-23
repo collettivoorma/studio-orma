@@ -2,21 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import EventCalendar from '../../components/EventCalendar.astro';
+import { eventDays } from '../../lib/calendar';
 
 const events = (await getCollection('events')).sort((a,b) => +b.data.start - +a.data.start);
-const rome = new Intl.DateTimeFormat('sv-SE', {
-  timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit'
-});
-const calendar = events.map(({id, data}) => {
-  const start = rome.format(data.start);
-  const end = data.end ? rome.format(data.end) : start;
-  // Some past receptions were published as events of their own.
-  const vernissage = data.vernissage ? rome.format(data.vernissage)
-    : data.opening?.trim() || /^vernissage\b/i.test(data.title) ? start : null;
-  const finissage = data.finissage ? rome.format(data.finissage)
-    : /^finissage\b/i.test(data.title) ? start : null;
-  return { href: `/events/${id}`, title: data.title, start, end, vernissage, finissage };
-});
+const calendar = events.map(event => ({
+  href: `/events/${event.id}`,
+  title: event.data.title,
+  by: event.data.artist || event.data.location,
+  image: event.data.cover || event.data.homeCover || null,
+  ...eventDays(event),
+}));
 const short = (day: string) => day.slice(8) + '/' + day.slice(5,7);
 ---
 <Base title="Mostre ed eventi — Studio Orma">

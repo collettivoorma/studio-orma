@@ -1,4 +1,5 @@
 ---
+/* Months at a glance: only the months with something on, each event as its picture with its days. */
 import '../styles/calendar.css';
 const { events } = Astro.props;
 ---
@@ -6,96 +7,125 @@ const { events } = Astro.props;
   <div class="cal-toolbar">
     <h2>Calendario</h2>
     <button type="button" class="cal-today">Oggi</button>
-    <button type="button" aria-label="Mese precedente" data-offset="-1">←</button>
-    <button type="button" aria-label="Mese successivo" data-offset="1">→</button>
+    <button type="button" aria-label="Mese precedente" data-step="-1">←</button>
+    <button type="button" aria-label="Mese successivo" data-step="1">→</button>
   </div>
-  <div class="cal-key">
-    <span>Periodo</span><span class="single">Evento</span><span class="opening">Vernissage</span><span class="closing">Finissage</span>
-  </div>
-  <div class="cal-months" id="cal-months" aria-live="polite"></div>
-  <button class="cal-expand" type="button" aria-controls="cal-months" aria-expanded="false">Mostra tutti e tre i mesi ↓</button>
+  <div class="cal-months" aria-live="polite"></div>
 </aside>
 <script is:inline>
   (() => {
     const calendar = document.querySelector('.calendar');
-    const events = JSON.parse(calendar.dataset.events);
-    const months = calendar.querySelector('.cal-months');
-    const rome = new Intl.DateTimeFormat('sv-SE', {
+    const events = JSON.parse(calendar.dataset.events).sort((a,b) => a.start.localeCompare(b.start));
+    const list = calendar.querySelector('.cal-months');
+    const steps = [...calendar.querySelectorAll('button[data-step]')];
+    const phone = matchMedia('(max-width: 600px)');
+    const shown = () => phone.matches ? 2 : 3;
+    // The visitor's clock, read as a civil day in Rome.
+    const today = new Intl.DateTimeFormat('sv-SE', {
       timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit'
-    });
-    const label = new Intl.DateTimeFormat('it-IT', {month:'long', year:'numeric', timeZone:'UTC'});
-    let offset = 0;
-    function element(tag, text, className) {
+    }).format(new Date());
+    const format = options => new Intl.DateTimeFormat('it-IT', {timeZone:'UTC', ...options});
+    const monthLabel = format({month:'long', year:'numeric'});
+    const monthShort = format({month:'short'});
+    const fullDay = format({day:'numeric', month:'long', year:'numeric'});
+    const date = day => new Date(day + 'T00:00:00Z');
+    const num = day => String(Number(day.slice(8)));
+
+    function element(tag, className, ...children) {
       const node = document.createElement(tag);
-      if (text) node.textContent = text;
       if (className) node.className = className;
+      node.append(...children);
       return node;
     }
-    const kind = (e, day) => day === e.vernissage ? 'opening' : day === e.finissage ? 'closing' : '';
-    const names = {opening: 'Vernissage', closing: 'Finissage'};
-    const short = day => day.slice(8) + '/' + day.slice(5,7);
-    function monthView(year, month, today) {
-      // UTC arithmetic only after converting the source dates to civil days in Rome.
-      const first = new Date(Date.UTC(year, month, 1));
-      const count = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-      const prefix = first.toISOString().slice(0, 7);
-      const monthName = label.format(first);
-      const section = element('section');
-      const grid = element('div', '', 'cal-grid');
-      section.append(element('h3', monthName), grid);
-      for (const name of ['Lu','Ma','Me','Gi','Ve','Sa','Do']) grid.append(element('small', name));
-      const entries = events.filter(e =>
-        (e.start.slice(0,7) <= prefix && e.end.slice(0,7) >= prefix)
-        || e.vernissage?.startsWith(prefix) || e.finissage?.startsWith(prefix)
-      ).sort((a,b) => a.start.localeCompare(b.start));
+    const inMonth = (e, month) =>
+      (e.start.slice(0,7) <= month && month <= e.end.slice(0,7))
+      || e.vernissage?.startsWith(month) || e.finissage?.startsWith(month);
+
+    // Every month with at least one event, in order; the empty ones are skipped.
+    const months = [];
+    for (const e of events) {
+      const days = [e.start, e.end, e.vernissage, e.finissage].filter(Boolean).sort();
+      const cursor = date(days[0].slice(0,7) + '-01');
+      for (; cursor <= date(days.at(-1)); cursor.setUTCMonth(cursor.getUTCMonth() + 1)) {
+        const month = cursor.toISOString().slice(0,7);
+        if (!months.includes(month) && inMonth(e, month)) months.push(month);
+      }
+    }
+    months.sort();
+    // This month, or the next one with an event, or else the latest.
+    const upcoming = months.findIndex(month => month >= today.slice(0,7));
+    const home = upcoming < 0 ? months.length - 1 : upcoming;
+    let index = home;
+
+    function days(e, month) {
+      const node = element('span', 'cal-days');
+      const part = day => {
+        const span = element('span', '', num(day));
+        // Name the month only when the run leaves this one.
+        if (day.slice(0,7) !== month || e.start.slice(0,7) !== e.end.slice(0,7))
+          span.append(element('small', '', monthShort.format(date(day)).replace('.','')));
+        return span;
+      };
+      node.append(part(e.start));
+      if (e.end !== e.start) node.append(element('i', '', '–'), part(e.end));
+      return node;
+    }
+    // The month as a row of ticks, with the event's days filled in.
+    function strip(e, month) {
+      const node = element('span', 'cal-strip');
+      node.setAttribute('aria-hidden', 'true');
+      const count = new Date(Date.UTC(+month.slice(0,4), +month.slice(5), 0)).getUTCDate();
       for (let d = 1; d <= count; d++) {
-        const day = prefix + '-' + String(d).padStart(2, '0');
-        const matches = entries.filter(e => (e.start <= day && day <= e.end) || kind(e,day));
-        const active = matches.find(e => kind(e, day)) || matches[0];
-        const cell = element(active ? 'a' : 'span', String(d), 'cal-day');
-        if (d === 1) cell.style.gridColumnStart = String((first.getUTCDay()+6)%7 + 1);
-        if (day === today) cell.setAttribute('aria-current','date');
-        if (active) {
-          const type = kind(active, day);
-          cell.href = active.href;
-          if (type) cell.classList.add(type);
-          else if (active.start === active.end) cell.classList.add('single');
-          const titles = matches.map(e => [names[kind(e,day)], e.title].filter(Boolean).join(' · '));
-          cell.title = titles.join(' / ');
-          cell.setAttribute('aria-label', d + ' ' + monthName + ', ' + cell.title);
-        }
-        grid.append(cell);
+        const day = month + '-' + String(d).padStart(2,'0');
+        node.append(element('i', [
+          e.start <= day && day <= e.end && 'on',
+          (day === e.vernissage || day === e.finissage) && 'key',
+          day === today && 'now',
+        ].filter(Boolean).join(' ')));
       }
-      // Keep every overlapping event accessible, including on touch screens.
-      for (const e of entries) {
-        const link = element('a', '', 'cal-entry');
-        link.href = e.href;
-        const range = short(e.start) + (e.end === e.start ? '' : ' – ' + short(e.end));
-        link.append(element('span', range), element('strong', e.title));
-        for (const [type, date] of [['opening', e.vernissage], ['closing', e.finissage]]) {
-          if (date?.startsWith(prefix) && !e.title.toLowerCase().startsWith(names[type].toLowerCase())) {
-            link.append(element('small', names[type] + ' ' + short(date), type));
-          }
-        }
-        section.append(link);
+      return node;
+    }
+    function card(e, month) {
+      const link = element('a', 'cal-card');
+      link.href = e.href;
+      const picture = element('span', 'cal-picture');
+      if (e.image) {
+        const img = element('img');
+        img.alt = '';
+        img.loading = 'lazy';
+        img.src = e.image;
+        picture.append(img);
       }
-      return section;
+      const state = e.end < today ? 'Conclusa' : e.start <= today ? 'In corso' : '';
+      if (e.start === e.end && state) picture.append(element('span', 'cal-state', e.end < today ? 'Concluso' : 'Oggi'));
+      else if (state) picture.append(element('span', 'cal-state' + (e.end < today ? '' : ' live'), state));
+      picture.append(days(e, month));
+      const text = element('span', 'cal-text', element('strong', '', e.title));
+      if (e.by) text.append(element('span', '', e.by));
+      const notes = [['Vernissage', e.vernissage], ['Finissage', e.finissage]]
+        .filter(([name, day]) => day?.startsWith(month) && !e.title.toLowerCase().startsWith(name.toLowerCase()))
+        .map(([name, day]) => element('small', '', name + ' ' + num(day)));
+      if (notes.length) text.append(element('span', 'cal-notes', ...notes));
+      link.append(picture, strip(e, month), text);
+      link.setAttribute('aria-label', [
+        e.title, e.by,
+        fullDay.format(date(e.start)) + (e.end === e.start ? '' : ' – ' + fullDay.format(date(e.end))),
+        ...notes.map(note => note.textContent), state,
+      ].filter(Boolean).join(', '));
+      return link;
     }
     function render() {
-      const today = rome.format(new Date());
-      const [year, month] = today.split('-').map(Number);
-      months.replaceChildren(...[0,1,2].map(i => monthView(year, month-1+offset+i, today)));
+      list.replaceChildren(...months.slice(index, index + shown()).map(month => element('section', '',
+        element('h3', '', monthLabel.format(date(month + '-01'))),
+        ...events.filter(e => inMonth(e, month)).map(e => card(e, month)))));
+      // Nothing earlier, or everything later already on show.
+      steps[0].disabled = index === 0;
+      steps[1].disabled = index + shown() >= months.length;
     }
-    calendar.querySelectorAll('button[data-offset]').forEach(button => {
-      button.addEventListener('click', () => { offset += Number(button.dataset.offset); render(); });
-    });
-    calendar.querySelector('.cal-today').addEventListener('click', () => { offset = 0; render(); });
-    const expand = calendar.querySelector('.cal-expand');
-    expand.addEventListener('click', () => {
-      const open = months.classList.toggle('expanded');
-      expand.setAttribute('aria-expanded', String(open));
-      expand.textContent = open ? 'Mostra un solo mese ↑' : 'Mostra tutti e tre i mesi ↓';
-    });
+    for (const button of steps) button.addEventListener('click', () => { index += Number(button.dataset.step); render(); });
+    calendar.querySelector('.cal-today').addEventListener('click', () => { index = home; render(); });
+    phone.addEventListener('change', render);
+    if (!months.length) return;
     render();
     calendar.hidden = false;
   })();
