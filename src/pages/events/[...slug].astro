@@ -48,19 +48,22 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
 <Base title={`${e.data.title} — Studio Orma`} description={e.data.excerpt}>
   <article data-event={e.id} class:list={["detail", "event-detail", {"with-performance": !!performance}]}>
     <header class="event-header">
+      <div class="event-heading">
       <h1 class={`title-font-${e.data.titleFont || 'default'}`}>{e.data.title}</h1>
       {e.data.artist && <p class="event-artist">{e.data.artist}</p>}
+      </div>
+      <div class="event-facts">
       <p class="event-dates">{dates}{e.data.time && <span class="event-time"> · {e.data.time}</span>}</p>
       {e.data.opening && <p class="event-opening"><span class="event-opening-badge">Opening {e.data.opening}</span></p>}
       {finissage && <p class="event-opening"><span class="event-opening-badge">Finissage {finissage}</span></p>}
       {e.data.hours && <p class="event-hours"><span class="event-hours-label">Orari di apertura</span> {e.data.hours}</p>}
       <p class="event-place">{e.data.location.toLowerCase().includes(e.data.city.toLowerCase()) ? e.data.location : `${e.data.location}, ${e.data.city}`}</p>
       {e.data.curators && <p class="event-curators">A cura di {e.data.curators}</p>}
-      {/* no "download" attribute: iPhone then opens the "add to calendar" sheet directly */}
-      <p class="event-calendar"><a class="ticket-button ticket-button-outline" href={`/events/${e.id}.ics`} type="text/calendar">
+      {/* gone once the event is over; no "download" attribute: iPhone then opens the "add to calendar" sheet directly */}
+      {!isPast && <p class="event-calendar" data-close-after={closeAt.toISOString()}><a class="ticket-button ticket-button-outline" href={`/events/${e.id}.ics`} type="text/calendar">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.5h12v10.5H2zM2 6.8h12M5 1.8v3M11 1.8v3M8 8.6v3.6M6.2 10.4h3.6"/></svg>
         Aggiungi al calendario
-      </a></p>
+      </a></p>}
       {performance && <a class="performance-link" href="#performance">Performance di {performance.artist} <span aria-hidden="true">↓</span></a>}
       {hasTickets && <div class:list={["event-ticket", {"is-closed": isPast}]} data-close-after={closeAt.toISOString()}>
         {price && <div class="event-price">
@@ -77,6 +80,7 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
           <p class="ticket-closed">Evento concluso</p>
         </div>
       </div>}
+      </div>
     </header>
 
     {photos.length > 0 && <EventGallery photos={photos} label={performance ? "Allestimento" : "Galleria immagini"} />}
@@ -119,9 +123,9 @@ const mailto = `mailto:collettivoorma@gmail.com?subject=${encodeURIComponent(`Pr
     <EventResources event={e} press={[]}>{longText && <Content/>}</EventResources>
     <EventPress items={press} />
   </article>
-  {hasTickets && <script is:inline>
-    /* the site is static: if it hasn't been rebuilt since the event, close sales in the browser */
-    document.querySelectorAll('.event-ticket[data-close-after]').forEach(el=>{
+  {!isPast && <script is:inline>
+    /* the site is static: if it hasn't been rebuilt since the event, close sales and the calendar button in the browser */
+    document.querySelectorAll('.event-header [data-close-after]').forEach(el=>{
       if(Date.now()>Date.parse(el.dataset.closeAfter)) el.classList.add('is-closed');
     });
   </script>}

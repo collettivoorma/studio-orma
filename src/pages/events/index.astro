@@ -54,7 +54,8 @@ const short = (day: string) => day.slice(8) + '/' + day.slice(5,7);
   .programme .archive-head { padding: 0 0 clamp(30px, 4vw, 64px); }
   .programme .archive-title-long { font-size: clamp(40px, 4.7vw, 80px); }
   .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 20px; }
-  .list { min-width: 0; }
+  .programme .archive-head { grid-column: 1 / -1; }
+  .list { min-width: 0; grid-column: 1; grid-row: 2; }
   .programme .event-row {
     grid-template-columns: 90px auto minmax(0,1fr) auto;
     gap: clamp(12px, 1.8vw, 32px);

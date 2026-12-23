@@ -3,9 +3,9 @@
 import '../styles/calendar.css';
 const { events } = Astro.props;
 ---
-<aside class="calendar" aria-label="Calendario degli eventi" data-events={JSON.stringify(events)} hidden>
+<aside class="calendar" aria-label="Eventi in programma" data-events={JSON.stringify(events)} hidden>
   <div class="cal-toolbar">
-    <h2>Calendario</h2>
+    <h2>Eventi in programma</h2>
     <button type="button" class="cal-today">Oggi</button>
     <button type="button" aria-label="Mese precedente" data-step="-1">←</button>
     <button type="button" aria-label="Mese successivo" data-step="1">→</button>
@@ -26,7 +26,7 @@ const { events } = Astro.props;
     }).format(new Date());
     const format = options => new Intl.DateTimeFormat('it-IT', {timeZone:'UTC', ...options});
     const monthLabel = format({month:'long', year:'numeric'});
-    const monthShort = format({month:'short'});
+    const monthName = format({month:'long'});
     const fullDay = format({day:'numeric', month:'long', year:'numeric'});
     const date = day => new Date(day + 'T00:00:00Z');
     const num = day => String(Number(day.slice(8)));
@@ -57,18 +57,13 @@ const { events } = Astro.props;
     const home = upcoming < 0 ? months.length - 1 : upcoming;
     let index = home;
 
-    function days(e, month) {
-      const node = element('span', 'cal-days');
-      const part = day => {
-        const span = element('span', '', num(day));
-        // Name the month only when the run leaves this one.
-        if (day.slice(0,7) !== month || e.start.slice(0,7) !== e.end.slice(0,7))
-          span.append(element('small', '', monthShort.format(date(day)).replace('.','')));
-        return span;
-      };
-      node.append(part(e.start));
-      if (e.end !== e.start) node.append(element('i', '', '–'), part(e.end));
-      return node;
+    // "1 gennaio", "4–17 dicembre", "23 ottobre – 6 novembre"
+    function days(e) {
+      const named = day => num(day) + ' ' + monthName.format(date(day));
+      return element('span', 'cal-days',
+        e.start === e.end ? named(e.start)
+        : e.start.slice(0,7) === e.end.slice(0,7) ? num(e.start) + '–' + named(e.end)
+        : named(e.start) + ' – ' + named(e.end));
     }
     // The month as a row of ticks, with the event's days filled in.
     function strip(e, month) {
@@ -79,7 +74,8 @@ const { events } = Astro.props;
         const day = month + '-' + String(d).padStart(2,'0');
         node.append(element('i', [
           e.start <= day && day <= e.end && 'on',
-          (day === e.vernissage || day === e.finissage) && 'key',
+          day === e.vernissage && 'opening',
+          day === e.finissage && 'closing',
           day === today && 'now',
         ].filter(Boolean).join(' ')));
       }
@@ -99,12 +95,12 @@ const { events } = Astro.props;
       const state = e.end < today ? 'Conclusa' : e.start <= today ? 'In corso' : '';
       if (e.start === e.end && state) picture.append(element('span', 'cal-state', e.end < today ? 'Concluso' : 'Oggi'));
       else if (state) picture.append(element('span', 'cal-state' + (e.end < today ? '' : ' live'), state));
-      picture.append(days(e, month));
+      picture.append(days(e));
       const text = element('span', 'cal-text', element('strong', '', e.title));
       if (e.by) text.append(element('span', '', e.by));
-      const notes = [['Vernissage', e.vernissage], ['Finissage', e.finissage]]
+      const notes = [['Vernissage', e.vernissage, 'opening'], ['Finissage', e.finissage, 'closing']]
         .filter(([name, day]) => day?.startsWith(month) && !e.title.toLowerCase().startsWith(name.toLowerCase()))
-        .map(([name, day]) => element('small', '', name + ' ' + num(day)));
+        .map(([name, day, type]) => element('small', type, name + ' ' + num(day)));
       if (notes.length) text.append(element('span', 'cal-notes', ...notes));
       link.append(picture, strip(e, month), text);
       link.setAttribute('aria-label', [
