@@ -74,4 +74,5 @@
 }
 @media (max-width: 370px) {
   .capodarte-programme br { display: none; }
+  .capodarte p { text-wrap: balance; }
 }
