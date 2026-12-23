@@ -12,9 +12,6 @@
 .showcase .slide-pair .slide-poster {
   object-fit: contain;
 }
-.showcase .slide-poster[src="/images/capodarte-2027-locandina-orma.jpg"] {
-  background: #362f1d;
-}
 .showcase .slide-pair :is(.slide-copy, .slide-shade) {
   right: var(--poster-width);
 }

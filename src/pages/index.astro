@@ -1,5 +1,6 @@
 ---
 import '../styles/slide-pair.css';
+import '../styles/capodarte.css';
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import InstagramFeed from '../components/InstagramFeed.astro';
@@ -39,9 +40,30 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
         <div class="slide-shade"></div>
         <a class="slide-link" href={`/events/${e.id}`} aria-label={`Vai all'evento ${e.data.title}`} tabindex="-1"></a>
         <div class="slide-copy">
+          {e.id === 'roma-capodarte-2027' ? (
+            <div class="capodarte">
+              <h1 class="capodarte-name"><span>{e.data.title}</span></h1>
+              <p class="capodarte-programme">
+                Concerti, spettacoli, proiezioni, incontri, mostre,<br />
+                visite guidate, attività per bambine e bambini
+              </p>
+              <div class="capodarte-when">
+                <time datetime={dayKey(e.data.start)}><span>1° gennaio 2027</span></time>
+                <span>{e.data.time}</span>
+              </div>
+              <p class="capodarte-place">{place(e)}</p>
+              <div class="slide-bottom">
+                <strong>Ingresso gratuito</strong>
+                <a href={`/events/${e.id}`}>Vai all'evento <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          ) : (
+          <Fragment>
           <div class="slide-kicker">{e.data.artist || 'Studio Orma'}</div>
           <h1>{e.data.title}</h1>
           <div class="slide-bottom"><span class="slide-when"><span>{when(e)}</span>{e.data.opening && !e.data.finissage && <span class="slide-opening">· Opening {e.data.opening}</span>}</span><span class="slide-place">{place(e)}</span><a href={`/events/${e.id}`}>VAI ALL'EVENTO <svg class="arrow-ne" viewBox="0 0 12 12" width="0.75em" height="0.75em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></div>
+          </Fragment>
+          )}
         </div>
       </article>)}
     </div>

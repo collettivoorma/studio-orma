@@ -1,0 +1,77 @@
+/* White lettering traced from the supplied 2027 artwork. The studio
+   photograph remains the only background across the full slide. */
+.showcase .slide:has(.capodarte) .slide-shade {
+  background: linear-gradient(90deg, rgb(0 0 0 / 44%), transparent 62%),
+              linear-gradient(0deg, rgb(0 0 0 / 53%), transparent 62%);
+}
+.capodarte {
+  color: #fff;
+  font: 700 clamp(12px, 1.05vw, 17px)/1.17 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  text-shadow: 0 1px 5px #0008;
+}
+.showcase .capodarte .capodarte-name {
+  background: url('/images/capodarte-title.svg') left center / contain no-repeat;
+  width: min(30vw, 52svh, 480px);
+  aspect-ratio: 1846 / 1217;
+  margin: 0 0 1.35rem;
+  filter: drop-shadow(0 2px 6px #0004);
+}
+.capodarte-when time {
+  display: block;
+  background: url('/images/capodarte-date.svg') left center / contain no-repeat;
+  width: clamp(120px, 11vw, 180px);
+  aspect-ratio: 690 / 157;
+}
+.capodarte-name span, .capodarte-when time span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.capodarte p { margin: 0; }
+.capodarte-when {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 1.6em 0 .7em;
+}
+.capodarte-when > span { font-size: 1.15em; }
+.showcase .capodarte .slide-bottom {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 1.3em;
+  font: inherit;
+}
+.capodarte .slide-bottom strong {
+  color: #151510;
+  background: #fff;
+  text-shadow: none;
+  padding: .36em .55em;
+  font-weight: 700;
+}
+.showcase .capodarte .slide-bottom a {
+  margin: 0;
+  align-self: center;
+  letter-spacing: 0;
+  font-weight: 700;
+  gap: .4em;
+}
+@media (max-width: 760px) {
+  .showcase .capodarte .capodarte-name {
+    width: min(72vw, 41svh, 340px);
+    margin-bottom: 18px;
+  }
+  .capodarte { font-size: clamp(11px, 3vw, 14px); }
+  .capodarte-when { margin-top: 18px; }
+  .showcase .capodarte .slide-bottom { gap: 10px 16px; }
+  .showcase .slide:has(.capodarte) .slide-shade {
+    background: linear-gradient(0deg, rgb(0 0 0 / 76%), rgb(0 0 0 / 36%) 52%, transparent 90%);
+  }
+}
+@media (max-width: 370px) {
+  .capodarte-programme br { display: none; }
+}
