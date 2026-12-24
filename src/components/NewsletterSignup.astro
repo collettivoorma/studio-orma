@@ -8,7 +8,7 @@ const id = `newsletter-${placement}`;
 <section id="newsletter" class:list={['newsletter-panel', `newsletter-${placement}`]} aria-labelledby={`${id}-heading`}>
   <div class="newsletter-inner">
     <div class="newsletter-editorial">
-      <p class="newsletter-kicker">Studio Orma / Dispatch</p>
+      <p class="newsletter-kicker"><span class="newsletter-wordmark">Studio Orma</span> <span class="newsletter-separator" aria-hidden="true">/</span> <span class="newsletter-edition">Dispatch.</span></p>
       <h2 id={`${id}-heading`}>Iscriviti alla newsletter</h2>
       <p class="newsletter-description">Una lettera al mese dallo Studio: le prossime mostre, una conversazione e uno scritto sull’arte.</p>
     </div>
@@ -53,7 +53,21 @@ const id = `newsletter-${placement}`;
     margin-inline: auto;
   }
   .newsletter-kicker {
-    font-size: 11px; letter-spacing: .12em; font-weight: 500; text-transform: uppercase; margin: 0 0 13px;
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .12em 12px;
+    margin: 0 0 23px; line-height: 1;
+  }
+  .newsletter-wordmark {
+    font-family: Oswald, Arial, sans-serif;
+    font-weight: 500; font-size: clamp(24px, 2.4vw, 36px);
+    letter-spacing: -.065em; text-transform: uppercase; white-space: nowrap;
+  }
+  .newsletter-separator {
+    color: #77736a; font-size: clamp(20px, 2vw, 28px); font-weight: 300;
+  }
+  .newsletter-edition {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic; font-weight: 400; font-size: clamp(38px, 4vw, 58px);
+    line-height: .9; letter-spacing: -.045em; white-space: nowrap;
   }
   .newsletter-panel .newsletter-editorial h2 {
     font: 500 clamp(31px, 4vw, 58px)/1.02 'Helvetica Neue', Helvetica, Arial, sans-serif;
