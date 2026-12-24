@@ -24,21 +24,15 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-.capodarte p { margin: 0 0 1.6em; }
 @media (max-width: 760px) {
   .showcase .capodarte .capodarte-name {
     width: min(72vw, 41svh, 340px);
     margin-bottom: 18px;
   }
   .capodarte { font-size: clamp(11px, 3vw, 14px); }
-  .capodarte p { margin-bottom: 18px; }
   .showcase .slide:has(.capodarte) .slide-shade {
     background: linear-gradient(0deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 28%) 48%, transparent 82%);
   }
-}
-@media (max-width: 370px) {
-  .capodarte-programme br { display: none; }
-  .capodarte p { text-wrap: balance; }
 }
 
 /* Only this slide uses a light background; keep all other slides unchanged. */
