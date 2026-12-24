@@ -52,7 +52,8 @@ const id = `newsletter-${placement}`;
   .newsletter-brand {
     grid-area: brand;
     display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
-    gap: 12px; min-width: 0; margin: 0; padding: 22px clamp(18px, 2.4vw, 35px) 26px;
+    gap: 9px; min-width: 0; margin: 0; padding: 22px clamp(18px, 2.4vw, 35px) 26px;
+    container-type: inline-size;
     background: transparent; color: #080808; line-height: 1;
     border-right: 1px solid #d5d3cb;
   }
@@ -62,9 +63,10 @@ const id = `newsletter-${placement}`;
     letter-spacing: -.065em; text-transform: uppercase; white-space: nowrap;
   }
   .newsletter-edition {
-    font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
-    font-weight: 400; font-style: normal; font-size: clamp(52px, 5.3vw, 80px);
-    line-height: .96; letter-spacing: -.025em; white-space: nowrap;
+    font-family: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600; font-style: normal; font-size: clamp(40px, 4.6vw, 66px);
+    font-size: clamp(36px, 24cqi, 66px);
+    line-height: 1.02; letter-spacing: -.065em; white-space: nowrap;
   }
   .newsletter-editorial {
     grid-area: editorial; min-width: 0; align-self: center;
@@ -128,12 +130,12 @@ const id = `newsletter-${placement}`;
       grid-template-areas: "brand" "editorial" "form";
     }
     .newsletter-brand {
-      flex-direction: row; flex-wrap: wrap; gap: 7px 12px; justify-content: space-between;
-      align-items: baseline; padding: 14px 16px 16px;
+      flex-direction: column; flex-wrap: nowrap; gap: 7px; justify-content: center;
+      align-items: flex-start; padding: 15px 16px 17px;
       border-right: 0; border-bottom: 1px solid #d5d3cb;
     }
     .newsletter-wordmark { font-size: 18px; }
-    .newsletter-edition { font-size: clamp(44px, 10.1vw, 63px); }
+    .newsletter-edition { font-size: clamp(44px, 10vw, 60px); font-size: clamp(40px, 22cqi, 60px); }
     .newsletter-editorial { padding: 16px 16px 10px; }
     .newsletter-form { padding: 4px 16px 16px; }
   }
