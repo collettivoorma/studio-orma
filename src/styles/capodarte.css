@@ -1,21 +1,21 @@
-/* White lettering traced from the supplied 2027 artwork. The studio
-   photograph remains the only background across the full slide. */
+/* Keep the original white pointillist artwork full-bleed with dark,
+   readable lettering and controls on this light-background slide. */
 .showcase .slide:has(.capodarte) .slide-shade {
-  background: linear-gradient(90deg, rgb(0 0 0 / 44%), transparent 62%),
-              linear-gradient(0deg, rgb(0 0 0 / 53%), transparent 62%);
+  background: linear-gradient(90deg, rgb(255 255 255 / 28%), transparent 58%),
+              linear-gradient(0deg, rgb(255 255 255 / 76%), transparent 56%);
 }
 .capodarte {
-  color: #fff;
+  color: #171717;
   font: 700 clamp(12px, 1.05vw, 17px)/1.17 "Helvetica Neue", Helvetica, Arial, sans-serif;
   text-transform: uppercase;
-  text-shadow: 0 1px 5px #0008;
+  text-shadow: 0 1px 5px #fff9;
 }
 .showcase .capodarte .capodarte-name {
   background: url('/images/capodarte-title.svg') left center / contain no-repeat;
   width: min(30vw, 52svh, 480px);
   aspect-ratio: 1846 / 1217;
   margin: 0 0 1.35rem;
-  filter: drop-shadow(0 2px 6px #0004);
+  filter: brightness(0) drop-shadow(0 1px 5px #fff9);
 }
 .capodarte-name span {
   position: absolute;
@@ -33,10 +33,27 @@
   .capodarte { font-size: clamp(11px, 3vw, 14px); }
   .capodarte p { margin-bottom: 18px; }
   .showcase .slide:has(.capodarte) .slide-shade {
-    background: linear-gradient(0deg, rgb(0 0 0 / 76%), rgb(0 0 0 / 36%) 52%, transparent 90%);
+    background: linear-gradient(0deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 28%) 48%, transparent 82%);
   }
 }
 @media (max-width: 370px) {
   .capodarte-programme br { display: none; }
   .capodarte p { text-wrap: balance; }
+}
+
+/* Only this slide uses a light background; keep all other slides unchanged. */
+.showcase .slide:has(.capodarte) .slide-copy,
+.showcase .slide:has(.capodarte) .slide-bottom a {
+  color: #171717;
+  text-shadow: 0 1px 5px #fff9;
+}
+.showcase .slide:has(.capodarte) .slide-bottom {
+  text-shadow: 0 1px 5px #fff9;
+}
+.showcase:has(.slide.active .capodarte) .slider-ui,
+.showcase:has(.slide.active .capodarte) .slider-ui button {
+  color: #171717;
+}
+.showcase:has(.slide.active .capodarte) .slider-ui button {
+  filter: drop-shadow(0 1px 3px #fff9);
 }

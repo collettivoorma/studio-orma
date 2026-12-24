@@ -5,8 +5,8 @@ time: "10:00–17:30"
 location: Largo Alessandrina Ravizza, Monteverde
 city: Roma
 featured: true
-cover: /images/roma-capodarte-2027.webp
-homeCover: /images/studio-orma-ingresso-rapture.jpg
+cover: /images/capodarte-2027-full-poster.jpg
+homeCover: /images/capodarte-2027-artwork.webp
 excerpt: "La piazza di tutti. Una giornata di pittura collettiva e teatro a Monteverde per i cinquant’anni dell’Estate Romana."
 ---
 **La piazza di tutti**
