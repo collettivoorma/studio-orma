@@ -84,10 +84,6 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
     <div class="section-head">
       <div class="section-label">MOSTRE ED EVENTI</div>
       <div class="section-head-actions">
-        <div class="event-rail-ui">
-          <button class="rail-prev" aria-label="Eventi precedenti" aria-controls="eventRail" disabled><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M31 8H1M8 1L1 8l7 7"/></svg></button>
-          <button class="rail-next" aria-label="Altri eventi" aria-controls="eventRail"><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h30M24 1l7 7-7 7"/></svg></button>
-        </div>
         <a class="line-link" href="/events">VEDI TUTTE →</a>
       </div>
     </div>
@@ -96,6 +92,10 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
         <div class="event-image">{(e.data.homeCover || e.data.cover) ? <img src={e.data.homeCover || e.data.cover} alt={e.data.title}/> : <div class="event-noimage">STUDIO ORMA</div>}</div>
         <div class="event-info"><h2 class={fontClass(e.data.titleFont)}>{e.data.title}</h2><p>{dateAndTime(e)}</p><p>{e.data.location}</p><span>Scopri di più →</span></div>
       </a>)}
+    </div>
+    <div class="event-rail-ui">
+      <button class="rail-prev" aria-label="Eventi precedenti" aria-controls="eventRail" disabled><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M31 8H1M8 1L1 8l7 7"/></svg></button>
+      <button class="rail-next" aria-label="Altri eventi" aria-controls="eventRail"><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h30M24 1l7 7-7 7"/></svg></button>
     </div>
   </section>
   <section class="wix-section media-home">
@@ -201,3 +201,38 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
     (()=>{const rail=document.getElementById('eventRail');if(!rail)return;const ui=document.querySelector('.event-rail-ui');const prev=document.querySelector('.rail-prev');const next=document.querySelector('.rail-next');const step=()=>{const c=rail.querySelector('.event-card');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(rail).columnGap||0):rail.clientWidth};const update=()=>{const max=rail.scrollWidth-rail.clientWidth;if(ui)ui.hidden=max<=2;if(prev)prev.disabled=rail.scrollLeft<=2;if(next)next.disabled=rail.scrollLeft>=max-2};prev?.addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));next?.addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));rail.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();})();
   </script>
 </Base>
+<style>
+  /* Keep the homepage open and uninterrupted by horizontal section rules. */
+  .wix-section { border-top: 0; }
+  .events-home .event-card { border-top: 0; padding-top: 0; }
+  .media-home :global(.latest-list .media-row:first-child) { border-top: 0; }
+  .media-home :global(.latest-list .media-row:last-child) { border-bottom: 0; }
+  :global(#newsletter.newsletter-home) { border: 0; }
+
+  /* Same controls, following the event cards in document order; place them
+     beside the heading on desktop and below the rail on mobile. */
+  .events-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "title controls all" "rail rail rail";
+    align-items: end;
+    column-gap: clamp(20px, 3vw, 40px);
+    row-gap: 55px;
+  }
+  .events-home .section-head,
+  .events-home .section-head-actions { display: contents; }
+  .events-home .section-label { grid-area: title; }
+  .events-home .line-link { grid-area: all; justify-self: end; margin: 0; white-space: nowrap; }
+  .events-home .event-rail { grid-area: rail; min-width: 0; }
+  .events-home .event-rail-ui { grid-area: controls; justify-self: end; }
+  @media (max-width: 760px) {
+    .events-home {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "title" "all" "rail" "controls";
+      gap: 20px;
+    }
+    .events-home .event-rail-ui { justify-self: center; gap: 24px; }
+    .events-home .event-rail-ui button { min-width: 44px; min-height: 44px; }
+  }
+</style>
+
