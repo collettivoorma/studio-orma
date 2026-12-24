@@ -8,5 +8,12 @@
     "directory": "./dist",
     "binding": "ASSETS"
   },
+  "ratelimits": [
+    {
+      "name": "NEWSLETTER_RATE_LIMITER",
+      "namespace_id": "2026122401",
+      "simple": { "limit": 3, "period": 60 }
+    }
+  ],
   "observability": { "enabled": true }
 }

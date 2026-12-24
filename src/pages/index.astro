@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import InstagramFeed from '../components/InstagramFeed.astro';
 import LatestFeed from '../components/LatestFeed.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
 const events = (await getCollection('events')).sort((a,b)=>b.data.start.valueOf()-a.data.start.valueOf());
 // Use Rome calendar dates, not the build server's timezone.
 const dayKey = (d: Date) => new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Rome', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
@@ -104,6 +105,7 @@ const fontClass = (f?:string) => `title-font-${f || 'default'}`;
     </div>
     <LatestFeed limit={4} />
   </section>
+  <NewsletterSignup placement="home" />
   <section class="wix-section ig-home">
     <div class="section-head section-head-small">
       <h2 class="section-label-small">Ultimi post Instagram</h2>

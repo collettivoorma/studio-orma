@@ -4,10 +4,12 @@
  * addresses that are not a file, and answers /api/instagram (latest Instagram posts).
  */
 import { onRequestGet as instagram } from '../functions/api/instagram.js';
+import { newsletter } from './newsletter.js';
 
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
+    if (pathname === '/api/newsletter' || pathname === '/api/newsletter/') return newsletter(request, env);
     if (pathname === '/api/instagram' || pathname === '/api/instagram/') {
       if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
       return instagram({ request, env, waitUntil: (p) => ctx.waitUntil(p) });

@@ -19,3 +19,6 @@ The visual CMS lives at `/admin/`. Before production, edit `public/admin/config.
 
 ## Suggested hosting
 Cloudflare Pages or Netlify. Keep studioorma.it as the custom domain.
+
+## Monthly newsletter
+The shared signup is on the home and Contenuti pages. It remains in pre-launch mode (no addresses are collected) until Brevo credentials, list and confirmation template are configured. See [newsletter setup](newsletter/README.md).

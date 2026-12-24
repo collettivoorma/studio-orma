@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Informativa newsletter — Studio Orma">
+  <article class="newsletter-info">
+    <a class="back" href="/#newsletter">← Newsletter</a>
+    <h1>Informativa newsletter</h1>
+    <p>Questa informativa riguarda esclusivamente l’iscrizione alla newsletter di Studio Orma.</p>
+    <h2>Titolare del trattamento</h2>
+    <p>Associazione ORMA, Via Francesco Amici, 10, 00152 Roma (RM), Italia. Per qualsiasi richiesta: <a href="mailto:collettivoorma@gmail.com">collettivoorma@gmail.com</a>.</p>
+    <h2>Dati e finalità</h2>
+    <p>Trattiamo l’indirizzo email fornito e le informazioni necessarie per documentare e gestire l’iscrizione, la conferma, la consegna e l’eventuale disiscrizione. Utilizziamo questi dati, sulla base del consenso, per inviare il dispatch mensile di Studio Orma: mostre, notizie, conversazioni e scritti sull’arte. L’iscrizione è facoltativa.</p>
+    <h2>Fornitori e conservazione</h2>
+    <p>Il sito è ospitato su Cloudflare; Brevo è il servizio utilizzato per gestire l’iscrizione e l’invio delle email. I dati sono trattati dai fornitori per l’erogazione di questi servizi secondo i relativi accordi e le garanzie applicabili. Per ulteriori informazioni: <a href="https://www.brevo.com/legal/privacypolicy/" rel="noopener noreferrer" target="_blank">Brevo</a> e <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflare</a>.</p>
+    <p>L’indirizzo email è conservato per la durata dell’iscrizione. Dopo la revoca, vengono conservate solo le informazioni necessarie per rispettare la disiscrizione e gli obblighi applicabili.</p>
+    <h2>Revoca e diritti</h2>
+    <p>Puoi revocare il consenso in qualsiasi momento tramite il link presente in fondo a ogni newsletter o scrivendo all’indirizzo di contatto, senza pregiudicare il trattamento effettuato prima della revoca. Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento ove applicabile. Puoi inoltre presentare un reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a>.</p>
+  </article>
+</Base>
+<style>
+  .newsletter-info { max-width: 760px; padding: clamp(45px,7vw,100px) var(--pad); margin: 0 auto; line-height: 1.65; }
+  .newsletter-info h1 { font-size: clamp(38px, 5vw, 64px); letter-spacing: -.05em; line-height: 1.05; font-weight: 500; margin: 26px 0 32px; }
+  .newsletter-info h2 { font-size: 21px; letter-spacing: -.025em; font-weight: 500; margin: 34px 0 12px; }
+  .newsletter-info p { margin: 0 0 15px; }
+  .newsletter-info a { text-decoration: underline; text-underline-offset: 3px; }
+  .back { font-size: 13px; }
+</style>

@@ -1,0 +1,154 @@
+---
+interface Props {
+  placement?: 'home' | 'contents';
+}
+const { placement = 'home' } = Astro.props;
+const id = `newsletter-${placement}`;
+---
+<section id="newsletter" class:list={['newsletter-panel', `newsletter-${placement}`]} aria-labelledby={`${id}-heading`}>
+  <div class="newsletter-inner">
+    <div class="newsletter-editorial">
+      <p class="newsletter-kicker">Studio Orma / Dispatch</p>
+      <h2 id={`${id}-heading`}>Iscriviti alla newsletter</h2>
+      <p class="newsletter-description">Una lettera al mese dallo Studio: le prossime mostre, una conversazione e uno scritto sull’arte.</p>
+    </div>
+    <form class="newsletter-form" data-newsletter-form aria-describedby={`${id}-message`}>
+      <fieldset disabled>
+        <legend class="newsletter-sr">Iscrizione alla newsletter</legend>
+        <div class="newsletter-email-row">
+          <label class="newsletter-sr" for={`${id}-email`}>Indirizzo email</label>
+          <input id={`${id}-email`} name="email" type="email" placeholder="Il tuo indirizzo email" autocomplete="email" required maxlength="254" />
+          <button type="submit">Iscriviti <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="newsletter-honeypot" aria-hidden="true">
+          <label for={`${id}-website`}>Lascia vuoto questo campo</label>
+          <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="newsletter-consent">
+          <label><input name="consent" type="checkbox" required /> <span>Acconsento a ricevere la newsletter mensile di Studio Orma.</span></label>
+          <a href="/newsletter/privacy/">Informativa privacy</a>
+        </div>
+      </fieldset>
+      <p id={`${id}-message`} class="newsletter-message" aria-live="polite" role="status">Verifica disponibilità…</p>
+      <noscript><p>Per iscriverti, abilita JavaScript nel browser.</p></noscript>
+    </form>
+  </div>
+</section>
+<style>
+  .newsletter-panel {
+    color: #141414;
+    background: #f5f3ed;
+    border-top: 1px solid #d5d3cb;
+    border-bottom: 1px solid #d5d3cb;
+    scroll-margin-top: 24px;
+  }
+  .newsletter-home { padding: clamp(44px, 5.2vw, 88px) var(--pad); }
+  .newsletter-contents { padding: clamp(36px, 4.5vw, 70px) clamp(22px, 3.8vw, 60px); margin: clamp(34px, 4vw, 66px) 0 clamp(42px, 5vw, 80px); }
+  .newsletter-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(310px, .92fr);
+    gap: clamp(24px, 5vw, 84px);
+    align-items: center;
+    max-width: 1540px;
+    margin-inline: auto;
+  }
+  .newsletter-kicker {
+    font-size: 11px; letter-spacing: .12em; font-weight: 500; text-transform: uppercase; margin: 0 0 13px;
+  }
+  .newsletter-panel .newsletter-editorial h2 {
+    font: 500 clamp(31px, 4vw, 58px)/1.02 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: -.055em; margin: 0 0 16px; max-width: 18ch; text-wrap: balance;
+  }
+  .newsletter-description {
+    font-size: clamp(15px, 1.25vw, 18px); line-height: 1.52;
+    color: #44433e; margin: 0; max-width: 44ch;
+  }
+  .newsletter-form { min-width: 0; margin: 0; }
+  .newsletter-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .newsletter-email-row { display: flex; align-items: stretch; min-width: 0; }
+  .newsletter-email-row input, .newsletter-email-row button {
+    border: 1px solid #1b1b1b; border-radius: 0; font: inherit; min-height: 54px;
+  }
+  .newsletter-email-row input {
+    width: 100%; min-width: 0; flex: 1; background: #fff; padding: 13px 15px; color: #141414; font-size: 16px;
+  }
+  .newsletter-email-row input::placeholder { color: #686660; }
+  .newsletter-email-row button {
+    flex-shrink: 0; display: inline-flex; gap: 20px; align-items: center; justify-content: center;
+    color: #fff; background: #141414; padding: 12px clamp(15px, 2.2vw, 28px); font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: background .2s ease;
+  }
+  .newsletter-email-row button:hover:not(:disabled) { background: #45443f; }
+  .newsletter-email-row button:disabled { opacity: .56; cursor: not-allowed; }
+  .newsletter-email-row input:disabled { background: #eeede7; }
+  .newsletter-panel :is(input, button, a):focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+  .newsletter-consent {
+    margin-top: 13px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px;
+    font-size: 12px; line-height: 1.5; color: #4a4841;
+  }
+  .newsletter-consent label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+  .newsletter-consent input { flex: 0 0 15px; width: 15px; height: 15px; margin: 1px 0 0; accent-color: #141414; cursor: pointer; }
+  .newsletter-consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .newsletter-message { min-height: 1.5em; margin: 11px 0 0; color: #4a4841; font-size: 13px; line-height: 1.45; }
+  .newsletter-message[data-state="error"] { color: #922b24; }
+  .newsletter-message[data-state="success"] { color: #234f38; font-weight: 500; }
+  .newsletter-sr, .newsletter-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+  @media (max-width: 860px) {
+    .newsletter-inner { grid-template-columns: 1fr; gap: 24px; }
+    .newsletter-panel .newsletter-editorial h2 { max-width: none; }
+    .newsletter-description { max-width: 53ch; }
+  }
+  @media (max-width: 350px) {
+    .newsletter-email-row { flex-direction: column; }
+    .newsletter-email-row button { justify-content: space-between; }
+  }
+</style>
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]');
+  forms.forEach(async (form) => {
+    const fieldset = form.querySelector('fieldset')!;
+    const email = form.querySelector<HTMLInputElement>('input[name="email"]')!;
+    const consent = form.querySelector<HTMLInputElement>('input[name="consent"]')!;
+    const website = form.querySelector<HTMLInputElement>('input[name="website"]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const message = form.querySelector<HTMLElement>('.newsletter-message')!;
+    function show(text: string, state = '') {
+      message.textContent = text;
+      message.dataset.state = state;
+    }
+    try {
+      const response = await fetch('/api/newsletter', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+      const result = await response.json();
+      if (!response.ok || result.available !== true) {
+        show('Le iscrizioni apriranno a breve.');
+        return;
+      }
+    } catch {
+      show('Iscrizione momentaneamente non disponibile. Riprova più tardi.', 'error');
+      return;
+    }
+    fieldset.disabled = false;
+    show('');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity() || !consent.checked || button.disabled) return;
+      button.disabled = true;
+      show('Invio in corso…');
+      try {
+        const response = await fetch('/api/newsletter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email: email.value.trim(), consent: consent.checked, website: website.value }),
+        });
+        const result = await response.json();
+        if (!response.ok || result.ok !== true) throw new Error(result.message || 'Non siamo riusciti a completare la richiesta. Riprova più tardi.');
+        form.reset();
+        show(result.message, 'success');
+      } catch (error) {
+        show(error instanceof Error && error.message !== 'Failed to fetch' ? error.message : 'Connessione non disponibile. Riprova più tardi.', 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

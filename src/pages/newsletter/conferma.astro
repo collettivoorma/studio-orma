@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Grazie — Studio Orma">
+  <article class="newsletter-confirm">
+    <p>Studio Orma / Dispatch</p>
+    <h1>Grazie per la conferma.</h1>
+    <p>Se hai appena confermato il tuo indirizzo, riceverai il prossimo dispatch di Studio Orma.</p>
+    <a class="line-link" href="/contenuti/">Esplora i contenuti →</a>
+  </article>
+</Base>
+<style>
+  .newsletter-confirm { padding: clamp(65px, 11vw, 150px) var(--pad); max-width: 960px; margin: 0 auto; }
+  .newsletter-confirm > p:first-child { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+  .newsletter-confirm h1 { margin: 18px 0 26px; font-size: clamp(41px, 6vw, 82px); line-height: 1; letter-spacing: -.055em; font-weight: 500; }
+  .newsletter-confirm p { max-width: 50ch; font-size: 18px; line-height: 1.55; }
+</style>

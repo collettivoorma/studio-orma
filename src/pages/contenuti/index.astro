@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import GalleriaStudio from '../../components/GalleriaStudio.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import '../../styles/studio-ricerca.css';
 ---
 <Base title="Contenuti — Studio Orma" description="La ricerca di Studio Orma tra arte e sacro, la crisi dell’immaginario e la costruzione di nuovi mondi estetici. Progetti, scritti e conversazioni.">
@@ -12,8 +13,11 @@ import '../../styles/studio-ricerca.css';
         <a href="#curatela">La ricerca curatoriale ↓</a>
         <a href="#arte-e-sacro">Arte e sacro ↓</a>
         <a href="#leggi">Scritti ↓</a>
+        <a href="#newsletter">Newsletter ↓</a>
       </nav>
     </div>
+
+    <NewsletterSignup placement="contents" />
 
     <section class="pair tracce" aria-labelledby="orme">
       <div class="copy">
