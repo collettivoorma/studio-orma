@@ -36,10 +36,9 @@ const id = `newsletter-${placement}`;
 </section>
 <style>
   .newsletter-panel {
-    --dispatch-red: #f30c33;
     color: #080808;
-    background: #fff;
-    border: 1px solid #141414;
+    background: #f5f3ed;
+    border: 1px solid #d5d3cb;
     scroll-margin-top: 24px;
   }
   .newsletter-home { margin: 0 var(--pad); }
@@ -54,8 +53,8 @@ const id = `newsletter-${placement}`;
     grid-area: brand;
     display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
     gap: 12px; min-width: 0; margin: 0; padding: 22px clamp(18px, 2.4vw, 35px) 26px;
-    background: var(--dispatch-red); color: #080808; line-height: 1;
-    border-right: 1px solid #141414;
+    background: transparent; color: #080808; line-height: 1;
+    border-right: 1px solid #d5d3cb;
   }
   .newsletter-wordmark {
     font-family: Oswald, Arial, sans-serif;
@@ -97,19 +96,19 @@ const id = `newsletter-${placement}`;
     color: #fff; background: #141414; padding: 10px clamp(12px, 1.5vw, 22px); font-size: 13px; font-weight: 500;
     cursor: pointer; transition: background .2s ease, color .2s ease;
   }
-  .newsletter-email-row button:hover:not(:disabled) { background: var(--dispatch-red); color: #080808; }
+  .newsletter-email-row button:hover:not(:disabled) { background: #45443f; color: #fff; }
   .newsletter-email-row button:disabled { opacity: .58; cursor: not-allowed; }
-  .newsletter-email-row input:disabled { background: #f4f4f4; }
-  .newsletter-panel :is(input, button, a):focus-visible { outline: 2px solid #bd0024; outline-offset: 3px; }
+  .newsletter-email-row input:disabled { background: #eeede7; }
+  .newsletter-panel :is(input, button, a):focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
   .newsletter-consent {
     margin-top: 10px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px 10px;
     font-size: 12px; line-height: 1.45; color: #444;
   }
   .newsletter-consent label { display: flex; align-items: flex-start; gap: 7px; cursor: pointer; }
-  .newsletter-consent input { flex: 0 0 15px; width: 15px; height: 15px; margin: 1px 0 0; accent-color: #bd0024; cursor: pointer; }
+  .newsletter-consent input { flex: 0 0 15px; width: 15px; height: 15px; margin: 1px 0 0; accent-color: #141414; cursor: pointer; }
   .newsletter-consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .newsletter-message { min-height: 1.45em; margin: 8px 0 0; color: #444; font-size: 12px; line-height: 1.45; }
-  .newsletter-message[data-state="error"] { color: #b90022; }
+  .newsletter-message[data-state="error"] { color: #922b24; }
   .newsletter-message[data-state="success"] { color: #080808; font-weight: 500; }
   .newsletter-sr, .newsletter-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
   @media (max-width: 1080px) {
@@ -131,7 +130,7 @@ const id = `newsletter-${placement}`;
     .newsletter-brand {
       flex-direction: row; flex-wrap: wrap; gap: 7px 12px; justify-content: space-between;
       align-items: baseline; padding: 14px 16px 16px;
-      border-right: 0; border-bottom: 1px solid #141414;
+      border-right: 0; border-bottom: 1px solid #d5d3cb;
     }
     .newsletter-wordmark { font-size: 18px; }
     .newsletter-edition { font-size: clamp(44px, 10.1vw, 63px); }
