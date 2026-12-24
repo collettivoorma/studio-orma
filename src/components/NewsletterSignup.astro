@@ -8,7 +8,7 @@ const id = `newsletter-${placement}`;
 <section id="newsletter" class:list={['newsletter-panel', `newsletter-${placement}`]} aria-labelledby={`${id}-heading`}>
   <div class="newsletter-inner">
     <div class="newsletter-editorial">
-      <p class="newsletter-kicker"><span class="newsletter-wordmark">Studio Orma</span> <span class="newsletter-separator" aria-hidden="true">/</span> <span class="newsletter-edition">Dispatch.</span></p>
+      <p class="newsletter-kicker"><span class="newsletter-wordmark">Studio Orma</span> <span class="newsletter-edition">Dispatch</span></p>
       <h2 id={`${id}-heading`}>Iscriviti alla newsletter</h2>
       <p class="newsletter-description">Una lettera al mese dallo Studio: le prossime mostre, una conversazione e uno scritto sull’arte.</p>
     </div>
@@ -36,10 +36,11 @@ const id = `newsletter-${placement}`;
 </section>
 <style>
   .newsletter-panel {
-    color: #141414;
-    background: #f5f3ed;
-    border-top: 1px solid #d5d3cb;
-    border-bottom: 1px solid #d5d3cb;
+    --dispatch-red: #ff383d;
+    color: #fff;
+    background: #080808;
+    border-top: 3px solid var(--dispatch-red);
+    border-bottom: 1px solid #303030;
     scroll-margin-top: 24px;
   }
   .newsletter-home { padding: clamp(44px, 5.2vw, 88px) var(--pad); }
@@ -53,35 +54,34 @@ const id = `newsletter-${placement}`;
     margin-inline: auto;
   }
   .newsletter-kicker {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: .12em 12px;
-    margin: 0 0 23px; line-height: 1;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+    margin: 0 0 24px; line-height: 1;
   }
   .newsletter-wordmark {
     font-family: Oswald, Arial, sans-serif;
-    font-weight: 500; font-size: clamp(24px, 2.4vw, 36px);
+    font-weight: 500; font-size: clamp(22px, 2.2vw, 32px);
     letter-spacing: -.065em; text-transform: uppercase; white-space: nowrap;
-  }
-  .newsletter-separator {
-    color: #77736a; font-size: clamp(20px, 2vw, 28px); font-weight: 300;
+    color: var(--dispatch-red);
   }
   .newsletter-edition {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic; font-weight: 400; font-size: clamp(38px, 4vw, 58px);
-    line-height: .9; letter-spacing: -.045em; white-space: nowrap;
+    font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600; font-size: clamp(47px, 6.7vw, 96px);
+    line-height: .96; letter-spacing: -.065em;
+    color: #fff;
   }
   .newsletter-panel .newsletter-editorial h2 {
-    font: 500 clamp(31px, 4vw, 58px)/1.02 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    letter-spacing: -.055em; margin: 0 0 16px; max-width: 18ch; text-wrap: balance;
+    font: 500 clamp(26px, 3vw, 43px)/1.1 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    letter-spacing: -.045em; margin: 0 0 12px; max-width: 22ch; text-wrap: balance; color: #fff;
   }
   .newsletter-description {
     font-size: clamp(15px, 1.25vw, 18px); line-height: 1.52;
-    color: #44433e; margin: 0; max-width: 44ch;
+    color: #dedede; margin: 0; max-width: 44ch;
   }
   .newsletter-form { min-width: 0; margin: 0; }
   .newsletter-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .newsletter-email-row { display: flex; align-items: stretch; min-width: 0; }
   .newsletter-email-row input, .newsletter-email-row button {
-    border: 1px solid #1b1b1b; border-radius: 0; font: inherit; min-height: 54px;
+    border: 1px solid #fff; border-radius: 0; font: inherit; min-height: 54px;
   }
   .newsletter-email-row input {
     width: 100%; min-width: 0; flex: 1; background: #fff; padding: 13px 15px; color: #141414; font-size: 16px;
@@ -89,23 +89,23 @@ const id = `newsletter-${placement}`;
   .newsletter-email-row input::placeholder { color: #686660; }
   .newsletter-email-row button {
     flex-shrink: 0; display: inline-flex; gap: 20px; align-items: center; justify-content: center;
-    color: #fff; background: #141414; padding: 12px clamp(15px, 2.2vw, 28px); font-size: 13px; font-weight: 500;
+    color: #fff; background: #cc1722; border-color: #cc1722; padding: 12px clamp(15px, 2.2vw, 28px); font-size: 13px; font-weight: 500;
     cursor: pointer; transition: background .2s ease;
   }
-  .newsletter-email-row button:hover:not(:disabled) { background: #45443f; }
-  .newsletter-email-row button:disabled { opacity: .56; cursor: not-allowed; }
-  .newsletter-email-row input:disabled { background: #eeede7; }
-  .newsletter-panel :is(input, button, a):focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+  .newsletter-email-row button:hover:not(:disabled) { background: #aa1420; border-color: #aa1420; }
+  .newsletter-email-row button:disabled { opacity: .72; cursor: not-allowed; }
+  .newsletter-email-row input:disabled { background: #e7e7e7; }
+  .newsletter-panel :is(input, button, a):focus-visible { outline: 2px solid var(--dispatch-red); outline-offset: 3px; }
   .newsletter-consent {
     margin-top: 13px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px;
-    font-size: 12px; line-height: 1.5; color: #4a4841;
+    font-size: 12px; line-height: 1.5; color: #ccc;
   }
   .newsletter-consent label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
-  .newsletter-consent input { flex: 0 0 15px; width: 15px; height: 15px; margin: 1px 0 0; accent-color: #141414; cursor: pointer; }
+  .newsletter-consent input { flex: 0 0 15px; width: 15px; height: 15px; margin: 1px 0 0; accent-color: #cc1722; cursor: pointer; }
   .newsletter-consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .newsletter-message { min-height: 1.5em; margin: 11px 0 0; color: #4a4841; font-size: 13px; line-height: 1.45; }
-  .newsletter-message[data-state="error"] { color: #922b24; }
-  .newsletter-message[data-state="success"] { color: #234f38; font-weight: 500; }
+  .newsletter-message { min-height: 1.5em; margin: 11px 0 0; color: #ccc; font-size: 13px; line-height: 1.45; }
+  .newsletter-message[data-state="error"] { color: #ff797d; }
+  .newsletter-message[data-state="success"] { color: #fff; font-weight: 500; }
   .newsletter-sr, .newsletter-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
   @media (max-width: 860px) {
     .newsletter-inner { grid-template-columns: 1fr; gap: 24px; }
